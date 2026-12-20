@@ -2,7 +2,7 @@ extends landing-index
 
 block append landing-page-head-scripts
   script(src="https://unpkg.com/axios/dist/axios.min.js")
-  meta(name="mapbox-public-token" content=mapsApiTokens.LANDING_PAGE.MAPBOX)
+  meta(name="mapbox-public-token" content=(mapsApiTokens && mapsApiTokens.LANDING_PAGE && mapsApiTokens.LANDING_PAGE.MAPBOX || ""))
 
 block landing-page
 
@@ -150,6 +150,10 @@ block landing-page
       //- 
       document.getElementById("app_client_name_span").innerText = ` ${ATTRIBUTION.APP_CLIENT_NAME} `;
 
+      if (!MAPS_API_TOKENS.LANDING_PAGE.MAPBOX) {
+        console.warn("Landing page map is disabled: MAPBOX_PUBLIC_TOKEN is not configured.");
+        return;
+      }
 
       //- INIT. LANDING PAGE MAP
 
