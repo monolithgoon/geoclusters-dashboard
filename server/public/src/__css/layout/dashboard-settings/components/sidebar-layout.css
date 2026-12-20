@@ -1,0 +1,92 @@
+@media screen and (min-width: 850px) {
+.avg-settings-sidebar-container {
+		font-size: var(--settings-sidebar-body-font-size);
+		position: absolute;
+		top: 0px;
+		right: 0px;
+	}
+
+#avg_settings_sidebar {
+		height: 0;
+		width: 360px;
+		min-width: 360px;
+		max-width: 360px;
+		display: grid;
+		grid-template-rows: var(--dashboard-grid-template-rows);
+		z-index: var(--z-index-9999);
+		overflow-y: hidden;
+	}
+
+#avg_settings_sidebar.active {
+		height: 100vh;
+		position: absolute;
+		top: 0px;
+		right: -10px;
+		transition: transform ease-out 0.2s;
+		transform: translateX(-10px);
+	}
+
+.settings-sidebar-header {
+		margin-top: var(--app-content-padding);
+		padding: 0 15px;
+		min-height: var(--app-header-height);
+		width: 100%;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		align-items: center;
+		background-color: lightgrey;
+		color: black;
+
+		font-size: var(--settings-sidebar-header-font-size);
+		height: 45px;
+	}
+
+#settings_sidebar_close_btn {
+		color: white;
+	}
+
+.settings-sidebar-body {
+		font-size: var(--settings-sidebar-body-font-size);
+		padding: 15px;
+		padding-top: 0;
+		background: #dfe4ea;
+		/* background: #afb8c4;
+		background: #c2c7ce; */
+		background-color: whitesmoke;
+		overflow-y: scroll;
+	}
+
+.settings-sidebar-header {
+		font-size: 0.8rem;
+		font-weight: bold;
+		color: darkslategray;
+		letter-spacing: var(--tracking-normal);
+	}
+
+.settings-sidebar-body {
+		letter-spacing: -0.4px;
+		font-weight: bold;
+	}
+
+.settings-sidebar-body .form-check input {
+		font-size: var(--settings-sidebar-input-font-size);
+	}
+
+#settings_default_reset_btn.btn {
+		padding: 10px 0;
+		width: 100%;
+		height: 100%;
+		border-radius: 0;
+		font-size: var(--settings-sidebar-body-font-size);
+		font-family: monospace;
+		letter-spacing: -0.5px;
+	}
+}
+@media screen and (max-width: 400px) {
+	#avg_settings_sidebar {
+		width: calc(100vw - 20px);
+		min-width: 0;
+		max-width: calc(100vw - 20px);
+	}
+}

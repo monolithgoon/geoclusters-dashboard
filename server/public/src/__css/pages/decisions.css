@@ -1,0 +1,109 @@
+.decisions-page .decisions-main {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-content: start;
+}
+
+.decisions-page .decisions-main > .readme-header,
+.decisions-page .decisions-main > .decisions-layout {
+	grid-column: 1 / -1;
+}
+
+.decisions-layout {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0 clamp(1rem, 3vw, 2.5rem);
+	padding: 1rem clamp(1.25rem, 5vw, 4rem) 4rem clamp(1.25rem, 5vw, 4rem);
+	padding-right: clamp(2.5rem, 8vw, 7rem);
+}
+
+.decisions-layout > .readme-content,
+.decisions-layout > .decision-context-directory {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
+
+.decisions-layout > .decisions-intro,
+.decisions-layout > .decision-header,
+.decisions-layout > .decision-full,
+.decisions-layout > .decision-context-directory,
+.decisions-layout > .decision-context-target {
+	grid-column: 1 / -1;
+}
+
+.decisions-layout > .decisions-intro,
+.decisions-layout > .decision-header {
+	padding: 0;
+}
+
+.decisions-layout > .decision-full {
+	padding: 0;
+}
+
+.decision-context-directory,
+.decision-context-target {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: start;
+	gap: clamp(1rem, 3vw, 2.5rem);
+	margin-top: 0.25rem;
+}
+
+.decision-context-directory > .decision-section,
+.decision-context-target > .decision-content-column,
+.decision-context-target > .decision-target-column {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+}
+
+.decision-content-column {
+	display: grid;
+	gap: 0;
+}
+
+.decision-target-column {
+	display: grid;
+	align-content: start;
+	gap: 1rem;
+}
+
+.decision-content-column > .decision-section,
+.decision-target-column > .decision-section {
+	min-width: 0;
+	width: 100%;
+	margin: 0;
+	box-sizing: border-box;
+}
+
+.decision-content-column > .decision-section {
+	padding: 0;
+}
+
+.decision-target,
+.decision-directory {
+	align-self: start;
+	padding: 0 1rem 0.85rem !important;
+	border: 1px solid #d5dbe2;
+	border-radius: 5px;
+	background: transparent;
+}
+
+@media screen and (max-width: 900px) {
+	.decisions-page .decisions-main {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.decisions-layout {
+		grid-template-columns: minmax(0, 1fr);
+		padding-inline: clamp(1rem, 4vw, 2rem);
+	}
+
+	.decision-context-directory,
+	.decision-context-target {
+		grid-column: 1 / -1;
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

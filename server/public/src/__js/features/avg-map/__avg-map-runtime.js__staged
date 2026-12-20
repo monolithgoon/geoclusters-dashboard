@@ -1,0 +1,159 @@
+"use strict";
+
+const INITIALIZATION_ORDER = [
+	"data",
+	"sources",
+	"layers",
+	"clustering",
+	"interactions",
+	"live",
+];
+
+const DISPOSAL_ORDER = [...INITIALIZATION_ORDER].reverse();
+
+function assertLifecycleModule(name, module) {
+	if (!module || typeof module.initialize !== "function") {
+		throw new TypeError(`AVG map runtime requires ${name}.initialize(context).`);
+	}
+}
+
+function createAggregateError(message, errors) {
+	if (typeof AggregateError === "function") return new AggregateError(errors, message);
+
+	const error = new Error(message);
+	error.errors = errors;
+	return error;
+}
+
+/**
+ * Compose the AVG map modules and manage their startup/shutdown lifecycle.
+ *
+ * Lifecycle modules implement initialize(context) and may implement
+ * dispose(context). Config, datasets, state, and settingsController are shared
+ * as-is through context; this runtime does not create or mutate them.
+ *
+ * @param {Object} dependencies
+ * @param {Object} dependencies.config
+ * @param {Object} dependencies.datasets
+ * @param {Object} dependencies.state
+ * @param {Object} dependencies.settingsController
+ * @param {Object} dependencies.data
+ * @param {Object} dependencies.sources
+ * @param {Object} dependencies.layers
+ * @param {Object} dependencies.clustering
+ * @param {Object} dependencies.interactions
+ * @param {Object} dependencies.live
+ * @returns {{initialize: Function, dispose: Function, getStatus: Function, getContext: Function}}
+ */
+export function createAvgMapRuntime(dependencies) {
+	if (!dependencies || typeof dependencies !== "object") {
+		throw new TypeError("AVG map runtime dependencies must be provided as an object.");
+	}
+
+	for (const name of INITIALIZATION_ORDER) {
+		assertLifecycleModule(name, dependencies[name]);
+	}
+
+	const context = {
+		config: dependencies.config,
+		datasets: dependencies.datasets,
+		state: dependencies.state,
+		settingsController: dependencies.settingsController,
+		...Object.fromEntries(
+			INITIALIZATION_ORDER.map((name) => [name, dependencies[name]])
+		),
+	};
+
+	let status = "idle";
+	let initializedModules = [];
+	let initializePromise = null;
+	let disposePromise = null;
+
+	async function disposeInitializedModules() {
+		const errors = [];
+
+		for (const name of DISPOSAL_ORDER) {
+			if (!initializedModules.includes(name)) continue;
+
+			const module = context[name];
+			if (typeof module.dispose !== "function") continue;
+
+			try {
+				await module.dispose(context);
+			} catch (error) {
+				errors.push(error);
+			}
+		}
+
+		initializedModules = [];
+		return errors;
+	}
+
+	async function initialize() {
+		if (status === "running") return context;
+		if (status === "initializing") return initializePromise;
+		if (status === "disposing") {
+			throw new Error("Cannot initialize the AVG map runtime while it is disposing.");
+		}
+
+		status = "initializing";
+		initializePromise = (async () => {
+			try {
+				for (const name of INITIALIZATION_ORDER) {
+					initializedModules.push(name);
+					await context[name].initialize(context);
+				}
+
+				status = "running";
+				return context;
+			} catch (initializationError) {
+				const disposalErrors = await disposeInitializedModules();
+				status = "failed";
+				if (disposalErrors.length > 0) {
+					throw createAggregateError(
+						"AVG map runtime initialization and cleanup both failed.",
+						[initializationError, ...disposalErrors]
+					);
+				}
+				throw initializationError;
+			} finally {
+				initializePromise = null;
+			}
+		})();
+
+		return initializePromise;
+	}
+
+	async function dispose() {
+		if (status === "initializing") {
+			await initializePromise;
+		}
+		if (status === "disposing") return disposePromise;
+		if (initializedModules.length === 0) {
+			status = "disposed";
+			return;
+		}
+
+		status = "disposing";
+		disposePromise = (async () => {
+			const errors = await disposeInitializedModules();
+			status = errors.length > 0 ? "failed" : "disposed";
+			if (errors.length > 0) {
+				throw createAggregateError("AVG map runtime cleanup failed.", errors);
+			}
+		})();
+
+		try {
+			await disposePromise;
+		} finally {
+			disposePromise = null;
+		}
+	}
+
+	return {
+		initialize,
+		dispose,
+		getStatus: () => status,
+		getContext: () => context,
+	};
+}

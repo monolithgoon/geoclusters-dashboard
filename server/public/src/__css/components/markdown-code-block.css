@@ -1,0 +1,28 @@
+.markdown-code-block {
+	position: relative;
+	padding-right: 4.5rem;
+}
+
+.markdown-copy-button {
+	position: absolute;
+	top: 0.45rem;
+	right: 0.45rem;
+	min-width: 3.5rem;
+	height: 2rem;
+	border: 1px solid #b9c0c8;
+	border-radius: 4px;
+	background: #fff;
+	color: #3a414a;
+	font: inherit;
+	font-size: var(--readme-font-size-compact, 0.82rem);
+	cursor: pointer;
+}
+
+.markdown-copy-button:hover {
+	background: #e9edf2;
+}
+
+.markdown-copy-button:focus-visible {
+	outline: 2px solid #378add;
+	outline-offset: 2px;
+}

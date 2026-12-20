@@ -1,0 +1,146 @@
+flowchart TB
+
+subgraph EXT["External modules"]
+  direction LR
+  HU["helpers.js<br/>_TraverseObject, _stringifyPropValues, _TurfHelpers, _ProcessGeoJSON, _formatNumByThousand<br/>Object, Turf, GeoJSON and formatting helpers"]
+  RE["maps/map-controller.js<br/>_RenderEngine<br/>Map rendering, resizing, navigation and popup operations"]
+  SE["settings-controller.js<br/>_PollAppSettings, _pollAVGSettingsValues<br/>App and AVG settings values"]
+  DU["shared/utils/ui/dom-utils.js<br/>_ManipulateDOM<br/>DOM class, data, traversal and checkbox helpers"]
+  AS["state/app-state.js<br/>APP_STATE<br/>Rendered GeoJSON selection state"]
+  MK["shared/utils/ui/cluster-markup.js<br/>_GenerateClusterFeatMarkup, _GenerateClusterRecordMarkup, _GenClusterModalMarkup<br/>Cluster record, modal and feature markup generators"]
+  RT["router.js<br/>_clientSideRouter, _navigateTo<br/>Client-side routing"]
+  GE["get-dashboard-dom-elements.js<br/>GET_DASHBOARD_DOM_ELEMENTS as GET_DOM_ELEMENTS<br/>Cached dashboard DOM registry"]
+  DS["default-app-settings.js<br/>DEFAULT_APP_SETTINGS<br/>Map zoom, units and data attribute defaults"]
+  GV["shared/utils/geojson-validator.js<br/>_validateGeoJSON<br/>GeoJSON validation"]
+  RC["cluster-results-controller.js<br/>createClusterResultsController, paginateItems<br/>Cluster filtering, sorting and pagination"]
+end
+
+subgraph MOD["This module: dashboard cluster selection and DOM/map coordinator"]
+  S1["cluster result state:<br/>clusterResultsController<br/>clusterResultRows<br/>clusterResultPage<br/>clusterResultsMode"]
+  S2["feature list state:<br/>featurePage<br/>featurePageSize<br/>featurePageMode<br/>clusterFeatureRows<br/>featureSearchText"]
+
+  subgraph UTIL["Utilities"]
+    NF["normalizeFeatureSearchText"]
+    GF["getFilteredFeatureRows"]
+    EC["expandFeatureCard"]
+    GD["getClusterRecordData"]
+    RP["renderPaginationControls"]
+    SU["renderClusterSummary"]
+  end
+
+  subgraph RES["Result list (left sidebar)"]
+    UR["updateResultsCount"]
+    RCP["renderClusterResultsPage"]
+    REF["refreshClusterResults"]
+    FAC["renderClusterFilterFacets"]
+  end
+
+  subgraph FEAT["Feature list"]
+    RFP["renderFeaturePage"]
+  end
+
+  subgraph CTRL["Cluster results controls"]
+    IC["initializeClusterResultsControls"]
+  end
+
+  subgraph DOMSEQ["DOMSequence: cluster and feature selection workflows"]
+    CR["clickedResultContainerBehavior"]
+    CT["clusterTitleClickSeq"]
+    FC["featCardClickSeq"]
+  end
+
+  subgraph POP["_PopulateDOM: DOM population facade"]
+    CM["clusterDetailsModal"]
+    CRS["clusterResultsSidebar"]
+    CFS["clusterFeatsSidebar"]
+  end
+
+  RESET["resetSelectedCluster<br/>Wires: selection reset, modal close, card/list clearing and state clear"]
+  INIT["DelegatePreloadedDOMElementsEvents<br/>Wires: cluster controls, scroll, settings, map units/style, pane resizing, delegated result clicks and result checkboxes"]
+  MPE["cluster-plot-map-click<br/>Wires: map feature ID to matching sidebar card"]
+end
+
+%% boot
+INIT --> IC
+INIT --> REF
+INIT --> RFP
+INIT -->|"delegated .result-item click"| CT
+IC --> RFP
+IC --> RCP
+IC -.->|"search, filter, sort or page event"| RCP
+IC -.->|"feature search or page event"| RFP
+
+%% results list
+REF --> GD
+REF --> RC
+REF --> FAC
+REF --> RCP
+RCP --> UR
+RCP --> RP
+FAC --> RC
+UR --> HU
+UR --> GE
+GD --> DS
+
+%% feature list
+GF --> NF
+RFP --> GF
+RFP --> RP
+
+%% click flow
+CT --> CR
+CT --> DU
+CT --> GV
+CT --> CM
+CT --> CFS
+CT --> RE
+CT --> AS
+CT --> SE
+CT --> DS
+CR --> DU
+CM --> MK
+CM --> DU
+CM --> GE
+CM -.->|"close modal"| RESET
+CRS --> MK
+CRS --> DU
+CRS --> GD
+CRS --> REF
+CFS --> HU
+CFS --> MK
+CFS --> DU
+CFS --> RE
+CFS --> SE
+CFS --> RFP
+CFS --> SU
+FC --> EC
+FC --> HU
+FC --> RE
+FC --> SE
+FC --> AS
+
+%% map to DOM
+MPE -.->|"cluster-plot-map-click"| EC
+
+%% reset
+RESET --> AS
+RESET --> GE
+RESET --> RE
+RESET --> RFP
+
+%% shared helpers
+EC -.->|"shared card expansion"| FC
+EC -.->|"shared card expansion"| MPE
+S1 --- REF
+S1 --- RCP
+S1 --- FAC
+S1 --- RC
+S2 --- GF
+S2 --- RFP
+S2 --- CFS
+S2 --- RESET
+AS --- CT
+AS --- FC
+AS --- RESET
+
+%% Skipped: sandbox/ripple, TODO/FIXME stubs, and unused router imports

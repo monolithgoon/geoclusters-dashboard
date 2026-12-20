@@ -1,0 +1,104 @@
+flowchart TD
+   %% All functions live in server/public/src/__js/features/avg-map/maps/map-controller.js
+   %% except the Sidebar group, which is in features/avg-map/dom-controller.js
+
+   subgraph Render["1. Render cluster plots"]
+      A["<b>renderClusterPlotsOnSidemap</b><br/>Loop features, derive featureCardId"]
+      B["<b>getPresentationPoly</b><br/>Original or buffered polygon"]
+      C["<b>getMapboxLayers</b><br/>Fill + outline layers<br/>fill id = featureCardId"]
+      D["<b>drawGJPolygon</b><br/>Add outline and fill"]
+      E["<b>addLayer</b><br/>Replace source/layer if present"]
+      F["<b>addInteraction</b><br/>Register click, mouseenter, mouseleave"]
+      G["<b>saveLayers</b><br/>Track outline and fill"]
+   end
+
+   subgraph Hover["2. Hover"]
+      AH["<b>layerMouseIn</b><br/>Pointer cursor, add map-hovered"]
+      AI["<b>layerMouseOut</b><br/>Clear cursor, remove map-hovered"]
+   end
+
+   subgraph Click["3. Fill-layer click"]
+      H["<b>layerClick</b><br/>map.on click on fillLayer.id"]
+      I["<b>getLayerData</b><br/>Feature, props, geometry, centers<br/>featureIndex is NOT returned"]
+      J(["<b>cluster-plot-map-click</b><br/>CustomEvent, detail.featureId = fillLayer.id"])
+      K["<b>openFeatPopup</b><br/>Clear popups, open Mapbox popup"]
+      K1[("hasOpenFeaturePopup<br/>true on open, false on close or clearPopups")]
+      L["<b>getMapboxLayers</b><br/>Black fill, id clickedLayer_fillLayer.id"]
+      M["<b>sanitizeLayers</b><br/>Remove old clicked layers"]
+      N["<b>addLayer</b><br/>Add clicked fill layer"]
+      O["<b>saveLayers + saveClickedLayers</b><br/>Track clicked layer"]
+   end
+
+   subgraph Sidebar["4. Sidebar (dom-controller.js)"]
+      P["<b>cluster-plot-map-click listener</b><br/>getElementById(featureId)"]
+      Q["<b>expandFeatureCard</b><br/>Reset siblings, select card,<br/>open drawer, scroll wrapper"]
+   end
+
+   subgraph Modal["5. Feature-detail modal"]
+      R[("pendingFeatureBounds = null<br/>modalIsShown = false")]
+      R1[("FEAT_BOUNDARY_DATA<br/>feature_index, start_coords,<br/>vertex_pairs, bearings, deltas")]
+      S["<b>showFeatDetailMapContainer</b><br/>Get featBounds, clear modalMapLayerGroup"]
+      S1["Set feature_index = layerData.featureIndex<br/>(undefined, see getLayerData)<br/>Reset arrays, store pendingFeatureBounds"]
+      T["Call featureDetailModal.modal('show')"]
+      U{"modalIsShown?"}
+      V["Next frame: invalidate size,<br/>fit featBounds"]
+      W(["<b>shown.bs.modal</b><br/>modalIsShown = true, invalidate size,<br/>fit pendingFeatureBounds"])
+      X(["<b>hidden.bs.modal</b><br/>modalIsShown = false, clear bounds,<br/>layers, vertex arrays"])
+      Y["<b>ResizeObserver</b><br/>Invalidate Leaflet size"]
+      Z["<b>Header drag handlers</b><br/>pointerdown / pointermove"]
+      AA["<b>Resize handlers</b><br/>Pointer + keyboard resize"]
+   end
+
+   subgraph Details["6. Plot details in modal"]
+      AB["<b>renderBoundsDetails</b><br/>Clear layer group unless renderMultiFeatsChk"]
+      AC["Add center marker, polygon outline/fill,<br/>cluster plot metadata marker"]
+      AD["For each coordinate pair:<br/>midpoint, distance, Turf + geometry bearings"]
+      AE[("vertex_pairs<br/>fromPlotCorner to toPlotCorner")]
+      AF[("vertex_bearings, vertex_deltas<br/>qualifying values only")]
+      AG[("start_coords<br/>set when Turf bearing = 0")]
+   end
+
+   A --> B --> C --> D --> E --> F --> G
+   F -->|click| H
+   F -->|mouseenter| AH
+   F -->|mouseleave| AI
+
+   H --> I
+   I --> J
+   I -->|popup| K
+   I -->|highlight| L
+   K -.-> K1
+   L --> M --> N --> O
+
+   J --> P --> Q
+
+   O --> S
+   R -.->|read| S
+   R1 -.->|reset| S
+   S --> S1 --> T --> U
+   U -->|already true| V
+   U -->|not yet| W
+   W --> Y --> Z --> AA
+   T -.->|later| X
+
+   O --> AB --> AC --> AD
+   AD --> AE
+   AD --> AF
+   AD --> AG
+
+   classDef fn fill:#EFEFEF,stroke:#5E5E5E,color:#2C2C2C
+   classDef state fill:#E1F5EE,stroke:#0F6E56,color:#085041
+   classDef event fill:#FAEEDA,stroke:#854F0B,color:#633806
+   classDef decision fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+
+   class A,B,C,D,E,F,G,AH,AI,H,I,K,L,M,N,O,P,Q,S,S1,T,V,Y,Z,AA,AB,AC,AD fn
+   class K1,R,R1,AE,AF,AG state
+   class J,W,X event
+   class U decision
+
+   style Render fill:none,stroke:#999,stroke-dasharray:4 3
+   style Hover fill:none,stroke:#999,stroke-dasharray:4 3
+   style Click fill:none,stroke:#999,stroke-dasharray:4 3
+   style Sidebar fill:none,stroke:#999,stroke-dasharray:4 3
+   style Modal fill:none,stroke:#999,stroke-dasharray:4 3
+   style Details fill:none,stroke:#999,stroke-dasharray:4 3

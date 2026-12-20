@@ -1,0 +1,42 @@
+extends dashboard-index
+
+block dashboard-head-scripts
+  link(rel='stylesheet' href='/src/__css/components/custom-checkbox.css')
+  link(rel='stylesheet' href='/src/__css/entrypoints/issue-backlog.css')
+
+block dashboard
+  main.issue-backlog-page
+    aside#issue-backlog-sidebar.issue-backlog-sidebar(aria-label='Issue navigation')
+      nav.issue-backlog-issue-list(aria-label='Issue sections')
+        each section in issueBacklogNavigation
+          a.issue-backlog-issue(class=`issue-backlog-nav-link-level-${section.level}` href=`#${section.id}`)
+            if section.label !== 'SECTION'
+              span.issue-backlog-nav-id= section.label
+            span= section.title
+      .issue-backlog-scroll-control(aria-label='Sidebar scroll controls')
+        button.issue-backlog-scroll-button(type='button' data-scroll-target='sidebar' data-scroll-direction='top' aria-label='Scroll issue list to top')
+          svg(viewBox='0 0 24 24' aria-hidden='true')
+            path(d='m6 14 6-6 6 6')
+        button.issue-backlog-scroll-button(type='button' data-scroll-target='sidebar' data-scroll-direction='bottom' aria-label='Scroll issue list to bottom')
+          svg(viewBox='0 0 24 24' aria-hidden='true')
+            path(d='m6 10 6 6 6-6')
+
+    section.issue-backlog-main
+      header.issue-backlog-header
+        button.issue-backlog-menu-toggle(type='button' aria-controls='issue-backlog-sidebar' aria-expanded='false' aria-label='Open navigation')
+          svg(viewBox='0 0 24 24' aria-hidden='true')
+            path(d='M4 6h16M4 12h16M4 18h16')
+        a(href='/') Dashboard
+        span /
+        span Issue Backlog
+      article.issue-backlog-content!= issueBacklogHtml
+      .issue-backlog-scroll-control.issue-backlog-main-scroll-control(aria-label='Page scroll controls')
+        button.issue-backlog-scroll-button(type='button' data-scroll-target='main' data-scroll-direction='top' aria-label='Scroll to top')
+          svg(viewBox='0 0 24 24' aria-hidden='true')
+            path(d='m6 14 6-6 6 6')
+        button.issue-backlog-scroll-button(type='button' data-scroll-target='main' data-scroll-direction='bottom' aria-label='Scroll page to bottom')
+          svg(viewBox='0 0 24 24' aria-hidden='true')
+            path(d='m6 10 6 6 6-6')
+    .issue-backlog-sidebar-backdrop(hidden)
+    script(src='/src/__js/shared/utils/ui/backend-checkboxes.js' defer)
+    script(type='module' src='/src/__js/features/issue-backlog.js')

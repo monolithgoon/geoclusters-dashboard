@@ -1,0 +1,94 @@
+.result-item {
+   position: relative;
+}
+
+.result-item-controls {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: space-evenly;
+   align-self: stretch;
+   min-width: 0;
+}
+
+.result-item-controls .btn-group {
+   position: static;
+}
+
+.result-item-menu-button {
+   width: 24px;
+   height: 24px;
+   padding: 0;
+   border: 0;
+   background: transparent;
+   color: #555;
+   font-size: 1.25rem;
+   line-height: 1 !important;
+}
+
+.result-item-menu-button::after {
+   display: none;
+}
+
+.result-item-controls .dropdown-menu {
+   position: absolute !important;
+   top: 0 !important;
+   right: 0 !important;
+   top: 1uto !important;
+   bottom: 0uto !important;
+   left: auto !important;
+   width: min(150px, 100%);
+   min-width: 190px !important;
+   margin: 0 !important;
+   padding: 0.25rem 0;
+   border: 1px solid var(--result-item-title-color);
+   border-radius: 0;
+   background: #fff;
+   box-shadow: none;
+   transform: none !important;
+
+   font-family: "Roboto", sans-serif;
+   line-height: 2;
+}
+
+.result-item-controls ul.dropdown-menu.show {
+  padding: 0.4rem 0.6rem;
+  padding: 0.4rem 0.6rem 0.4rem 2.2rem;
+}
+
+.result-item-controls .dropdown-menu>li {
+   height: auto;
+}
+
+.result-item-controls .dropdown-menu>li:hover {
+   background-color: #ededed;
+   background-color: white;
+   border-style: solid;
+   border-width: 0;
+   /* border: 0px solid;
+   border-top: 1px solid;
+   border-bottom: 0px;
+   border-color: var(--result-item-title-color); */
+}
+
+.result-item-controls .dropdown-menu .dropdown-item {
+   padding: 0.25rem 0.5rem;
+   font-size: 0.75rem;
+   color: var(--result-item-title-color);
+}
+
+.result-item-controls .dropdown-menu .dropdown-item:hover,
+.result-item-controls .dropdown-menu .dropdown-item:focus-visible {
+   background-color: #ededed;
+   color: var(--result-item-title-color);
+}
+
+.result-item-checkbox {
+   display: block;
+}
+
+.cluster-results-body .result-item-checkbox.form-check-input[type="checkbox"],
+.cluster-results-body .result-item-checkbox.form-check-input[type="checkbox"]:checked {
+   width: 1.25rem !important;
+   height: 1.25rem !important;
+}

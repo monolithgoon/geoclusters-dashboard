@@ -15,6 +15,11 @@ if (process.env.NODE_ENV === `development`) {
 	}
 }
 
+const mapboxPublicToken = process.env.MAPBOX_PUBLIC_TOKEN || "";
+if (mapboxPublicToken && !mapboxPublicToken.startsWith("pk.")) {
+	throw new Error("MAPBOX_PUBLIC_TOKEN must be a Mapbox public token.");
+}
+
 module.exports = Object.freeze({
 	
 	appDeveloper: process.env.APP_DEVELOPER,
@@ -27,11 +32,21 @@ module.exports = Object.freeze({
 
 	port: parseInt(process.env.GEOCLUSTERS_DASHBOARD_PORT, 10) || 9090,
 
+	mapsApiTokens: Object.freeze({
+		LANDING_PAGE: Object.freeze({
+			MAPBOX: mapboxPublicToken,
+		}),
+		DASHBOARD: Object.freeze({
+			MAPBOX: mapboxPublicToken,
+			BING: process.env.BING_MAPS_API_KEY || "",
+		}),
+	}),
+
 	databaseURL: process.env.ATLAS_DB_STRING,
 	databasePassword: process.env.ATLAS_DB_PASSWORD,
 
 	jwtSecret: process.env.JWT_SECRET,
-	jwtAlgorithm: process.env.JWT_ALGO,
+	// jwtAlgorithm: process.env.JWT_ALGO,
 	jwtExpiresInDays: process.env.JWT_EXPIRES_IN_DAYS,
 	jwtCookieExpiresInDays: process.env.JWT_COOKIE_EXPIRES_IN_DAYS,
 
@@ -46,6 +61,7 @@ module.exports = Object.freeze({
 		mailPort: process.env.MAILTRAP_PORT,
 		mailUser: process.env.MAILTRAP_USERNAME,
 		mailPass: process.env.MAILTRAP_PASSWORD,
+		accessRequestRecipient: process.env.ACCESS_REQUEST_EMAIL,
 	},
 
 	cloud: {

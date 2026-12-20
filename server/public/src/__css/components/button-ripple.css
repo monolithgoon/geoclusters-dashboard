@@ -1,0 +1,19 @@
+button.ripple-enabled {
+   position: relative;
+   overflow: hidden;
+}
+
+button.ripple-enabled > .ripple-circle {
+   position: absolute;
+   border-radius: 50%;
+   transform: scale(0);
+   animation: dashboard-button-ripple 600ms linear;
+   background-color: rgba(255, 255, 255, 0.7);
+}
+
+@keyframes dashboard-button-ripple {
+   to {
+      transform: scale(4);
+      opacity: 0;
+   }
+}

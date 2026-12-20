@@ -2,36 +2,37 @@ extends landing-index
 
 block append landing-page-head-scripts
   script(src="https://unpkg.com/axios/dist/axios.min.js")
+  meta(name="mapbox-public-token" content=mapsApiTokens.LANDING_PAGE.MAPBOX)
 
 block landing-page
 
   .floating-pane
     .top-section
-      div 
-        span #{totalNumClusters} 
-        span AGCS
-      div 
-        span #{totalNumFeatures} 
+      div
+        span #{totalNumClusters}
+        span CLUSTERS
+      div
+        span #{totalNumFeatures}
         span FARMERS
     .bottom-section
-      div 
+      div
         span NORTH CENTRAL
         span 2,230
-      div 
+      div
         span NORTH EAST
         span 2,360
-      div 
+      div
         span NORTH WEST
         span 550
-      div 
-        span SOUTH EAST 
+      div
+        span SOUTH EAST
         span 1,063
-      div 
+      div
         span SOUTH
         span 110
-      div 
-        span SOUTH WEST 
-        span 635 
+      div
+        span SOUTH WEST
+        span 635
 
   .welcome-pane-container
 
@@ -41,9 +42,9 @@ block landing-page
         .other-brands
         h1.brand-title
           div ACTIVE
-          div VISUAL
+          div FARM
           div.flex-row-start
-            div GEO-COOP
+            div CLUSTER
           div.flex-row-start
             div MAP
             div.super-script(style=`font-size: 1rem;`) &reg;
@@ -54,24 +55,71 @@ block landing-page
           //- div NIRSAL AGC® Platform
           div.card--title Sign In to Your Account
           div#account_question Don't have an account? 
-            a(href="#") Request access.
-          a#password_question(href="#") Forgot Your Password?
+            a#request_access_link.landing-drawer-trigger(href="#access-request-card" aria-controls="access-request-card" aria-expanded="false") Request access.
+          a#password_question.landing-drawer-trigger(href="#forgot-password-card" aria-controls="forgot-password-card" aria-expanded="false") Forgot Your Password?
           form.form.form--login(action='/dashboard' method='GET')
             #email_form_group.form-group
               //- label(for='login_email_input') Email Address
               input#login_email_input.form--input(type='email' name='email' placeholder='Enter Email Address', required, autofocus)
             #password_form_group.form-group
               //- label(for='login_password_input') Password
-              input#login_password_input.form--input(type='password' name='password' placeholder='Enter Password', required, minlength='8', autofocus)
+              .password-input-wrapper
+                input#login_password_input.form--input(type='password' name='password' placeholder='Enter Password', required, minlength='8', autofocus)
+                button#toggle_password_visibility_btn.password-visibility-toggle(type='button' aria-controls='login_password_input' aria-label='Show password' aria-pressed='false') Show
             .login-action-wrapper.flex-row-center-start
               button#login_next_btn.ripplelink(type='' disabled=true) Next
               button#login_back_btn(type='') Back
               button#login_submit_btn(type='submit' disabled=true)
-                //- button#login_submit_btn.btn.btn-primary.btn-block.btn-sm(type='submit') Submit
-                  span#login_submit_btn_txt Submit
-                  span.app-activity-indicator
                 span#login_submit_btn_txt Submit
                 span.app-activity-indicator
+
+        .landing-drawer#access-request-card(aria-hidden="true" inert)
+          .landing-drawer-header
+            div.card--title Request Access
+            button.landing-drawer-close(type="button" data-drawer-close aria-label="Close access request form") ×
+          p.landing-drawer-intro Provide your details and the team will contact you about setting up your account.
+          form#access_request_form.form.form--access-request
+            .form-group
+              label(for="access_request_name") Full Name
+              input#access_request_name.form--input(type="text" name="name" placeholder="Enter your full name" autocomplete="name" maxlength="100" required data-drawer-autofocus)
+            .form-group
+              label(for="access_request_email") Email Address
+              input#access_request_email.form--input(type="email" name="email" placeholder="Enter your email address" autocomplete="email" maxlength="254" required)
+            .form-group
+              label(for="access_request_organization") Organization (Optional)
+              input#access_request_organization.form--input(type="text" name="organization" placeholder="Enter your organization" autocomplete="organization" maxlength="100")
+            .access-request-location-fields
+              .form-group
+                  label(for="access_request_country") Country
+                  select#access_request_country.form--input(name="country" required)
+                    option(value="" selected disabled) Select country
+                    each country in (accessRequestCountries || [])
+                      option(value=country[1])= country[0]
+              .form-group
+                  label(for="access_request_state") State / Province
+                  select#access_request_state.form--input(name="state" required disabled)
+                    option(value="" selected disabled) Select a country first
+            .form-group
+              label(for="access_request_message") Request
+              textarea#access_request_message.form--input(name="request" placeholder="Please provision user credentials for me." rows="3" maxlength="1000" required)
+            .access-request-actions
+              button#access_request_submit_btn(type="submit") Send request
+              button#access_request_cancel_btn(type="button" data-drawer-close) Cancel
+            p#access_request_status.access-request-status(role="status" aria-live="polite")
+
+        .landing-drawer#forgot-password-card(aria-hidden="true" inert)
+          .landing-drawer-header
+            div.card--title Reset Your Password
+            button.landing-drawer-close(type="button" data-drawer-close aria-label="Close password reset form") ×
+          p.landing-drawer-intro Enter your account email and the team will send a password reset link.
+          form#forgot_password_form.form.form--forgot-password
+            .form-group
+              label(for="forgot_password_email") Email Address
+              input#forgot_password_email.form--input(type="email" name="user_email" placeholder="Enter your email address" autocomplete="email" maxlength="254" required data-drawer-autofocus)
+            .forgot-password-actions
+              button#forgot_password_submit_btn(type="submit") Send reset link
+              button#forgot_password_cancel_btn(type="button" data-drawer-close) Cancel
+            p#forgot_password_status.forgot-password-status(role="status" aria-live="polite")
 
       .welcome-pane-footer
         .login-alert-wrapper
@@ -92,9 +140,9 @@ block landing-page
 
     `use strict`
 
-    import MAPS_API_TOKENS from "/src/js/constants/maps-api-tokens.js";
-    import ATTRIBUTION from "/src/js/constants/attribution.js"
-    import _openFullScreen from "/src/js/utils/open-full-screen.js"
+    import MAPS_API_TOKENS from "/src/__js/shared/constants/maps-api-tokens.js";
+    import ATTRIBUTION from "/src/__js/shared/constants/attribution.js"
+    import _openFullScreen from "/src/__js/shared/utils/open-full-screen.js"
 
     (function() {
 
@@ -124,6 +172,120 @@ block landing-page
         //- zoom: 11.88,
         //- zoom: 12.4,
       });
+      const welcomePaneHeader = document.querySelector(`.welcome-pane-header`);
+      if (welcomePaneHeader && !window.matchMedia(`(prefers-reduced-motion: reduce)`).matches) {
+        let targetContourShiftX = 0;
+        let targetContourShiftY = 0;
+        let currentContourShiftX = 0;
+        let currentContourShiftY = 0;
+        let targetContourTilt = 0;
+        let currentContourTilt = 0;
+        let targetContourScale = 1.02;
+        let currentContourScale = 1.02;
+        let contourFrame;
+        let contourRestTimeout;
+        let contourLastFrameTime = 0;
+        let contourReturning = false;
+        let mapGestureStart = {
+          center: {
+            lng: LANDING_PAGE_MAP.getCenter().lng,
+            lat: LANDING_PAGE_MAP.getCenter().lat,
+          },
+          bearing: LANDING_PAGE_MAP.getBearing(),
+          pitch: LANDING_PAGE_MAP.getPitch(),
+          zoom: LANDING_PAGE_MAP.getZoom(),
+        };
+
+        const clamp = (value, minimum, maximum) => Math.min(maximum, Math.max(minimum, value));
+
+        const animateHeaderContours = (timestamp) => {
+          const elapsed = contourLastFrameTime ? Math.min(timestamp - contourLastFrameTime, 50) : 16;
+          contourLastFrameTime = timestamp;
+          const smoothingTime = contourReturning ? 520 : 210;
+          const easing = 1 - Math.exp(-elapsed / smoothingTime);
+          currentContourShiftX += (targetContourShiftX - currentContourShiftX) * easing;
+          currentContourShiftY += (targetContourShiftY - currentContourShiftY) * easing;
+          currentContourTilt += (targetContourTilt - currentContourTilt) * easing;
+          currentContourScale += (targetContourScale - currentContourScale) * easing;
+
+          if (Math.abs(targetContourShiftX - currentContourShiftX) < 0.05) currentContourShiftX = targetContourShiftX;
+          if (Math.abs(targetContourShiftY - currentContourShiftY) < 0.05) currentContourShiftY = targetContourShiftY;
+          if (Math.abs(targetContourTilt - currentContourTilt) < 0.02) currentContourTilt = targetContourTilt;
+          if (Math.abs(targetContourScale - currentContourScale) < 0.0005) currentContourScale = targetContourScale;
+
+          welcomePaneHeader.style.setProperty(`--contour-shift-x`, `${currentContourShiftX.toFixed(2)}px`);
+          welcomePaneHeader.style.setProperty(`--contour-shift-y`, `${currentContourShiftY.toFixed(2)}px`);
+          welcomePaneHeader.style.setProperty(`--contour-tilt`, `${currentContourTilt.toFixed(2)}deg`);
+          welcomePaneHeader.style.setProperty(`--contour-scale`, currentContourScale.toFixed(4));
+          welcomePaneHeader.style.setProperty(`--contour-counter-x`, `${(-currentContourShiftX * 0.45).toFixed(2)}px`);
+          welcomePaneHeader.style.setProperty(`--contour-counter-y`, `${(-currentContourShiftY * 0.45).toFixed(2)}px`);
+
+          const isResting =
+            currentContourShiftX === targetContourShiftX &&
+            currentContourShiftY === targetContourShiftY &&
+            currentContourTilt === targetContourTilt &&
+            currentContourScale === targetContourScale;
+
+          if (!isResting) {
+            contourFrame = window.requestAnimationFrame(animateHeaderContours);
+          } else {
+            contourFrame = undefined;
+            contourLastFrameTime = 0;
+            if (targetContourShiftX === 0 && targetContourShiftY === 0) {
+              welcomePaneHeader.style.removeProperty(`--contour-shift-x`);
+              welcomePaneHeader.style.removeProperty(`--contour-shift-y`);
+              welcomePaneHeader.style.removeProperty(`--contour-tilt`);
+              welcomePaneHeader.style.removeProperty(`--contour-scale`);
+              welcomePaneHeader.style.removeProperty(`--contour-counter-x`);
+              welcomePaneHeader.style.removeProperty(`--contour-counter-y`);
+            }
+          }
+        };
+
+        const requestContourAnimation = () => {
+          if (contourFrame === undefined) {
+            contourFrame = window.requestAnimationFrame(animateHeaderContours);
+          }
+        };
+
+        LANDING_PAGE_MAP.on(`movestart`, function() {
+          window.clearTimeout(contourRestTimeout);
+          const mapCenter = LANDING_PAGE_MAP.getCenter();
+          mapGestureStart = {
+            center: { lng: mapCenter.lng, lat: mapCenter.lat },
+            bearing: LANDING_PAGE_MAP.getBearing(),
+            pitch: LANDING_PAGE_MAP.getPitch(),
+            zoom: LANDING_PAGE_MAP.getZoom(),
+          };
+          contourReturning = false;
+        });
+
+        LANDING_PAGE_MAP.on(`move`, function() {
+          const center = LANDING_PAGE_MAP.getCenter();
+          const longitudeDelta = ((center.lng - mapGestureStart.center.lng + 540) % 360) - 180;
+          const latitudeDelta = center.lat - mapGestureStart.center.lat;
+          const bearingDelta = ((LANDING_PAGE_MAP.getBearing() - mapGestureStart.bearing + 540) % 360) - 180;
+          const pitchDelta = LANDING_PAGE_MAP.getPitch() - mapGestureStart.pitch;
+          const zoomDelta = LANDING_PAGE_MAP.getZoom() - mapGestureStart.zoom;
+
+          targetContourShiftX = clamp(-longitudeDelta * 36 - bearingDelta * 0.08, -10, 10);
+          targetContourShiftY = clamp(-latitudeDelta * 36 - pitchDelta * 0.12, -10, 10);
+          targetContourTilt = clamp(bearingDelta * 0.16 - longitudeDelta * 1.8, -1.2, 1.2);
+          targetContourScale = 1.02 + clamp(Math.abs(zoomDelta) * 0.012, 0, 0.018);
+          requestContourAnimation();
+        });
+
+        LANDING_PAGE_MAP.on(`moveend`, function() {
+          contourRestTimeout = window.setTimeout(function() {
+            contourReturning = true;
+            targetContourShiftX = 0;
+            targetContourShiftY = 0;
+            targetContourTilt = 0;
+            targetContourScale = 1.02;
+            requestContourAnimation();
+          }, 220);
+        });
+      }
 
       LANDING_PAGE_MAP.on(`load`, function() {
 
@@ -150,7 +312,11 @@ block landing-page
       });
 
 
-      //- ADD ZOOM & NAV. CONTROLS
+      //- ADD ZOOM, SCALE & NAV. CONTROLS
+      LANDING_PAGE_MAP.addControl(new mapboxgl.ScaleControl({
+        maxWidth: 120,
+        unit: "metric",
+      }), "bottom-right");
       LANDING_PAGE_MAP.addControl(new mapboxgl.NavigationControl());
 
 

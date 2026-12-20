@@ -1,0 +1,16 @@
+@import url("./components/navigation.css");
+
+header.header-wrapper {
+	grid-area: header;
+	margin: 0;
+	margin-left: var(--app-content-padding);
+	margin-bottom: var(--app-content-padding);
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-end;
+	font-size: var(--dashboard-header-font-size);
+	z-index: var(--z-index-502);
+
+	font-family: "Roboto", sans-serif;
+	height: 45px;
+}

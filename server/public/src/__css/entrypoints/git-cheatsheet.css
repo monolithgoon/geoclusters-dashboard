@@ -1,0 +1,341 @@
+@import url("./readme.css");
+
+/* ==========================================================================
+   Git cheat sheet: Mermaid widget theme
+   Scope: .git-page .mermaid-widget-render
+
+   Mermaid ships an id-scoped <style> inside every SVG, so any rule that has to
+   win uses !important (same approach as the original two rules).
+
+   Fonts: edit the --git-font-* tokens in section 0. They are NOT applied by
+   CSS rules. git-mermaid-theme.js reads them and passes them to
+   mermaid.initialize(), because Mermaid measures label boxes at render time.
+   Setting font-size directly on diagram text in CSS makes labels overflow
+   their boxes. Changing a token needs a re-render (page reload is enough).
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   0. Typography tokens (read by git-mermaid-theme.js)
+   Declared on .git-page so they exist before any diagram renders.
+   -------------------------------------------------------------------------- */
+
+.git-page {
+	--git-font-family: ui-sans-serif, system-ui, -apple-system,"Google Sans Code", "Segoe UI", Roboto, sans-serif;
+	--git-font-size: 14px;         /* branch names, flowchart nodes, edge labels, subgraph titles */
+	--git-font-size-commit: 12px;  /* commit ids and messages */
+	--git-font-size-tag: 11px;     /* tags */
+}
+
+
+/* --------------------------------------------------------------------------
+   1. Design tokens (tune the look from here)
+   -------------------------------------------------------------------------- */
+
+.git-page .mermaid-widget-render {
+	/* Branch hues. Mermaid numbers branches 0..7 in creation order,
+	   so 0 is the first branch (main), 1 is the next, and so on. */
+	--git-h0: 214; /* blue    */
+	--git-h1: 158; /* green   */
+	--git-h2: 32;  /* orange  */
+	--git-h3: 268; /* violet  */
+	--git-h4: 342; /* rose    */
+	--git-h5: 188; /* cyan    */
+	--git-h6: 84;  /* lime    */
+	--git-h7: 300; /* magenta */
+
+	/* Two-tone recipe.
+	   stroke = branch hue, strong
+	   fill   = branch hue shifted by --git-hue-shift, pale
+	   ink    = branch hue, dark (text on pale fills)
+	   Try 12 to 20 (or -12 to -20) for the shift. 0 gives a flat one-tone look. */
+	--git-hue-shift: -14;
+	--git-stroke-s: 78%;
+	--git-stroke-l: 52%;
+	--git-fill-s: 82%;
+	--git-fill-l: 89%;
+	--git-ink-s: 55%;
+	--git-ink-l: 26%;
+
+	/* Geometry */
+	--git-commit-stroke-w: 2.5px;
+	--git-arrow-w: 3px;
+	--git-radius: 2px; /* rect corners: branch labels, commit labels, nodes */
+
+	/* Neutrals */
+	--git-text: #1f2937;
+	--git-muted: #475569;
+	--git-surface: #ffffff;
+	--git-surface-2: #f6f8fb;
+	--git-border: #d6dde8;
+	--git-border-strong: #94a3b8;
+	--git-edge: #64748b;
+
+	/* Tags (neutral amber so they never read as a branch color) */
+	--git-tag-fill: #fff6dd;
+	--git-tag-stroke: #d9a521;
+	--git-tag-ink: #7a5200;
+
+	/* Fallback hue for elements that carry no branch index class */
+	--c-h: var(--git-h0);
+}
+
+@media (prefers-color-scheme: dark) {
+	.git-page .mermaid-widget-render {
+		--git-stroke-l: 64%;
+		--git-fill-s: 42%;
+		--git-fill-l: 24%;
+		--git-ink-s: 85%;
+		--git-ink-l: 84%;
+
+		--git-text: #e5e9f0;
+		--git-muted: #a7b3c4;
+		--git-surface: #11161d;
+		--git-surface-2: #171d26;
+		--git-border: #2b3544;
+		--git-border-strong: #4a586b;
+		--git-edge: #8b97a8;
+
+		--git-tag-fill: #3a2f10;
+		--git-tag-stroke: #e0b44a;
+		--git-tag-ink: #f3d98b;
+	}
+}
+
+
+/* --------------------------------------------------------------------------
+   2. Branch index -> hue
+   Every element Mermaid colors by branch carries the same index (0..7):
+   commit0, arrow0, branch0, label0, branch-label0, commit-highlight0.
+   That shared index is what keeps arrow N and commit N the same color.
+   -------------------------------------------------------------------------- */
+
+.git-page .mermaid-widget-render :is(.commit0, .arrow0, .branch0, .label0, .branch-label0, .commit-highlight0) { --c-h: var(--git-h0); }
+.git-page .mermaid-widget-render :is(.commit1, .arrow1, .branch1, .label1, .branch-label1, .commit-highlight1) { --c-h: var(--git-h1); }
+.git-page .mermaid-widget-render :is(.commit2, .arrow2, .branch2, .label2, .branch-label2, .commit-highlight2) { --c-h: var(--git-h2); }
+.git-page .mermaid-widget-render :is(.commit3, .arrow3, .branch3, .label3, .branch-label3, .commit-highlight3) { --c-h: var(--git-h3); }
+.git-page .mermaid-widget-render :is(.commit4, .arrow4, .branch4, .label4, .branch-label4, .commit-highlight4) { --c-h: var(--git-h4); }
+.git-page .mermaid-widget-render :is(.commit5, .arrow5, .branch5, .label5, .branch-label5, .commit-highlight5) { --c-h: var(--git-h5); }
+.git-page .mermaid-widget-render :is(.commit6, .arrow6, .branch6, .label6, .branch-label6, .commit-highlight6) { --c-h: var(--git-h6); }
+.git-page .mermaid-widget-render :is(.commit7, .arrow7, .branch7, .label7, .branch-label7, .commit-highlight7) { --c-h: var(--git-h7); }
+
+/* Derive the three colors from each element's own --c-h */
+.git-page .mermaid-widget-render * {
+	--c-stroke: hsl(var(--c-h) var(--git-stroke-s) var(--git-stroke-l));
+	--c-fill: hsl(calc(var(--c-h) + var(--git-hue-shift)) var(--git-fill-s) var(--git-fill-l));
+	--c-ink: hsl(var(--c-h) var(--git-ink-s) var(--git-ink-l));
+}
+
+
+/* --------------------------------------------------------------------------
+   3. gitGraph: arrows and branch lines
+   -------------------------------------------------------------------------- */
+
+.git-page .mermaid-widget-render .arrow {
+	stroke: var(--c-stroke) !important; /* arrowN stroke = commitN stroke */
+	stroke-width: var(--git-arrow-w) !important;
+	stroke-linecap: round !important;
+	stroke-linejoin: round !important;
+	fill: none !important;
+}
+
+.git-page .mermaid-widget-render .branch {
+	stroke: var(--c-stroke) !important;
+	stroke-width: 1.5px !important;
+	stroke-dasharray: 2 6 !important;
+	stroke-linecap: round !important;
+	opacity: 0.45;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. gitGraph: commits (two-tone circles)
+   -------------------------------------------------------------------------- */
+
+.git-page .mermaid-widget-render .commit {
+	fill: var(--c-fill) !important;
+	stroke: var(--c-stroke) !important;
+	stroke-width: var(--git-commit-stroke-w) !important;
+	filter: drop-shadow(0 1px 1.5px rgb(15 23 42 / 0.18));
+	transform-box: fill-box;
+	transform-origin: center;
+	transition: transform 0.15s ease, stroke-width 0.15s ease;
+}
+
+.git-page .mermaid-widget-render .commit:hover {
+	transform: scale(1.15);
+	stroke-width: 3.5px !important;
+}
+
+/* Merge commit: ring (above) plus a solid inner dot */
+.git-page .mermaid-widget-render .commit-merge {
+	fill: var(--c-stroke) !important;
+}
+
+/* Reverse commit: ring with a cross, no fill */
+.git-page .mermaid-widget-render .commit-reverse {
+	fill: none !important;
+	stroke-width: 3px !important;
+}
+
+/* Highlight commit: solid square frame around the two-tone core */
+.git-page .mermaid-widget-render .commit-highlight-outer {
+	fill: var(--c-stroke) !important;
+	stroke: none !important;
+	rx: var(--git-radius);
+	ry: var(--git-radius);
+	filter: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. gitGraph: labels (square-ish, flat, two-tone)
+   -------------------------------------------------------------------------- */
+
+/* Branch name pills become flat rects with the same two-tone treatment */
+.git-page .mermaid-widget-render .branchLabelBkg {
+	fill: var(--c-fill) !important;
+	stroke: var(--c-stroke) !important;
+	stroke-width: 1.5px !important;
+	rx: var(--git-radius) !important;
+	ry: var(--git-radius) !important;
+}
+
+.git-page .mermaid-widget-render .branchLabel .label,
+.git-page .mermaid-widget-render .branchLabel text,
+.git-page .mermaid-widget-render .branchLabel tspan {
+	fill: var(--c-ink) !important;
+}
+
+/* Commit ids and messages */
+.git-page .mermaid-widget-render .commit-label {
+	fill: var(--git-text) !important;
+}
+
+.git-page .mermaid-widget-render .commit-label-bkg {
+	fill: var(--git-surface) !important;
+	stroke: var(--git-border) !important;
+	stroke-width: 1px !important;
+	opacity: 0.92 !important;
+	rx: var(--git-radius) !important;
+	ry: var(--git-radius) !important;
+}
+
+/* Tags */
+.git-page .mermaid-widget-render .tag-label-bkg {
+	fill: var(--git-tag-fill) !important;
+	stroke: var(--git-tag-stroke) !important;
+	stroke-width: 1px !important;
+	stroke-linejoin: miter;
+}
+
+.git-page .mermaid-widget-render .tag-label {
+	fill: var(--git-tag-ink) !important;
+}
+
+.git-page .mermaid-widget-render .tag-hole {
+	fill: var(--git-tag-stroke) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   6. Flowcharts and graphs (rebase, reset/revert, fetch/pull, decision trees)
+   Nodes that use classDef keep their own colors: Mermaid writes those as
+   inline !important styles, which beat the rules below. Only unstyled nodes
+   pick up this theme.
+   -------------------------------------------------------------------------- */
+
+.git-page .mermaid-widget-render .node rect,
+.git-page .mermaid-widget-render .node circle,
+.git-page .mermaid-widget-render .node ellipse,
+.git-page .mermaid-widget-render .node polygon,
+.git-page .mermaid-widget-render .node path {
+	fill: var(--git-surface-2) !important;
+	stroke: var(--git-border-strong) !important;
+	stroke-width: 1.5px !important;
+}
+
+.git-page .mermaid-widget-render .node rect {
+	rx: var(--git-radius);
+	ry: var(--git-radius);
+}
+
+/* Text color, skipping labels that classDef already colored inline */
+.git-page .mermaid-widget-render .nodeLabel:not([style*="color"]),
+.git-page .mermaid-widget-render .nodeLabel:not([style*="color"]) p {
+	color: var(--git-text) !important;
+}
+
+/* Edges and arrowheads */
+.git-page .mermaid-widget-render .flowchart-link,
+.git-page .mermaid-widget-render .edgePath .path {
+	stroke: var(--git-edge) !important;
+	stroke-width: 1.75px !important;
+	stroke-linecap: round;
+}
+
+.git-page .mermaid-widget-render marker,
+.git-page .mermaid-widget-render .arrowMarkerPath {
+	fill: var(--git-edge) !important;
+	stroke: var(--git-edge) !important;
+}
+
+/* Edge labels sit on a surface-colored chip so lines never cross the text */
+.git-page .mermaid-widget-render .edgeLabel,
+.git-page .mermaid-widget-render .edgeLabel p,
+.git-page .mermaid-widget-render .edgeLabel span,
+.git-page .mermaid-widget-render .labelBkg {
+	background-color: var(--git-surface) !important;
+	color: var(--git-muted) !important;
+}
+
+.git-page .mermaid-widget-render .edgeLabel rect {
+	fill: var(--git-surface) !important;
+	opacity: 0.95 !important;
+}
+
+/* Subgraphs (BEFORE / AFTER panels) */
+.git-page .mermaid-widget-render .cluster rect {
+	fill: var(--git-surface) !important;
+	stroke: var(--git-border) !important;
+	stroke-width: 1.5px !important;
+	rx: var(--git-radius);
+	ry: var(--git-radius);
+}
+
+.git-page .mermaid-widget-render .cluster-label,
+.git-page .mermaid-widget-render .cluster-label span,
+.git-page .mermaid-widget-render .cluster-label p {
+	color: var(--git-muted) !important;
+	fill: var(--git-muted) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. Widget frame (optional: delete this block if readme.css already frames
+   diagrams)
+   -------------------------------------------------------------------------- */
+
+.git-page .mermaid-widget-render {
+	background: var(--git-surface);
+	border: 1px solid var(--git-border);
+	border-radius: 4px;
+	padding: 16px 12px;
+	margin: 16px 0;
+	overflow-x: auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   8. Motion
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+	.git-page .mermaid-widget-render .commit {
+		transition: none;
+	}
+
+	.git-page .mermaid-widget-render .commit:hover {
+		transform: none;
+	}
+}

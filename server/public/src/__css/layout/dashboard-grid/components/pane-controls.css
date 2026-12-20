@@ -1,0 +1,59 @@
+@media screen and (min-width: 850px) {
+.pane-info-text {
+		font-weight: bold;
+	}
+
+.pane-controls {
+		padding-left: 10px;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: flex-end;
+		background-color: whitesmoke;
+		font-size: 0.75rem;
+		cursor: pointer;
+		height: min-content;
+		height: 28px;
+
+		/* opacity: 0.7; */
+		background-color: whitesmoke;
+
+		/* REMOVE */
+		/* border-bottom: 1px dotted grey; */
+	}
+
+.pane-controls:hover {
+		opacity: 1;
+		background-color: white;
+	}
+
+.btn.pane-resize-btn {
+		font-size: 0.6rem !important;
+		letter-spacing: var(--sidebar-pane-controls-letter-spacing);
+		width: 70px;
+		/* sets a fixed width of 100px */
+		overflow: hidden;
+		/* hides any overflowing text */
+		text-overflow: ellipsis;
+		/* adds an ellipsis to indicate truncated text */
+		white-space: nowrap;
+		/* prevents text from wrapping to a new line */
+		height: 100%;
+		color: white;
+		background-color: 0d6efdde;
+		background-color: var(--color-button-primary);
+		border: none;
+		font-weight: 600;
+	}
+
+.pane-controls.ui.segment .ui.loader {
+		z-index: var(--z-index-9999);
+		background: pink;
+	}
+
+.pane-controls>div {
+		flex: 1;
+		display: flex;
+		justify-content: center;
+	}
+}

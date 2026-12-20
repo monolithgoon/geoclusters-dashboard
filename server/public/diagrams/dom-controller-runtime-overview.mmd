@@ -1,0 +1,76 @@
+flowchart TD
+   START(["Page loads"]) --> BOOT["<b>Boot</b><br/>Set up handlers, load clusters,<br/>build facets, render first pages"]
+   BOOT --> IDLE{{"Waiting for user"}}
+
+   subgraph Browse["1. Browse lists"]
+      A["<b>Browse clusters</b><br/>Search, filter, clear, sort,<br/>page size or mode, scroll, scroll to top"]
+      B["<b>Browse features</b><br/>Search, page size or mode, scroll"]
+      MR1{"Infinite-scroll<br/>mode?"}
+      MR2["<b>renderClusterResultsPage</b><br/><b>renderFeaturePage</b><br/>Selected page + pagination controls"]
+      MR3["<b>Scroll slice</b><br/>Render expanded slice, update summary"]
+      A --> MR1
+      B --> MR1
+      MR1 -->|yes| MR3
+      MR1 -->|no| MR2
+   end
+
+   subgraph Cluster["2. Select a cluster"]
+      C["<b>Click a cluster result</b>"]
+      C1{"Valid selected<br/>cluster?"}
+      C2["<b>clusterFeatsSidebar</b><br/>Activate result, populate details,<br/>show feature cards, resize maps<br/><b>APP_STATE.saveRenderedGeojson</b>"]
+      C --> C1
+      C1 -->|yes| C2
+   end
+
+   subgraph Feature["3. Select a feature"]
+      D["<b>Click a feature card</b><br/>or a plot on the map"]
+      D1{"Selected feature<br/>collapsing?"}
+      D2["<b>expandFeatureCard</b><br/>Expand card, pan to plot, render popup"]
+      D3["<b>Collapse</b><br/>Clear selected-card state,<br/>reset cluster plots"]
+      D --> D1
+      D1 -->|no| D2
+      D1 -->|yes| D3
+   end
+
+   subgraph Dismiss["4. Dismiss"]
+      E["<b>Click outside</b><br/>the selected card"]
+      E1{"Selected card<br/>exists?"}
+      E2["<b>Clear</b><br/>Card and drawer states,<br/>reset cluster plots"]
+      F["<b>Close cluster modal</b>"]
+      F1["<b>resetSelectedCluster</b><br/>Hide modal, clear selected-cluster state"]
+      E --> E1
+      E1 -->|yes| E2
+      F --> F1
+   end
+
+   IDLE -->|"list input"| A
+   IDLE -->|"list input"| B
+   IDLE -->|"click"| C
+   IDLE -->|"click"| D
+   IDLE -->|"click"| E
+   IDLE -->|"click"| F
+
+   MR2 -.-> IDLE
+   MR3 -.-> IDLE
+   C2 -.-> IDLE
+   C1 -.->|no| IDLE
+   D2 -.-> IDLE
+   D3 -.-> IDLE
+   E1 -.->|no| IDLE
+   E2 -.-> IDLE
+   F1 -.-> IDLE
+
+   classDef fn fill:#EFEFEF,stroke:#5E5E5E,color:#2C2C2C
+   classDef action fill:#FAEEDA,stroke:#854F0B,color:#633806
+   classDef decision fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+   classDef idle fill:#E1F5EE,stroke:#0F6E56,color:#085041,stroke-width:2px
+
+   class BOOT,MR2,MR3,C2,D2,D3,E2,F1 fn
+   class A,B,C,D,E,F action
+   class C1,D1,E1,MR1 decision
+   class IDLE idle
+
+   style Browse fill:none,stroke:#999,stroke-dasharray:4 3
+   style Cluster fill:none,stroke:#999,stroke-dasharray:4 3
+   style Feature fill:none,stroke:#999,stroke-dasharray:4 3
+   style Dismiss fill:none,stroke:#999,stroke-dasharray:4 3

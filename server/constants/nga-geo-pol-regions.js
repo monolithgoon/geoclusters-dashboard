@@ -1,5 +1,5 @@
 const NGA_GEO_POL_REGIONS = Object.freeze({
-	NORTH_CENTAL: [
+	NORTH_CENTRAL: [
 		"Benue",
 		"Federal Capital Territory",
 		"Kogi",
@@ -11,8 +11,8 @@ const NGA_GEO_POL_REGIONS = Object.freeze({
 	NORTH_EAST: ["Adamawa", "Bauchi", "Borno", "Gombe", "Taraba", "Yobe"],
 	NORTH_WEST: ["Kaduna", "Katsina", "Kano", "Kebbi", "Sokoto", "Jigawa", "Zamfara"],
 	SOUTH_EAST: ["Abia", "Anambra", "Ebonyi", "Enugu", "Imo"],
-	SOUTH_WEST: ["Ekiti", "Lagos", "Osun", "Ondo", "Ogun", "Oyo"],
 	SOUTH: ["Akwa Ibom", "Bayelsa", "Cross River", "Delta", "Edo", "Rivers"],
+	SOUTH_WEST: ["Ekiti", "Lagos", "Osun", "Ondo", "Ogun", "Oyo"],
 });
 
 module.exports = NGA_GEO_POL_REGIONS;

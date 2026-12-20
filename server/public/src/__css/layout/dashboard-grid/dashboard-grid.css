@@ -1,0 +1,66 @@
+@import url("./components/map-containers.css");
+@import url("./components/pane-controls.css");
+@import url("../dashboard-settings/components/sidebar-layout.css");
+
+@media screen and (min-width: 850px) {
+	body {
+		/* THIS MAKES THE PAGE RESIZE WITH WINDOW */
+		display: flex;
+		overflow: hidden;
+	}
+
+	main {
+		position: relative;
+	}
+
+	.app-container {
+		width: 100vw;
+		height: 100vh;
+		color: black;
+	}
+
+	.app-container .tab-content {
+		width: 100%;
+		position: relative;
+	}
+
+	.base-app-grid-container {
+		padding: var(--app-content-padding) var(--app-content-padding) 0 var(--app-content-padding);
+		display: grid;
+		grid-template-columns: var(--dashboard-grid-template-columns);
+		grid-template-rows: var(--dashboard-grid-template-rows);
+		width: 100%;
+		height: 100vh;
+
+		/* DEFINE THE GRID AREAS WITH NAMED GRID AREAS */
+		grid-template-areas:
+			"left-pane		hidden-pane 	.	header	header"
+			"left-pane		hidden-pane 	. 			. 			right-pane";
+
+		grid-template-areas:
+			"left-pane		hidden-pane 	.	header	header"
+			"left-pane		hidden-pane 	. 	map-controls	right-pane";
+
+		background-color: lightgrey;
+		position: relative;
+	}
+
+	section.basemap-controls-container {
+		grid-area: map-controls;
+		margin: 10px;
+		margin-top: 0;
+	}
+
+	.basemap-controls-placeholder {
+		display: grid;
+		/* border: 2px solid white; */
+		z-index: var(--z-index-500);
+		/* max-width: 35px; */
+	}
+
+	.user-action-container {
+		/* box-shadow: 0 1px 2px rgb(0 0 0 / 15%); */
+		border-bottom: 1px solid var(--color-border-gray-50);
+	}
+
+}

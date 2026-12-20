@@ -1,0 +1,719 @@
+/* Issue backlog page */
+.issue-backlog-page {
+	--issue-backlog-sidebar-width: 280px;
+	--issue-backlog-checkbox-size: 20px;
+	/* Spacing scale: adjust these tokens to tune layout gaps consistently. */
+	--issue-backlog-gap-xs: 0.25rem;
+	--issue-backlog-gap-sm: 0.35rem;
+	--issue-backlog-gap-md: 0.4rem;
+	--issue-backlog-gap-lg: 0.5rem;
+	--issue-backlog-gap-xl: 0.6rem;
+	--issue-backlog-gap-2xl: 1rem;
+	--issue-backlog-gap-none: 0;
+	--issue-backlog-checkbox-gap: var(--issue-backlog-gap-xl);
+	/* Page typography scale: adjust these tokens to tune font sizes consistently. */
+	--issue-backlog-font-size-body: 0.88rem;
+	--issue-backlog-font-size-secondary: 0.88rem;
+	--issue-backlog-font-size-small: 0.8rem;
+	--issue-backlog-font-size-compact: 0.75rem;
+	--issue-backlog-font-size-label: 0.68rem;
+	--issue-backlog-font-size-h1: 1.8rem;
+	--issue-backlog-font-size-h2: 1.3rem;
+	--issue-backlog-font-size-h3: 1.05rem;
+	/* Line-height scale: adjust these tokens to tune reading density consistently. */
+	--issue-backlog-line-height-body: 1.4;
+	--issue-backlog-line-height-heading: 1.3;
+	--issue-backlog-line-height-pill: 1.5;
+	display: grid;
+	grid-template-columns: var(--issue-backlog-sidebar-width) minmax(0, 1fr);
+	width: 100%;
+	height: 100vh;
+	overflow: hidden;
+	background: #fff;
+	color: #20242a;
+	font-family: "Roboto", sans-serif;
+	font-size: var(--issue-backlog-font-size-body);
+}
+
+.issue-backlog-menu-toggle,
+.issue-backlog-sidebar-backdrop {
+	display: none;
+}
+
+.issue-backlog-sidebar {
+	position: relative;
+	height: 100vh;
+	overflow-y: auto;
+	padding: 1rem 0.75rem 5rem;
+	border-right: 1px solid #e4e7eb;
+	background: #f7f8fa;
+}
+
+.issue-backlog-sidebar-wash {
+	position: fixed;
+	z-index: 30;
+	display: none;
+	pointer-events: none;
+}
+
+.issue-backlog-sidebar-wash.is-visible {
+	display: block;
+}
+
+.issue-backlog-sidebar-wash--top {
+	background: linear-gradient(to bottom, rgb(255 255 255 / 78%), rgb(255 255 255 / 0%) 100%);
+}
+
+.issue-backlog-sidebar-wash--bottom {
+	background: linear-gradient(to top, rgb(255 255 255 / 78%), rgb(255 255 255 / 0%) 100%);
+}
+
+.issue-backlog-issue-list {
+	display: grid;
+	gap: var(--issue-backlog-gap-xs);
+}
+
+.issue-backlog-summary-link {
+	display: block;
+	margin-bottom: 0.75rem;
+	padding: 0.55rem 0.6rem;
+	border: 1px solid #d5dbe2;
+	background: #fff;
+	color: #3a414a;
+	font-size: var(--issue-backlog-font-size-secondary);
+	text-decoration: none;
+}
+
+.issue-backlog-summary-link:hover {
+	background: #e9edf2;
+	color: #20242a;
+}
+
+.issue-backlog-issue {
+	display: grid;
+	padding: 0.55rem 0.6rem;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	color: #3a414a;
+	font-size: var(--issue-backlog-font-size-small);
+}
+
+.issue-backlog-nav-link-level-3 {
+	margin-left: 0.75rem;
+}
+ 
+.issue-backlog-issue > span:nth-of-type(2) {
+  color: #20242a;
+  font-weight: 400;
+}
+
+.issue-backlog-issue.is-active {
+	border-color: #b7c0ca;
+}
+
+.issue-backlog-issue:hover {
+	background: #e9edf2;
+	color: #20242a;
+}
+
+.issue-backlog-issue-id {
+	color: #65707d;
+	font-size: var(--issue-backlog-font-size-label);
+	font-weight: 700;
+}
+
+.issue-backlog-main {
+	position: relative;
+	min-width: 0;
+	height: 100vh;
+	overflow-y: auto;
+}
+
+.issue-backlog-header {
+	display: flex;
+	align-items: center;
+	position: sticky;
+	top: 0;
+	z-index: 5;
+	gap: var(--issue-backlog-gap-lg);
+	padding: 1rem clamp(1.25rem, 5vw, 4rem);
+	border-bottom: 1px solid #e4e7eb;
+	background: rgb(255 255 255 / 96%);
+	color: #65707d;
+	font-size: var(--issue-backlog-font-size-small);
+}
+
+.issue-backlog-content {
+	position: relative;
+	max-width: 980px;
+	margin: 0 auto;
+	padding: 1rem 1rem 4rem clamp(1.25rem, 5vw, 4rem);
+	line-height: var(--issue-backlog-line-height-body);
+	margin-left: 2rem;
+}
+
+.issue-backlog-summary-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--issue-backlog-gap-2xl);
+	margin-bottom: 0.65rem;
+}
+
+.issue-backlog-section-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: var(--issue-backlog-gap-2xl);
+	margin-bottom: 0.65rem;
+}
+
+.issue-backlog-section-heading h2 {
+	flex: 1;
+	margin: 1.8rem 0 0;
+}
+
+.issue-backlog-section-heading select,
+.issue-backlog-section-heading input[type="search"] {
+	flex: 0 0 auto;
+	padding: 0.4rem 0.6rem;
+	border: 1px solid #d5dbe2;
+	border-radius: 4px;
+	background: #fff;
+	color: #3a414a;
+	font: inherit;
+	font-size: var(--issue-backlog-font-size-small);
+	cursor: pointer;
+}
+
+.issue-backlog-section-heading input[type="search"] {
+	width: 12rem;
+	cursor: text;
+}
+
+.issue-backlog-section-filters {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: var(--issue-backlog-gap-lg);
+	margin-top: 1.1rem;
+	margin-left: auto;
+}
+
+.issue-backlog-summary-heading h2 {
+	flex: 1;
+	margin: 1.8rem 0 0;
+}
+
+.issue-backlog-summary-heading select,
+.issue-backlog-summary-heading input[type="search"] {
+	flex: 0 0 auto;
+	padding: 0.4rem 0.6rem;
+	border: 1px solid #d5dbe2;
+	border-radius: 4px;
+	background: #fff;
+	color: #3a414a;
+	font: inherit;
+	font-size: var(--issue-backlog-font-size-small);
+	cursor: pointer;
+}
+
+.issue-backlog-summary-heading input[type="search"] {
+	width: 12rem;
+	cursor: text;
+}
+
+.issue-backlog-summary-filters {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: var(--issue-backlog-gap-lg);
+	margin-top: 1.1rem;
+	margin-left: auto;
+}
+
+.issue-backlog-content h1,
+.issue-backlog-content h2,
+.issue-backlog-content h3 {
+	margin: 1.8rem 0 0.65rem;
+	color: #20242a;
+	line-height: var(--issue-backlog-line-height-heading);
+}
+
+.issue-backlog-content h1 {
+	margin-top: 0;
+	font-size: var(--issue-backlog-font-size-h1);
+}
+
+.issue-backlog-content h2 {
+	padding-bottom: 0.35rem;
+	border-bottom: 1px solid #e4e7eb;
+	font-size: var(--issue-backlog-font-size-h2);
+}
+
+.issue-backlog-content h3 {
+	font-size: var(--issue-backlog-font-size-h3);
+}
+
+.issue-backlog-content #summary,
+.issue-backlog-content h3[id],
+.issue-backlog-feature {
+	scroll-margin-top: 24px;
+}
+
+.issue-backlog-content p,
+.issue-backlog-content ul,
+.issue-backlog-content ol,
+.issue-backlog-content table,
+.issue-backlog-content blockquote {
+	margin: 1rem 0;
+}
+
+.issue-backlog-content ol {
+	padding-left: 1.4rem;
+}
+
+.issue-backlog-content li {
+	margin: 0.25rem 0;
+}
+
+/*
+ * Bullets and checklist rows share one two-column layout: a fixed marker
+ * column (the checkbox, or a dot centred on the same axis) and a text column.
+ */
+.issue-backlog-content ul {
+	padding-left: 0;
+	list-style: none;
+}
+
+.issue-backlog-content ul > li {
+	position: relative;
+	display: block;
+	min-height: var(--issue-backlog-checkbox-size);
+	margin: 0.35rem 0;
+	padding-left: calc(var(--issue-backlog-checkbox-size) + var(--issue-backlog-checkbox-gap));
+	list-style: none;
+}
+
+.issue-backlog-content ul > li::before {
+	content: "";
+	position: absolute;
+	top: calc(0.15rem + (var(--issue-backlog-checkbox-size) - 6px) / 2);
+	left: calc((var(--issue-backlog-checkbox-size) - 6px) / 2);
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #111;
+}
+
+/* Checklist rows draw the checkbox instead of the dot */
+.issue-backlog-content ul > li:is(.task-list-item, :has(> .xbox), :has(> input[type="checkbox"]), :has(> .feature-backlog-checkbox))::before {
+	content: none;
+}
+
+.issue-backlog-content li > .xbox,
+.issue-backlog-content li > input[type="checkbox"],
+.issue-backlog-content li > .feature-backlog-checkbox {
+	position: absolute;
+	top: 0.15rem;
+	left: 0;
+	margin: 0;
+}
+
+.issue-backlog-content ol > li:is(.task-list-item, :has(> .xbox), :has(> input[type="checkbox"]), :has(> .feature-backlog-checkbox)) {
+	position: relative;
+	margin: 0.35rem 0;
+	padding-left: calc(var(--issue-backlog-checkbox-size) + var(--issue-backlog-checkbox-gap));
+}
+
+.issue-backlog-page .feature-backlog-checkbox {
+	width: 16px;
+	height: 16px;
+}
+
+/* Text beside a checked box is slightly greyed out */
+.issue-backlog-content li:is(.task-list-item-checked, :has(> .xbox input:checked), :has(> input:checked)),
+.issue-backlog-content li:is(.task-list-item-checked, :has(> .xbox input:checked), :has(> input:checked)) a,
+.issue-backlog-content li:is(.task-list-item-checked, :has(> .xbox input:checked), :has(> input:checked)) code {
+	color: #7d8691;
+}
+
+.issue-backlog-scroll-control {
+	position: fixed;
+	z-index: 20;
+	bottom: 1rem;
+	left: calc(var(--issue-backlog-sidebar-width) - 3.25rem);
+	display: grid;
+	overflow: hidden;
+	border: 1px solid #000;
+	border-radius: 4px;
+	background: #fff;
+	box-shadow: none;
+}
+
+.issue-backlog-main-scroll-control {
+	right: 1rem;
+	left: auto;
+}
+
+.issue-backlog-scroll-button {
+	display: grid;
+	width: 2.5rem;
+	height: 2.25rem;
+	place-items: center;
+	padding: 0;
+	border: 0;
+	background: #fff;
+	color: #3a414a;
+	cursor: pointer;
+}
+
+.issue-backlog-scroll-button + .issue-backlog-scroll-button {
+	border-top: 1px solid #000;
+}
+
+.issue-backlog-scroll-button:hover {
+	background: #f1f3f5;
+}
+
+.issue-backlog-scroll-button svg {
+	width: 1.1rem;
+	height: 1.1rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 2;
+}
+
+.issue-backlog-content table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--issue-backlog-font-size-secondary);
+}
+
+.issue-backlog-content th,
+.issue-backlog-content td {
+	padding: 0.3rem;
+	border-bottom: 1px solid #e4e7eb;
+	text-align: left;
+	vertical-align: middle;
+}
+
+.issue-backlog-content th {
+	background: #f7f8fa;
+	font-weight: 700;
+}
+
+.issue-backlog-content .issue-backlog-summary-heading + table th:nth-child(4),
+.issue-backlog-content .issue-backlog-summary-heading + table td:nth-child(4) {
+	padding-left: 0.3rem;
+	text-align: left;
+}
+
+.issue-backlog-content .issue-backlog-progress {
+	display: block;
+	width: 7.5rem;
+	height: 0.75rem;
+	margin: 0 auto 0 0;
+	shape-rendering: crispEdges;
+}
+
+.issue-backlog-content a {
+	color: #245c93;
+	text-decoration: underline !important;
+}
+
+.issue-backlog-content pre {
+	overflow-x: auto;
+	padding: 0.9rem;
+	background: #f7f8fa;
+}
+
+.issue-backlog-code-block {
+	overflow: hidden;
+	margin: 1rem 0;
+	border: 1px solid #d5dbe2;
+	border-radius: 6px;
+	background: #fff;
+}
+
+.issue-backlog-code-block summary {
+	padding: 0.55rem 0.8rem;
+	color: #59636f;
+	cursor: pointer;
+	font-size: var(--issue-backlog-font-size-small);
+}
+
+.issue-backlog-code-block pre {
+	margin: 0;
+	border-top: 1px solid #e4e7eb;
+}
+
+.issue-backlog-content code {
+	font-family: monospace;
+}
+
+.issue-backlog-content blockquote {
+	padding-left: 1rem;
+	border-left: 3px solid #d5dbe2;
+	color: #59636f;
+}
+
+/* "Last reviewed" line directly under each feature title */
+.issue-backlog-content .issue-backlog-reviewed {
+	margin: 0 0 0.35rem;
+	color: #65707d;
+	font-size: var(--issue-backlog-font-size-small);
+}
+
+.issue-backlog-content .issue-backlog-reviewed strong {
+	font-weight: 600;
+}
+
+.issue-backlog-content .issue-backlog-reviewed + p {
+	margin-top: 0.35rem;
+}
+
+/* Status legend table */
+.issue-backlog-content .issue-backlog-legend {
+	width: auto;
+	max-width: 100%;
+}
+
+.issue-backlog-content .issue-backlog-legend td:first-child {
+	white-space: nowrap;
+}
+
+.issue-backlog-content .issue-backlog-legend code {
+	padding: 0.1rem 0.45rem;
+	border: 1px solid #d5dbe2;
+	border-radius: 3px;
+	background: #f7f8fa;
+	font-size: var(--issue-backlog-font-size-small);
+}
+
+/* Last reviewed / Status / Priority pills: [label | value] */
+.issue-backlog-content .issue-backlog-meta {
+	display: grid;
+	gap: var(--issue-backlog-gap-md);
+	margin: 0.5rem 0 1rem;
+}
+
+.issue-backlog-meta-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--issue-backlog-gap-md) var(--issue-backlog-gap-xl);
+}
+
+.issue-backlog-pill {
+	display: inline-grid;
+	grid-template-columns: auto auto;
+	overflow: hidden;
+	border: 1px solid #d5dbe2;
+	border-radius: 3px;
+	font-size: var(--issue-backlog-font-size-compact);
+	line-height: var(--issue-backlog-line-height-pill);
+}
+
+.issue-backlog-pill-label,
+.issue-backlog-pill-value {
+	padding: 0.1rem 0.75rem;
+}
+
+.issue-backlog-pill-label {
+	box-sizing: border-box;
+	min-width: 3.3rem;
+	border-right: 1px solid #d5dbe2;
+	background: #f1f3f5;
+	color: #65707d;
+}
+
+.issue-backlog-pill-value {
+	background: #fff;
+	color: #20242a;
+	font-weight: 600;
+}
+
+/* Items removed by the summary filters */
+.issue-backlog-issue[hidden],
+.issue-backlog-feature[hidden],
+.issue-backlog-content tr[hidden] {
+	display: none !important;
+}
+
+.issue-backlog-content .issue-backlog-empty {
+	color: #65707d;
+}
+
+@media screen and (max-width: 900px) {
+	.issue-backlog-page {
+		--issue-backlog-sidebar-width: 220px;
+		grid-template-columns: 220px minmax(0, 1fr);
+	}
+
+	.issue-backlog-content {
+		margin-left: 0;
+		padding-inline: clamp(1rem, 4vw, 2rem);
+	}
+}
+
+@media screen and (max-width: 760px) {
+	.issue-backlog-page {
+		grid-template-columns: minmax(0, 1fr);
+		height: 100vh;
+		height: 100dvh;
+	}
+
+	.issue-backlog-sidebar {
+		position: fixed;
+		top: 0;
+		left: 0;
+		z-index: 110;
+		width: min(86vw, 320px);
+		height: 100vh;
+		height: 100dvh;
+		max-height: none;
+		padding: 1rem 0.75rem 5rem;
+		border-right: 1px solid #e4e7eb;
+		transform: translateX(-101%);
+		transition: transform 0.2s ease;
+	}
+
+	.issue-backlog-sidebar.is-open {
+		transform: translateX(0);
+	}
+
+	.issue-backlog-issue-list {
+		display: grid;
+	}
+
+	.issue-backlog-issue {
+		min-width: 0;
+	}
+
+	.issue-backlog-nav-link-level-3 {
+		margin-left: 0;
+	}
+
+	.issue-backlog-sidebar .issue-backlog-scroll-control {
+		display: none;
+	}
+
+	.issue-backlog-sidebar-backdrop {
+		position: fixed;
+		inset: 0;
+		z-index: 100;
+		display: block;
+		background: rgb(32 36 42 / 46%);
+	}
+
+	.issue-backlog-sidebar-backdrop[hidden] {
+		display: none;
+	}
+
+	.issue-backlog-menu-toggle {
+		display: grid;
+		width: 2.25rem;
+		height: 2.25rem;
+		flex: 0 0 2.25rem;
+		place-items: center;
+		padding: 0;
+		border: 1px solid #b9c0c8;
+		border-radius: 4px;
+		background: #fff;
+		color: #3a414a;
+		cursor: pointer;
+	}
+
+	.issue-backlog-menu-toggle svg {
+		width: 1.25rem;
+		height: 1.25rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-linecap: round;
+		stroke-width: 2;
+	}
+
+	.issue-backlog-main {
+		height: 100%;
+		min-height: 0;
+	}
+
+	.issue-backlog-header {
+		flex-wrap: wrap;
+		padding-inline: 1.25rem;
+	}
+
+	.issue-backlog-content {
+		padding: 1rem 1.25rem 4rem;
+	}
+
+	.issue-backlog-summary-heading,
+	.issue-backlog-section-heading {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: var(--issue-backlog-gap-none);
+	}
+
+	.issue-backlog-summary-filters,
+	.issue-backlog-section-filters {
+		width: 100%;
+		margin-top: 0.5rem;
+		margin-left: 0;
+		justify-content: flex-start;
+	}
+
+	.issue-backlog-content table {
+		display: block;
+		max-width: 100%;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+}
+
+@media screen and (max-width: 480px) {
+	.issue-backlog-page {
+		--issue-backlog-font-size-h1: 1.45rem;
+		--issue-backlog-font-size-h2: 1.15rem;
+		--issue-backlog-font-size-h3: 1rem;
+	}
+
+	.issue-backlog-sidebar {
+		padding-inline: 0.5rem;
+	}
+
+	.issue-backlog-header {
+		padding: 0.75rem 1rem;
+	}
+
+	.issue-backlog-content {
+		padding: 1rem 0.75rem 3.5rem;
+	}
+
+	.issue-backlog-summary-heading select,
+	.issue-backlog-summary-heading input[type="search"],
+	.issue-backlog-section-heading select,
+	.issue-backlog-section-heading input[type="search"] {
+		width: 100%;
+		max-width: 100%;
+	}
+
+	.issue-backlog-summary-filters,
+	.issue-backlog-section-filters {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.issue-backlog-pill {
+		max-width: 100%;
+		grid-template-columns: auto minmax(0, 1fr);
+	}
+
+	.issue-backlog-pill-value {
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+}

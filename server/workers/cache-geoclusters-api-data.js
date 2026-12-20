@@ -75,11 +75,11 @@ async function fetchDBCollectionData(url, apiAccessToken) {
 		const apiResponse = await axiosRequest;
 		const collectionData = apiResponse.data;
 
-		// REMOVE > UN-USED
-		// CREATE A TIME STAMP STRING TO APPEND TO THE FILE NAME
-		let requestTimeStr = new Date(Date.parse(apiResponse.data.requested_at)).toISOString();
-		requestTimeStr = requestTimeStr.replace(/:/g, ".");
-		requestTimeStr = requestTimeStr.replace(/T/g, "-T");
+		// // REMOVE > UN-USED
+		// // CREATE A TIME STAMP STRING TO APPEND TO THE FILE NAME
+		// let requestTimeStr = new Date(Date.parse(apiResponse.data.requested_at)).toISOString();
+		// requestTimeStr = requestTimeStr.replace(/:/g, ".");
+		// requestTimeStr = requestTimeStr.replace(/T/g, "-T");
 
 		return collectionData;
 	} catch (axiosError) {

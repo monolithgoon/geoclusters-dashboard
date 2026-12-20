@@ -1,0 +1,35 @@
+.backlog-focus-box {
+	position: absolute;
+	z-index: 1;
+	top: 0;
+	left: 0;
+	width: 0;
+	height: 0;
+	box-sizing: border-box;
+	border: 1px dotted #adb3b9;
+	border: 1px solid darkgray;
+	border-radius: 6px;
+	opacity: 0;
+	pointer-events: none;
+	transition: top 0.2s ease, left 0.2s ease, width 0.2s ease, height 0.2s ease, opacity 0.15s ease;
+}
+
+.backlog-focus-box.is-visible {
+	opacity: 1;
+}
+
+.backlog-focus-box.is-complete {
+	border-color: #278345;
+	background: rgb(39 131 69 / 5%);
+}
+
+.backlog-focus-box.is-in-progress {
+	/* background: rgb(251 251 242 / 24%); */
+	border-color: darkorange;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.backlog-focus-box {
+		transition: none;
+	}
+}

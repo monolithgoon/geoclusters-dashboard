@@ -1,0 +1,50 @@
+extends dashboard-index
+
+block dashboard-head-scripts
+  link(rel='stylesheet' href='/src/__css/entrypoints/decisions.css')
+
+block dashboard
+  main.readme-page.decisions-page
+    aside#decisions-sidebar.readme-sidebar(aria-label='Architecture decision navigation')
+      nav.readme-section-list(aria-label='Architecture decisions')
+        each decision in decisions
+          a.readme-section(href=`#${decision.id}`)
+            strong= decision.label
+            |  #{decision.title}
+
+    section.readme-main.decisions-main
+      header.readme-header
+        button.readme-menu-toggle(type='button' aria-controls='decisions-sidebar' aria-expanded='false' aria-label='Open navigation')
+          svg(viewBox='0 0 24 24' aria-hidden='true')
+            path(d='M4 6h16M4 12h16M4 18h16')
+        a(href='/') Dashboard
+        span /
+        a(href='/docs/diagrams/frontend.html') Frontend diagrams
+        span /
+        span Decisions
+
+      .decisions-layout
+        article.readme-content.decisions-intro!= introHtml
+
+        each decision in decisions
+          article.readme-content.decision-header!= decision.headerHtml
+
+          - const contextSection = decision.sections.find(section => section.id === 'context')
+          - const targetSectionIds = ['target-module-boundaries', 'target-directory-structure', 'settings-state-flow', 'settings-focused-directory-structure']
+          - const targetSections = decision.sections.filter(section => targetSectionIds.includes(section.id))
+          if contextSection && targetSections.length
+            .decision-context-target
+              .decision-content-column
+                article.readme-content.decision-section.decision-context!= contextSection.html
+                each section in decision.sections
+                  if section.id !== 'context' && !targetSectionIds.includes(section.id)
+                    article.readme-content.decision-section.decision-full!= section.html
+              .decision-target-column
+                each section in targetSections
+                  article.readme-content.decision-section.decision-target!= section.html
+          else
+            each section in decision.sections
+              article.readme-content.decision-section.decision-full!= section.html
+
+    .readme-sidebar-backdrop(hidden)
+    script(type='module' src='/src/__js/features/readme.js')

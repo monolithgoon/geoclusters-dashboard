@@ -1,0 +1,15 @@
+/* ACCORDIONS */
+
+.accordion-button:after {
+   transition: none;
+}
+
+.accordion-body > div:hover {
+   background: grey;
+   color: white;
+}
+
+#poi_overlays_accordion_content .accordion-body .form-check {
+   padding: 0 10px 0 30px;
+   cursor: pointer;
+}

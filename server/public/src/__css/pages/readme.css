@@ -1,0 +1,583 @@
+/* README page */
+.readme-page {
+	--readme-sidebar-width: 280px;
+	--readme-gap-xs: 0.25rem;
+	--readme-gap-lg: 0.5rem;
+	--readme-gap-2xl: 1rem;
+	--readme-font-size-body: 0.88rem;
+	--readme-font-size-secondary: 0.88rem;
+	--readme-font-size-small: 0.8rem;
+	--readme-font-size-compact: 0.75rem;
+	--readme-font-size-h1: 1.8rem;
+	--readme-font-size-h2: 1.3rem;
+	--readme-font-size-h3: 1.05rem;
+	--readme-line-height-body: 1.4;
+	--readme-line-height-heading: 1.3;
+	display: grid;
+	grid-template-columns: var(--readme-sidebar-width) minmax(0, 1fr);
+	width: 100%;
+	height: 100vh;
+	overflow: hidden;
+	background: #fff;
+	color: #20242a;
+	font-family: "Roboto", sans-serif;
+	font-size: var(--readme-font-size-body);
+}
+
+.readme-menu-toggle,
+.readme-sidebar-backdrop {
+	display: none;
+}
+
+.readme-sidebar {
+	position: relative;
+	height: 100vh;
+	overflow-y: auto;
+	padding: 1rem 0.75rem 5rem;
+	border-right: 1px solid #e4e7eb;
+	background: #f7f8fa;
+}
+
+.readme-home-link {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	display: block;
+	margin: -1rem 0 0.75rem;
+	padding: 0.6rem;
+	border: 1px solid #d5dbe2;
+	background: #fff;
+	color: #3a414a;
+	font-size: var(--readme-font-size-secondary);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.readme-home-link:hover {
+	background: #e9edf2;
+	color: #20242a;
+}
+
+.readme-section-list {
+	display: grid;
+	gap: var(--readme-gap-xs);
+}
+
+.readme-section {
+	display: block;
+	padding: 0.25rem 0.6rem;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	color: #3a414a;
+	font-size: var(--readme-font-size-small);
+	text-decoration: none;
+}
+
+/* .readme-nav-link-level-2 {
+	font-weight: 500;
+} */
+
+.readme-nav-link-level-3 {
+	margin-left: 1.0rem;
+}
+
+.readme-section.is-active {
+	border-color: #b7c0ca;
+}
+
+.readme-section:hover {
+	background: #e9edf2;
+	color: #20242a;
+}
+
+.readme-main {
+	position: relative;
+	min-width: 0;
+	height: 100vh;
+	overflow-y: auto;
+	scroll-behavior: smooth;
+}
+
+.readme-header {
+	display: flex;
+	align-items: center;
+	gap: var(--readme-gap-lg);
+	padding: 1rem clamp(1.25rem, 5vw, 4rem);
+	border-bottom: 1px solid #e4e7eb;
+	background: rgb(255 255 255 / 96%);
+	color: #65707d;
+	font-size: var(--readme-font-size-small);
+	position: sticky;
+	top: 0;
+	z-index: 5;
+}
+
+.readme-header a {
+	color: #3a414a;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.readme-content {
+	position: relative;
+	max-width: 980px;
+	margin: 0 auto;
+	margin-left: 2rem;
+	padding: 1rem 1rem 4rem clamp(1.25rem, 5vw, 4rem);
+	line-height: var(--readme-line-height-body);
+}
+
+.readme-content h1,
+.readme-content h2,
+.readme-content h3 {
+	margin: 1.8rem 0 0.65rem;
+	color: #20242a;
+	line-height: var(--readme-line-height-heading);
+}
+
+.readme-content h1 {
+	margin-top: 0;
+	font-size: var(--readme-font-size-h1);
+}
+
+.readme-content h2 {
+	padding-bottom: 0.35rem;
+	border-bottom: 1px solid #e4e7eb;
+	font-size: var(--readme-font-size-h2);
+}
+
+.readme-content h3 {
+	font-size: var(--readme-font-size-h3);
+}
+
+.readme-content p,
+.readme-content ul,
+.readme-content ol,
+.readme-content table,
+.readme-content blockquote {
+	margin-top: 0;
+	margin-bottom: 0.85rem;
+}
+
+.readme-content ul,
+.readme-content ol {
+	padding-left: 0;
+	list-style: none;
+}
+
+.readme-content li {
+	position: relative;
+	margin: 0.35rem 0;
+	padding-left: 1.35rem;
+	list-style: none;
+}
+
+.readme-content ul > li::before {
+	content: "";
+	position: absolute;
+	top: 0.55em;
+	left: 0;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #65707d;
+}
+
+.readme-content ul.readme-feature-list > li {
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+	gap: 0.6rem;
+	min-height: 20px;
+	padding-left: 0;
+}
+
+.readme-content ul.readme-feature-list > li::before {
+	content: none;
+}
+
+.readme-content ul.readme-feature-list .xbox {
+	margin-top: 0.05rem;
+}
+
+.readme-feature-copy {
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+.readme-content ol {
+	counter-reset: readme-counter;
+}
+
+.readme-content ol > li {
+	counter-increment: readme-counter;
+	padding-left: 1.35rem;
+}
+
+.readme-content ol > li::before {
+	content: counter(readme-counter) ".";
+	position: absolute;
+	top: 0;
+	left: 0;
+	color: #65707d;
+	font-variant-numeric: tabular-nums;
+}
+
+.readme-content a {
+	color: #155c9c;
+}
+
+.readme-content code {
+	padding: 0.12rem 0.28rem;
+	border-radius: 3px;
+	background: #f1f3f5;
+	color: #353b43;
+	color: black;
+	font-size: 0.86em;
+}
+
+.readme-content pre {
+	position: relative;
+	overflow-x: auto;
+	margin: 0.75rem 0 1rem;
+	padding: 0.85rem 4.5rem 0.85rem 0.85rem;
+	border: 1px solid #dfe3e8;
+	border-radius: 5px;
+	background: #f7faff;
+	background: gainsboro;
+	background: #d1d8e3;
+}
+
+.readme-content pre code {
+	padding: 0;
+	background: transparent;
+	font-size: inherit;
+}
+
+.readme-copy-button {
+	position: absolute;
+	top: 0.45rem;
+	right: 0.45rem;
+	min-width: 3.5rem;
+	height: 2rem;
+	border: 1px solid #b9c0c8;
+	border-radius: 4px;
+	background: #fff;
+	color: #3a414a;
+	font: inherit;
+	font-size: var(--readme-font-size-compact);
+	cursor: pointer;
+}
+
+.readme-copy-button:hover {
+	background: #e9edf2;
+}
+
+.readme-copy-button:focus-visible {
+	outline: 2px solid #378add;
+	outline-offset: 2px;
+}
+
+.readme-content table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.readme-content th,
+.readme-content td {
+	padding: 0.55rem 0.65rem;
+	border: 1px solid #dfe3e8;
+	text-align: left;
+	vertical-align: top;
+}
+
+.readme-content th {
+	background: #f7f8fa;
+}
+
+.readme-content blockquote {
+	box-sizing: border-box;
+	margin: 1rem 0;
+	padding: 0.85rem 1rem;
+	border: 1px solid #adb3b9;
+	border-radius: 6px;
+	background: rgb(173 179 185 / 4%);
+	color: #3a414a;
+}
+
+.readme-content blockquote p {
+	margin: 0;
+	line-height: 1.55;
+}
+
+.readme-content img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin: 1rem 0 1.25rem;
+	border: 1px solid #dfe3e8;
+	border-radius: 5px;
+	background: #f7f8fa;
+}
+
+.readme-gallery-section {
+	margin: 0.75rem 0 1.25rem;
+}
+
+.readme-gallery-controls {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 0.45rem;
+	color: #65707d;
+	font-size: var(--readme-font-size-small);
+}
+
+.readme-gallery-actions {
+	display: flex;
+	gap: 0.35rem;
+}
+
+.readme-gallery-button {
+	display: grid;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 1px solid #b9c0c8;
+	border-radius: 4px;
+	background: #fff;
+	color: #3a414a;
+	place-items: center;
+	cursor: pointer;
+}
+
+.readme-gallery-button:hover {
+	background: #e9edf2;
+}
+
+.readme-gallery-track {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(260px, 48%);
+	gap: 0.75rem;
+	overflow-x: auto;
+	padding-bottom: 0.5rem;
+	scroll-behavior: smooth;
+	scroll-snap-type: x mandatory;
+}
+
+.readme-gallery-track::-webkit-scrollbar {
+	height: 8px;
+}
+
+.readme-gallery-track::-webkit-scrollbar-thumb {
+	border: 2px solid #fff;
+	border-radius: 999px;
+	background: #c7ccd2;
+}
+
+.readme-gallery-item {
+	margin: 0;
+	scroll-snap-align: start;
+}
+
+.readme-gallery-item img {
+	width: 100%;
+	max-height: 260px;
+	margin: 0;
+	object-fit: cover;
+	object-position: top;
+}
+
+.readme-scroll-control {
+	display: grid;
+	grid-template-columns: repeat(2, 34px);
+	gap: var(--readme-gap-lg);
+}
+
+.readme-sidebar .readme-scroll-control {
+	position: absolute;
+	left: 0.75rem;
+	bottom: 0.75rem;
+	z-index: 20;
+}
+
+.readme-scroll-button {
+	display: grid;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 1px solid #b9c0c8;
+	border-radius: 4px;
+	background: #fff;
+	color: #3a414a;
+	place-items: center;
+	cursor: pointer;
+}
+
+.readme-scroll-button:hover {
+	background: #e9edf2;
+}
+
+.readme-scroll-button:focus-visible {
+	outline: 2px solid #378add;
+	outline-offset: 2px;
+}
+
+.readme-scroll-button svg {
+	width: 16px;
+	height: 16px;
+	fill: none;
+	stroke: currentColor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 2;
+}
+
+.readme-main-scroll-control {
+	position: fixed;
+	right: 1rem;
+	bottom: 1rem;
+	z-index: 20;
+}
+
+@media screen and (max-width: 900px) {
+	.readme-page {
+		grid-template-columns: 220px minmax(0, 1fr);
+	}
+
+	.readme-content {
+		margin-left: 0;
+		padding-inline: clamp(1rem, 4vw, 2rem);
+	}
+}
+
+@media screen and (max-width: 760px) {
+	.readme-page {
+		grid-template-columns: minmax(0, 1fr);
+		height: 100vh;
+		height: 100dvh;
+	}
+
+	.readme-sidebar {
+		position: fixed;
+		top: 0;
+		left: 0;
+		z-index: 110;
+		width: min(86vw, 320px);
+		height: 100vh;
+		height: 100dvh;
+		max-height: none;
+		padding: 1rem 0.75rem 5rem;
+		border-right: 1px solid #e4e7eb;
+		transform: translateX(-101%);
+		transition: transform 0.2s ease;
+	}
+
+	.readme-sidebar.is-open {
+		transform: translateX(0);
+	}
+
+	.readme-home-link {
+		position: static;
+		margin: 0 0 0.75rem;
+		padding: 0.6rem;
+	}
+
+	.readme-section-list {
+		display: grid;
+	}
+
+	.readme-section {
+		min-width: 0;
+	}
+
+	.readme-nav-link-level-3 {
+		margin-left: 0;
+	}
+
+	.readme-sidebar .readme-scroll-control {
+		display: none;
+	}
+
+	.readme-sidebar-backdrop {
+		position: fixed;
+		inset: 0;
+		z-index: 100;
+		display: block;
+		background: rgb(32 36 42 / 46%);
+	}
+
+	.readme-sidebar-backdrop[hidden] {
+		display: none;
+	}
+
+	.readme-menu-toggle {
+		display: grid;
+		width: 2.25rem;
+		height: 2.25rem;
+		flex: 0 0 2.25rem;
+		place-items: center;
+		padding: 0;
+		border: 1px solid #b9c0c8;
+		border-radius: 4px;
+		background: #fff;
+		color: #3a414a;
+		cursor: pointer;
+	}
+
+	.readme-menu-toggle svg {
+		width: 1.25rem;
+		height: 1.25rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-linecap: round;
+		stroke-width: 2;
+	}
+
+	.readme-main {
+		height: 100%;
+		min-height: 0;
+	}
+
+	.readme-header {
+		padding-inline: 1.25rem;
+	}
+
+	.readme-content {
+		padding: 1rem 1.25rem 4rem;
+	}
+
+	.readme-content table {
+		display: block;
+		max-width: 100%;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+}
+
+@media screen and (max-width: 480px) {
+	.readme-page {
+		--readme-font-size-h1: 1.45rem;
+		--readme-font-size-h2: 1.15rem;
+		--readme-font-size-h3: 1rem;
+	}
+
+	.readme-sidebar {
+		padding-inline: 0.5rem;
+	}
+
+	.readme-header {
+		padding: 0.75rem 1rem;
+	}
+
+	.readme-content {
+		padding: 1rem 0.75rem 3.5rem;
+	}
+
+	.readme-gallery-track {
+		grid-auto-columns: 85%;
+	}
+
+}

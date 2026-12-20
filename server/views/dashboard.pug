@@ -1,11 +1,17 @@
 extends dashboard-index
 
+block page-styles
+  link(rel='stylesheet' href='/src/__css/entrypoints/dashboard.css')
+
 //- APPEND THESE MAP SCRIPTS TO THE HEAD OF index.pug
 block append dashboard-head-scripts
 
-  //- MAPBOX GL V2.3.0
-  script(src='https://api.mapbox.com/mapbox-gl-js/v1.10.1/mapbox-gl.js')
-  link(href='https://api.mapbox.com/mapbox-gl-js/v1.10.1/mapbox-gl.css' rel='stylesheet')
+  meta(name="mapbox-public-token" content=mapsApiTokens.DASHBOARD.MAPBOX)
+  meta(name="bing-maps-api-key" content=mapsApiTokens.DASHBOARD.BING)
+
+  //- Mapbox GL JS 3 supports fill-extrusion ambient occlusion.
+  script(src='https://api.mapbox.com/mapbox-gl-js/v3.0.0/mapbox-gl.js')
+  link(href='https://api.mapbox.com/mapbox-gl-js/v3.0.0/mapbox-gl.css' rel='stylesheet')
 
   //- LEAFLET
   script(src='https://unpkg.com/leaflet@1.7.1/dist/leaflet.js' integrity='sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA==' crossorigin='')
@@ -94,7 +100,7 @@ block dashboard
 
                 .pane-controls
                   .pane-info-text.flex-1.flex-row-center
-                    span#results_status(role='status')
+                    span#results_status.visually-hidden(role='status')
                     span#results_count.results-count= `${geoClusters.length} Clusters`
                     span —
                     span#features_count= `${totalNumFeatures} Farmers`
@@ -107,19 +113,13 @@ block dashboard
                       //- label(for='search_input')
                       //-   span
                       //-     img(src='https://img.icons8.com/android/24/000000/search.png')
-                      input(type='search' placeholder='Search clusters or locations' aria-label='search input' id="search_input" disabled=true)
+                      input#search_input(type='search' placeholder='Search clusters, locations, or commodities' aria-label='Search clusters, locations, or commodities')
                       .search-action
-                        //- button.btn.btn-outline(type='button' title='Clear Search' aria-label='Clear search' aria-haspopup='true' tabindex='0') X
-                        //- button.btn.btn-outline-primary.btn-sm(type='button' title='Search Go' aria-label='Search go' aria-haspopup='true' tabindex='0')
-                        button.btn.btn-sm(type='button' title='Search Go' aria-label='Search go' aria-haspopup='true' tabindex='0')
+                        button#cluster_search_button.btn.btn-sm(type='button' title='Search clusters' aria-label='Search clusters')
                           span
                             i.fas.fa-search
 
                   .results-container
-
-                    button#results_filter_button.btn.btn-primary.btn-sm(data-bs-toggle='collapse' data-bs-target='#hidden_pane_container' aria-controls='hidden_pane_container' title='Open Result Filters' aria-label='show results filters' tabindex='0')
-                      span
-                        img(src='https://img.icons8.com/ios/24/ffffff/vertical-settings-mixer.png')
 
                     button#results_scroll_top_button.btn.btn-outline.btn-sm(data-bs-toggle='' data-bs-target='' aria-controls='' title='Scroll To Top' aria-label='scroll to top' tabindex='0')
                       span
@@ -156,20 +156,27 @@ block dashboard
                             input.form-control.me-2(type='search' placeholder='Search' aria-label='Search')
                             button.btn.btn-outline-success(type='submit') Search
 
-                      .user-action-container.flex-row-center-end.pad-round-5px
+                      #cluster_results_actions.user-action-container.flex-row-center-end.pad-round-5px
                         .btn-group.flex-1
-                          button.btn.btn-outline.btn-sm.stacked(type='button' title='Download' aria-label='Download' aria-haspopup='true' tabindex='0')
+                          button.btn.btn-outline.btn-sm.stacked(type='button' title='Download' aria-label='Download' data-selection-mode-trigger tabindex='0')
                             span
                               img(src='https://img.icons8.com/small/16/000000/download.png')
                             //- span download
-                          button.btn.btn-outline.btn-sm.stacked(type='button' title='Print' aria-label='Print' aria-haspopup='true' tabindex='0')
+                          button.btn.btn-outline.btn-sm.stacked(type='button' title='Print' aria-label='Print' data-selection-mode-trigger tabindex='0')
                             span
                               img(src='https://img.icons8.com/small/16/000000/print.png')
                             //- span Print
-                          button.btn.btn-outline.btn-sm.stacked(type='button' title='Share' aria-label='Email' aria-haspopup='true' tabindex='0')
+                          button.btn.btn-outline.btn-sm.stacked(type='button' title='Email' aria-label='Email' data-selection-mode-trigger tabindex='0')
                             span
                               img(src='https://img.icons8.com/small/16/000000/send-mass-email.png')
                             //- span Email
+                          if loggedInUser && loggedInUser.user_role === 'admin'
+                            button.btn.btn-outline.btn-sm.stacked(type='button' title='Manage clusters (coming soon)' aria-label='Manage clusters (coming soon)' disabled)
+                              svg(aria-hidden='true' focusable='false' viewBox='0 0 24 24' width='16' height='16')
+                                path(d='M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 4a8.9 8.9 0 0 0-.1-1.3l2-1.6-2-3.5-2.4 1a8.7 8.7 0 0 0-2.2-1.3L16 2h-4l-.4 2.3a8.7 8.7 0 0 0-2.2 1.3l-2.4-1-2 3.5 2 1.6A8.9 8.9 0 0 0 7 12c0 .4 0 .9.1 1.3l-2 1.6 2 3.5 2.4-1a8.7 8.7 0 0 0 2.2 1.3L12 21h4l.4-2.3a8.7 8.7 0 0 0 2.2-1.3l2.4 1 2-3.5-2-1.6c.1-.4.1-.9.1-1.3z')
+                          button.btn.btn-outline.btn-sm.stacked(type='button' title='Show selected clusters on base map (coming soon)' aria-label='Show selected clusters on base map (coming soon)' disabled)
+                            svg(aria-hidden='true' focusable='false' viewBox='0 0 24 24' width='16' height='16')
+                              path(d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 10a3 3 0 1 1 0-6 3 3 0 0 1 0 6z')
 
                         .btn-group.btn-sm.page-view-config-container
                           //- button#hide_fields_dd_btn.btn.btn-outline-secondary.btn-sm.dropdown-toggle(type='button' data-bs-auto-close='outside' data-bs-toggle='dropdown' title='Select Fields' aria-haspopup='true' aria-expanded='false') Hide Fields
@@ -194,32 +201,44 @@ block dashboard
                           .dropdown(title='Sort Options' aria-label='Sort Options' aria-haspopup='true' tabindex='0')
                             button#results_sort_dd_menu_btn.btn.btn-outline-secondary.dropdown-toggle.btn-sm(type='button' data-bs-auto-close='outside' data-bs-toggle='dropdown' aria-expanded='false')
                               | Sort
-                            ul.dropdown-menu(aria-labelledby='results_sort_dd_menu_btn')
+                            ul#results_sort_menu.dropdown-menu(aria-labelledby='results_sort_dd_menu_btn')
                               li
-                                a.dropdown-item(href='#') A-Z
+                                a.dropdown-item(href='#' data-sort='az') A-Z
                               li
-                                a.dropdown-item(href='#') Z-A
+                                a.dropdown-item(href='#' data-sort='za') Z-A
                               li
-                                a.dropdown-item(href='#') Newest
+                                a.dropdown-item(href='#' data-sort='newest') Newest
                               li
-                                a.dropdown-item(href='#') Oldest
+                                a.dropdown-item(href='#' data-sort='oldest') Oldest
                               li
-                                a.dropdown-item(href='#') Largest
+                                a.dropdown-item(href='#' data-sort='largest') Largest
                               li
-                                a.dropdown-item(href='#') Smallest
+                                a.dropdown-item(href='#' data-sort='smallest') Smallest
 
                     #result_item_modal.result-item-modal
 
                     .cluster-results-body
+                      .cluster-filter-overlay
+                        button#results_filter_button.btn.btn-primary.btn-sm(type='button' aria-expanded='false' aria-controls='cluster_filters_panel' title='Open Result Filters' aria-label='Show result filters' tabindex='0')
+                          span
+                            img(src='https://img.icons8.com/ios/24/ffffff/vertical-settings-mixer.png')
+
+                        #cluster_filters_panel.cluster-filters-panel(hidden)
+                          .cluster-filter-panel-header
+                            strong Filter clusters
+                            button#clear_cluster_filters.btn.btn-sm(type='button') Clear filters
+                          #cluster_filter_programs
+                          #cluster_filter_categories
+                          #cluster_filter_commodities
+                          #cluster_filter_regions
+                          #cluster_filter_states
+                          #cluster_filter_lgas
 
                       #results_list_wrapper.results-list-wrapper
                         #listing_control_wrapper.list-controls-wrapper.flex-row-center-btw
-                          span
-                            label(for='select_no_results') Select None
-                            input#select_no_results_chk.form-check-input(type='checkbox' aria-label='select no results checkbox')
-                          span
-                            label(for='select_all_results') Select All Results
-                            input#select_all_results_chk.form-check-input(type='checkbox' aria-label='select all results checkbox')
+                          label.list-controls-select-all
+                            input#select_all_results_chk.form-check-input(type='checkbox' aria-label='Select all results')
+                            span Select All Results
 
                         //- each geoCluster, clusterIdx in geoClusters
                         //-   .result-item.flex-col-start(data-geoclusterdatastream=`${JSON.stringify(geoCluster)}`)
@@ -273,13 +292,10 @@ block dashboard
                         span#geo_clusters_dataset(data-geoclusters = `${JSON.stringify(geoClusters)}`)
 
                         each geoCluster, clusterIdx in geoClusters
-                          .result-item.flex-col-start(data-geoclusterdatastream=`${JSON.stringify(geoCluster)}`)
-                            .result-item-header.flex-row-start
-                              .result-item-titles.flex-col-start.flex-1
-                                a.result-item-title(href='#' title=`Geo Cluster Name`)= geoCluster.properties.clusterName
-                              .result-item-controls.flex-row-center-end
+                          .result-item(data-geoclusterdatastream=`${JSON.stringify(geoCluster)}`)
+                            .result-item-controls.flex-col-center
                                 .btn-group
-                                  button#dropdownMenuClickableInside.btn.btn-outline.btn-sm.dropdown-toggle(type='button' data-bs-toggle='dropdown' data-bs-auto-close='outside' aria-expanded='false') ...
+                                  button#dropdownMenuClickableInside.btn.btn-outline.btn-sm.dropdown-toggle.result-item-menu-button(type='button' title='More cluster actions' aria-label='More cluster actions' data-bs-toggle='dropdown' data-bs-auto-close='outside' aria-expanded='false') ⋮
                                   ul.dropdown-menu(aria-labelledby='dropdownMenuClickableInside')
                                     li
                                       a.dropdown-item(href='#') Copy Map Preview Link
@@ -289,47 +305,39 @@ block dashboard
                                       a.dropdown-item(href='#') Open Cluster Map
                                     li
                                       a.dropdown-item(href='#') Share Cluster
-                                input.form-check-input.result-item-checkbox(id=`select_result_item_chk_${clusterIdx}` type='checkbox' value=`resultItemCheckbox${clusterIdx}` aria-label='select result checkbox')
-                            .result-item-body.flex-col-start
-                              small.result-item-subtitle
-                                a.flex-row-start(href='#')
-                                  span= (geoCluster.properties.clusterLocation)
-                                  svg.location-svg-icon(preserveAspectRatio="xMidYMid" viewBox="0 0 24 24")
-                                    path(d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z")
-                              .result-item-pill
-                                span= `${geoCluster.properties.clusterFeatsNum} Farmers`
-                                span=`•`
-                                span= `${geoCluster.properties.clusterArea.toFixed(0)} Hectares`
-                                span=`•`
-                                span= `${geoCluster.properties.clusterCommodities}`
-                              .result-item-text= `Unused Land • ${geoCluster.properties.clusterUnusedArea.toFixed(1)} hectares • ${geoCluster.properties.clusterID}`
+                                input.form-check-input.result-item-checkbox(id=`select_result_item_chk_${clusterIdx}` type='checkbox' value=`resultItemCheckbox${clusterIdx}` aria-label='Select result')
+                            .result-item-content.flex-col-start
+                              .result-item-header.flex-col-start
+                                .result-item-titles.flex-col-start.flex-1
+                                  a.result-item-title(href='#' title=`Geo Cluster Name`)= geoCluster.properties.clusterName
+                                small.result-item-subtitle
+                                  a.flex-row-start(href='#')
+                                    span= (geoCluster.properties.clusterLocation)
+                                    svg.location-svg-icon(preserveAspectRatio="xMidYMid" viewBox="0 0 24 24")
+                                      path(d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z")
+                              .result-item-body.flex-col-start
+                                .result-item-pill
+                                  span= `${geoCluster.properties.clusterFeatsNum} Farmers`
+                                  span=`•`
+                                  span= `${geoCluster.properties.clusterArea.toFixed(0)} Hectares`
+                                  span=`•`
+                                  span= `${geoCluster.properties.clusterCommodities}`
+                              .result-item-footer.flex-col-start
+                                .result-item-metadata= geoCluster.properties.clusterID
                           .h-divider-grey-100
 
-                    .pane-footer.flex-row-center-btw.pad-lr-5px
-                      .page-config-container
-                        select.form-select-sm(aria-label='select pagination or scroll')
-                          option(value='1') Scroll
-                          option(value='2' selected='') Pagination
-                      .pagination-container.flex-1.flex-row-center-btw
-                        select.form-select-sm(aria-label='select results per page')
-                          option(value='1' selected='') 5
-                          option(value='2') 10
-                          option(value='3') 20
-                        ul.uk-pagination.flex-row-center-end.flex-1
-                          li
-                            a(href='#')
-                              span(uk-pagination-previous='')
-                          li
-                            a(href='#') 1
-                          li.uk-disabled
-                            span ...
-                          li
-                            a(href='#') 4
-                          li.uk-active
-                            span 5
-                          li
-                            a(href='#')
-                              span(uk-pagination-next='')
+                    .pane-footer.pagination-footer.pad-lr-5px
+                      .pagination-options-row
+                        select#cluster_page_mode.form-select-sm(data-results-page-mode='clusters' aria-label='Cluster results display mode')
+                          option(value='scroll') Scroll
+                          option(value='pagination' selected='') Pagination
+                        select#cluster_page_size.form-select-sm(data-results-page-size='clusters' aria-label='Cluster results per page')
+                          option(value='all' selected='') All
+                          option(value='5') 5
+                          option(value='10') 10
+                          option(value='20') 20
+                        span#cluster_pagination_summary(aria-live='polite')
+                      ul#cluster_pagination_pages.pagination.justify-content-end(aria-label='Cluster results pages')
 
               //- HIDDEN POP-OUT FILTERS PANE
               //- section#hidden_pane_container.hidden-pane-container
@@ -461,14 +469,14 @@ block dashboard
                         #poi_overlays_accordion_content.accordion-collapse.collapse(aria-labelledby='poi_overlays_heading' data-bs-parent='#poi_overlays_accordion')
                           .accordion-body
                             .form-check.form-switch
-                              label.form-check-label(for='flexSwitchCheckDefault') Active Farms
-                              input#flexSwitchCheckDefault.form-check-input(aria-disabled='false' type='checkbox')
+                              label.form-check-label(for='poi_active_farms') Active Farms
+                              input#poi_active_farms.form-check-input(aria-disabled='false' type='checkbox')
                             .form-check.form-switch
-                              label.form-check-label(for='flexSwitchCheckDefault') PMRO Offices
-                              input#flexSwitchCheckDefault.form-check-input(aria-disabled='false' type='checkbox')
+                              label.form-check-label(for='poi_pmro_offices') PMRO Offices
+                              input#poi_pmro_offices.form-check-input(aria-disabled='false' type='checkbox')
                             .form-check.form-switch
-                              label.form-check-label(for='flexSwitchCheckDefault') State Extension Offices
-                              input#flexSwitchCheckDefault.form-check-input(aria-disabled='false' type='checkbox')
+                              label.form-check-label(for='poi_state_extension_offices') State Extension Offices
+                              input#poi_state_extension_offices.form-check-input(aria-disabled='false' type='checkbox')
                       .accordion-item
                         #flush-headingOne.accordion-header
                           button.accordion-button.collapsed.btn-sm(type='button' data-bs-toggle='collapse' data-bs-target='#flush-collapseOne' aria-expanded='false' aria-controls='flush-collapseOne')
@@ -621,7 +629,7 @@ block dashboard
                     a.navbar-brand.ripplelink(href='#')
                       span.business-logo
                         img.rounded-circle(src=`/src/assets/images/nirsal-agc-2.png`)
-                      span Active Visual Clusters Map
+                      span Active Farm Clusters Map
 
                   nav.navbar.navbar-expand-lg.sticky-top
 
@@ -637,6 +645,12 @@ block dashboard
                         //- li.nav-item.active
                         //-   a.nav-link.ripplelink(href='#') Language 
                         //- button#avg_settings_sidebar_toggle_btn.nav-link.btn.btn-sm.text-sidebar(type='button' title='AVG Map Language') en
+
+                        //- RESET BASEMAP VIEW BUTTON
+                        li.nav-item
+                          button#avg_basemap_reset_btn.nav-link.btn.btn-sm.text-sidebar.pos-relative(type='button' title='Reset basemap view' aria-label='Reset basemap view')
+                            svg(width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false')
+                              path(d='M3 12a9 9 0 1 0 2.64-6.36L3 8.27M3 3v5.27h5.27')
 
                         //- DASHBOARD SETTINGS BUTTON
                         li.nav-item
@@ -724,7 +738,7 @@ block dashboard
               //- RIGHT PANE / SIDEBAR -> GEOCLUSTER FEATURES
               section.right-pane-container
                 .pane-controls
-                  .pane-info-text.line-height-pt6 Overview &amp; Cluster Plots
+                  .pane-info-text.line-height-pt6 Clusters Overview &amp; Plots Detail
                   button.btn.btn-outline-primary.btn-sm.pane-resize-btn(type='button' data-bs-toggle='collapse' data-bs-target='#right_pane_content' aria-expanded='false' aria-controls='right_pane_content') COLLAPSE
 
                 #right_pane_content.right-pane-content.show
@@ -797,7 +811,11 @@ block dashboard
                               span#cluster_unused_area -
 
                         //- GEOCLUSTER FEATURES LIST
-                        #cluster_features_listing.cluster-features-listing
+                        #cluster_features_listing.cluster-features-listing(hidden)
+
+                          .feature-search-wrapper
+                            .search-input-group
+                              input#feature_search_input(type='search' placeholder='Search plots or farmers' aria-label='Search plots or farmers')
 
                           .cluster-features-listing-header
                             .user-action-container.flex-row-center-btw.pad-round-5px
@@ -846,16 +864,13 @@ block dashboard
                                       .main-card-text
                                         span Bello Jubril Jubrin
                                         span 4.40435&deg;E 12.034462&deg;N
-                                      .card-pills
-                                        span.flex-row-center Plot 20
-                                        span.flex-row-center 56.9 ha.
                                     .card-text-bottom
-                                      div.flex-row-center
-                                        span FID
-                                        span AGCBEN000630
                                       div.flex-row-center
                                         span.flex-row-center VASTID
                                         span.flex-row-center AGCBEN000_20QW
+                                  .card-pills
+                                    span Plot 20
+                                    span.cluster-feature-area(data-area-value='56.9') 56.9 ha.
                               .cluster-feature-card-drawer
                                 section.feat-card-bio-section
                                   section.section-1
@@ -896,16 +911,13 @@ block dashboard
                                       .main-card-text
                                         span.flex-center.justify-start Friday Rajak Suleman
                                         span 4.40435&deg;E 12.034462&deg;N
-                                      .card-pills
-                                        span.flex-row-center Plot 19
-                                        span.flex-row-center 56.9 ha.
                                     .card-text-bottom
-                                      div.flex-row-center
-                                        span FID
-                                        span AGCBEN000630
                                       div.flex-row-center
                                         span.flex-row-center VASTID
                                         span.flex-row-center AGCBEN000_20QW
+                                  .card-pills
+                                    span Plot 19
+                                    span.cluster-feature-area(data-area-value='56.9') 56.9 ha.
                             .cluster-feature-wrapper
                               card.cluster-feature-card
                                 .card-content-wrapper
@@ -917,145 +929,258 @@ block dashboard
                                       .main-card-text
                                         span Hajia Mustapha Diya
                                         span 4.40435&deg;E 12.034462&deg;N
-                                      .card-pills
-                                        span.flex-row-center Plot 21
-                                        span.flex-row-center 56.9 ha.
                                     .card-text-bottom
-                                      div.flex-row-center
-                                        span FID
-                                        span AGCBEN000630
                                       div.flex-row-center
                                         span.flex-row-center VASTID
                                         span.flex-row-center AGCBEN000_20QW
+                                  .card-pills
+                                    span Plot 21
+                                    span.cluster-feature-area(data-area-value='56.9') 56.9 ha.
 
                           //- RIGHT SIDEBAR FOOTER
-                          .tab-pane-footer.flex-row-center-btw
-                            .page-config-container
-                              select.form-select-sm(aria-label='select pagination or scroll')
-                                option(value='1') Scroll
-                                option(value='2' selected='') Pagination
-                            .pagination-container.flex-1.flex-row-center-btw
-                              select.form-select-sm(aria-label='select results per page')
-                                option(value='1' selected='') 5
-                                option(value='2') 10
-                                option(value='3') 20
-                              nav(aria-label='Page navigation example')
-                                ul.pagination.justify-content-end
-                                  li.page-item.disabled
-                                    a.page-link(href='#' tabindex='-1' aria-disabled='true') Previous
-                                  li.page-item
-                                    a.page-link(href='#') 1
-                                  li.page-item
-                                    a.page-link(href='#') 2
-                                  li.page-item
-                                    a.page-link(href='#') 3
-                                  li.page-item
-                                    a.page-link(href='#') Next
+                          .tab-pane-footer.pagination-footer
+                            .pagination-options-row
+                              select#feature_page_mode.form-select-sm(data-results-page-mode='features' aria-label='Feature results display mode')
+                                option(value='scroll') Scroll
+                                option(value='pagination' selected='') Pagination
+                              select#feature_page_size.form-select-sm(data-results-page-size='features' aria-label='Features per page')
+                                option(value='all' selected='') All
+                                option(value='5') 5
+                                option(value='10') 10
+                                option(value='20') 20
+                              span#feature_pagination_summary(aria-live='polite')
+                            ul#feature_pagination_pages.pagination.justify-content-end(aria-label='Feature results pages')
 
             #avg_base_map_container.leaflet-container.leaflet-touch.leaflet-fade-anim.leaflet-grab.leaflet-touch-drag.leaflet-touch-zoom(tabindex='0')
 
 
-              //- #exampleModal.modal.fade.modal-dialog.modal-dialog-centered.modal-lg(tabindex='-1' aria-labelledby='exampleModalLabel' aria-hidden='true')
-              #exampleModal.modal.fade(tabindex='-1' aria-labelledby='exampleModalLabel' aria-hidden='true')
+              //- #featureDetailModal.modal.fade.modal-dialog.modal-dialog-centered.modal-lg(tabindex='-1' aria-labelledby='featureDetailModalLabel' aria-hidden='true')
+              #featureDetailModal.modal.fade(tabindex='-1' aria-labelledby='featureDetailModalLabel' aria-hidden='true')
                 .modal-dialog
                   .modal-content
                     .modal-header
-                      h5#exampleModalLabel.modal-title
+                      h5#featureDetailModalLabel.modal-title
                       button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
                     .modal-body
                       #feature_detail_map_container
+                    button.modal-resize-handle.modal-resize-n(type='button' data-resize='n' aria-label='Resize modal from top')
+                    button.modal-resize-handle.modal-resize-ne(type='button' data-resize='ne' aria-label='Resize modal from top right')
+                    button.modal-resize-handle.modal-resize-e(type='button' data-resize='e' aria-label='Resize modal from right')
+                    button.modal-resize-handle.modal-resize-se(type='button' data-resize='se' aria-label='Resize modal from bottom right')
+                    button.modal-resize-handle.modal-resize-s(type='button' data-resize='s' aria-label='Resize modal from bottom')
+                    button.modal-resize-handle.modal-resize-sw(type='button' data-resize='sw' aria-label='Resize modal from bottom left')
+                    button.modal-resize-handle.modal-resize-w(type='button' data-resize='w' aria-label='Resize modal from left')
+                    button.modal-resize-handle.modal-resize-nw(type='button' data-resize='nw' aria-label='Resize modal from top left')
 
             //- DASHBOARD SETTINGS POP-OUT SIDEBAR
             .avg-settings-sidebar-container
               #avg_settings_sidebar.avg-settings-sidebar-content
                 .settings-sidebar-header
-                  span MAP SETTINGS
+                  span DASHBOARD SETTINGS
                   span
                     button#settings_sidebar_close_btn.btn-close(type="button" aria-label="Close")
                 .settings-sidebar-body
-                  .form-check.form-switch
-                    label.form-check-label(for='activate_dark_mode_setting_chk') Activate Dark Mode
-                    input#activate_dark_mode_setting_chk.form-check-input(type='checkbox' checked=false aria-disabled='false')
-                  .form-check.form-switch
-                    label.form-check-label(for='hide_panes_setting_chk') Hide Panes on Map Pan
-                    input#hide_panes_setting_chk.form-check-input(type='checkbox' checked=false aria-disabled='false')
-                  .form-check.form-switch
-                    label.form-check-label(for='pan_base_map_chk') Pan Base Map to Cluster Level
-                    input#pan_base_map_chk.form-check-input(type='checkbox' checked=true aria-disabled='false')
-                    br
-                  fieldset
-                    legend Base Map Tile Provider
-                    .form-input-group
-                      .form-check.form-check-inline
-                        label.form-check-label(for='inlineRadio1') OSM
-                        input#inlineRadio1.form-check-input.base-map-tile-radio(type='radio' name='baseMapTileRadio' value='osm' checked)
-                      .form-check.form-check-inline
-                        label.form-check-label(for='inlineRadio2') Google
-                        input#inlineRadio2.form-check-input.base-map-tile-radio(type='radio' name='baseMapTileRadio' value='google')
-                      .form-check.form-check-inline
-                        label.form-check-label(for='inlineRadio3') Bing
-                        input#inlineRadio3.form-check-input.base-map-tile-radio(type='radio' name='baseMapTileRadio' value='bing')
-                  br
-                  fieldset
-                    legend Cluster Plots Map Tile Styles
-                    .form-check.form-check-inline
-                      label.form-check-label(for='outdoors-v11') Outdoors V.11
-                      input#outdoors-v11.form-check-input.cluster-plots-map-style-radio(type='radio' name='plotsMapStyleRadio' value='outdoors' checked)
-                    .form-check.form-check-inline
-                      label.form-check-label(for='cjcunv5ae262f2sm9tfwg8i0w') Lè Shine
-                      input#cjcunv5ae262f2sm9tfwg8i0w.form-check-input.cluster-plots-map-style-radio(type='radio' name='plotsMapStyleRadio' value='le-shine')
-                    .form-check.form-check-inline
-                      label.form-check-label(for='dark-v10') Dark
-                      input#dark-v10.form-check-input.cluster-plots-map-style-radio(type='radio' name='plotsMapStyleRadio' value='moonlight')
-                  br
-                  fieldset
-                    legend Map Distance Units
-                    .form-check.form-check-inline
-                      label.form-check-label(for='map_distance_units_radio_1') Kilometers
-                      input#map_distance_units_radio_1.form-check-input.map-distance-units-radio(type='radio' name='distUnitsRadio' value='kilometers' checked)
-                    .form-check.form-check-inline
-                      label.form-check-label(for='map_distance_units_radio_2') Miles
-                      input#map_distance_units_radio_2.form-check-input.map-distance-units-radio(type='radio' name='distUnitsRadio' value='miles')
-                  br
-                  fieldset
-                    legend Map Area Units
-                    .form-check.form-check-inline
-                      label.form-check-label(for='map_area_units_radio_1') Hectares
-                      input#map_area_units_radio_1.map-area-units-radio.form-check-input(type='radio' name='flexRadioDefault' value='ha.' checked)
-                    .form-check.form-check-inline
-                      label.form-check-label(for='map_area_units_radio_2') Acres
-                      input#map_area_units_radio_2.map-area-units-radio.form-check-input(type='radio' name='flexRadioDefault' value='ac.')
-                    .form-check.form-check-inline
-                      label.form-check-label(for='map_area_units_radio_3') SQ. KM
-                      input#map_area_units_radio_3.map-area-units-radio.form-check-input(type='radio' name='flexRadioDefault' value='sqkm')
-                    .form-check.form-check-inline
-                      label.form-check-label(for='map_area_units_radio_4') SQM
-                      input#map_area_units_radio_4.map-area-units-radio.form-check-input(type='radio' name='flexRadioDefault' value='sqm')
-                  br
-                  fieldset
-                    legend Cluster Features Map Settings
-                    .form-input-group.vertical-stacked-inputs-wrapper
-                      .form-check.form-switch
-                        label.form-check-label(for='buffer_cluster_feats_chk') Use Cluster Plots Buffer
-                        input#buffer_cluster_feats_chk.form-check-input(type='checkbox' checked=true aria-disabled='false')
-                      .form-check.form-switch
-                        label.form-check-label(for='render_multiple_feats_chk') Render Multiple Cluster Plots in Modal
-                        input#render_multiple_feats_chk.form-check-input(type='checkbox' checked=false aria-disabled='false')
-                      .range-input-wrapper Cluster Plots Map Zoom
-                          //- span Cluster Plots Map Zoom
-                          //- div
-                          input#cluster_map_zoom.settings-range-input(type="range" min="1" max="18" value="14" tabindex="0")
-                          label#cluster_map_zoom_output
-                      .range-input-wrapper Cluster Plots Line Thickness
-                          //- span Cluster Plots Line Thickness
-                          //- div
-                          input#cluster_map_stroke.settings-range-input(type="range" min="1" max="18" value="14" tabinde x="0")
-                          label#cluster_map_stroke_output
-                      .range-input-wrapper Cluster Plots Fill Opacity
-                          //- span Cluster Plots Fill Opacity
-                          //- div
-                          input#cluster_map_fill_opacity.settings-range-input(type="range" min="1" max="18" value="14" tabindex="0")
-                          label#cluster_map_fill_opacity_output
+                  small#basemap_diagnostic.form-text.basemap-diagnostic Zoom 7.00 · Tile source: OpenStreetMap
+                  fieldset.settings-sidebar-section.settings-master-controls
+                    legend Master Controls
+                    .form-check.form-switch.settings-switch-left-inset
+                      label.form-check-label(for='persist_map_preferences') Remember preferences between visits
+                      label.xbox
+                        input#persist_map_preferences.form-check-input(type='checkbox')
+                        i
+                        svg(viewBox='0 0 32 32' aria-hidden='true')
+                          path(pathLength='1' d='M5 5L27 27')
+                          path(pathLength='1' d='M27 5L5 27')
+                  fieldset.settings-sidebar-section.settings-base-map-section
+                    legend Base Map Settings
+                    .form-check.form-switch.settings-switch-left-inset
+                      label.form-check-label(for='pan_base_map_chk') Pan Base Map to Cluster Level
+                      label.xbox
+                        input#pan_base_map_chk.form-check-input(type='checkbox' checked=true aria-disabled='false')
+                        i
+                        svg(viewBox='0 0 32 32' aria-hidden='true')
+                          path(pathLength='1' d='M5 5L27 27')
+                          path(pathLength='1' d='M27 5L5 27')
+                    fieldset.settings-sidebar-subsection
+                      legend Base Map Style
+                      .settings-sidebar-subsection-content
+                        .form-check.form-switch
+                          label.form-check-label(for='base_map_auto_tile_switching') Use zoom-based automatic tile switching
+                          label.xbox
+                            input#base_map_auto_tile_switching.form-check-input(type='checkbox' checked=true)
+                            i
+                            svg(viewBox='0 0 32 32' aria-hidden='true')
+                              path(pathLength='1' d='M5 5L27 27')
+                              path(pathLength='1' d='M27 5L5 27')
+                        .base-map-style-options
+                          .form-check.form-check-inline
+                            input#base-map-opentopo.form-check-input.base-map-tile-radio(type='radio' name='baseMapTileRadio' value='opentopo')
+                            label.form-check-label(for='base-map-opentopo') OpenTopoMap
+                          .form-check.form-check-inline
+                            input#base-map-osm.form-check-input.base-map-tile-radio(type='radio' name='baseMapTileRadio' value='osm' checked)
+                            label.form-check-label(for='base-map-osm') OpenStreetMap
+                          .form-check.form-check-inline
+                            input#base-map-bing.form-check-input.base-map-tile-radio(type='radio' name='baseMapTileRadio' value='bing')
+                            label.form-check-label(for='base-map-bing') Bing Aerial
+                          .form-check.form-check-inline
+                            input#base-map-streets.form-check-input.base-map-tile-radio(type='radio' name='baseMapTileRadio' value='streets')
+                            label.form-check-label(for='base-map-streets') Google Streets
+                          .form-check.form-check-inline
+                            input#base-map-terrain.form-check-input.base-map-tile-radio(type='radio' name='baseMapTileRadio' value='terrain')
+                            label.form-check-label(for='base-map-terrain') Esri Terrain
+                          .form-check.form-check-inline
+                            input#base-map-mapbox.form-check-input.base-map-tile-radio(type='radio' name='baseMapTileRadio' value='mapbox')
+                            label.form-check-label(for='base-map-mapbox') Mapbox Streets
+                          .form-check.form-check-inline
+                            input#base-map-mapbox-satellite.form-check-input.base-map-tile-radio(type='radio' name='baseMapTileRadio' value='mapbox-satellite')
+                            label.form-check-label(for='base-map-mapbox-satellite') Mapbox Satellite
+                          .form-check.form-check-inline
+                            input#base-map-mapbox-outdoors.form-check-input.base-map-tile-radio(type='radio' name='baseMapTileRadio' value='mapbox-outdoors')
+                            label.form-check-label(for='base-map-mapbox-outdoors') Mapbox Outdoors
+                        small#active_base_map_style.form-text Automatic style: OpenStreetMap
+                    fieldset.settings-sidebar-subsection
+                      legend Map Distance Units
+                      .settings-sidebar-subsection-content
+                        .form-check.form-check-inline
+                          input#map_distance_units_radio_1.form-check-input.map-distance-units-radio(type='radio' name='distUnitsRadio' value='kilometers' checked)
+                          label.form-check-label(for='map_distance_units_radio_1') Kilometers
+                        .form-check.form-check-inline
+                          input#map_distance_units_radio_2.form-check-input.map-distance-units-radio(type='radio' name='distUnitsRadio' value='miles')
+                          label.form-check-label(for='map_distance_units_radio_2') Miles
+                        .form-check.form-check-inline
+                          input#map_distance_units_radio_3.form-check-input.map-distance-units-radio(type='radio' name='distUnitsRadio' value='meters')
+                          label.form-check-label(for='map_distance_units_radio_3') Meters
+                  fieldset.settings-sidebar-section.settings-cluster-plot-section
+                    legend Cluster Plot Map Settings
+                    fieldset.settings-sidebar-subsection
+                      legend Map Area Units
+                      .settings-sidebar-subsection-content
+                        .form-check.form-check-inline
+                          input#map_area_units_radio_1.map-area-units-radio.form-check-input(type='radio' name='areaUnitsRadio' value='ha.' checked)
+                          label.form-check-label(for='map_area_units_radio_1') Hectares
+                        .form-check.form-check-inline
+                          input#map_area_units_radio_2.map-area-units-radio.form-check-input(type='radio' name='areaUnitsRadio' value='ac.')
+                          label.form-check-label(for='map_area_units_radio_2') Acres
+                        .form-check.form-check-inline
+                          input#map_area_units_radio_3.map-area-units-radio.form-check-input(type='radio' name='areaUnitsRadio' value='sqkm')
+                          label.form-check-label(for='map_area_units_radio_3') SQ. KM
+                        .form-check.form-check-inline
+                          input#map_area_units_radio_4.map-area-units-radio.form-check-input(type='radio' name='areaUnitsRadio' value='sqm')
+                          label.form-check-label(for='map_area_units_radio_4') SQM
+                    fieldset.settings-sidebar-subsection.settings-cluster-features-section
+                      legend Cluster Features Map Settings
+                      .settings-sidebar-subsection-content
+                        .form-input-group.vertical-stacked-inputs-wrapper
+                          .form-check.form-switch
+                            label.form-check-label(for='buffer_cluster_feats_chk') Use Cluster Plots Buffer
+                            label.xbox
+                              input#buffer_cluster_feats_chk.form-check-input(type='checkbox' checked=true aria-disabled='false')
+                              i
+                              svg(viewBox='0 0 32 32' aria-hidden='true')
+                                path(pathLength='1' d='M5 5L27 27')
+                                path(pathLength='1' d='M27 5L5 27')
+                          .form-check.form-switch
+                            label.form-check-label(for='render_multiple_feats_chk') Render Multiple Cluster Plots in Modal
+                            label.xbox
+                              input#render_multiple_feats_chk.form-check-input(type='checkbox' checked=false aria-disabled='false')
+                              i
+                              svg(viewBox='0 0 32 32' aria-hidden='true')
+                                path(pathLength='1' d='M5 5L27 27')
+                                path(pathLength='1' d='M27 5L5 27')
+                          .range-input-wrapper
+                            .range-input-heading
+                              label(for='cluster_map_zoom') Cluster Plots Map Zoom
+                              output#cluster_map_zoom_output(for='cluster_map_zoom')
+                            input#cluster_map_zoom.settings-range-input(type="range" min="1" max="18" value="14" tabindex="0")
+                          .range-input-wrapper
+                            .range-input-heading
+                              label(for='cluster_map_stroke') Cluster Plots Line Thickness
+                              output#cluster_map_stroke_output(for='cluster_map_stroke')
+                            input#cluster_map_stroke.settings-range-input(type="range" min="0.5" max="6" step="0.5" value="2" data-display-suffix=" px" tabindex="0")
+                    fieldset.settings-sidebar-subsection
+                      legend Layer Visibility
+                      .settings-sidebar-subsection-content
+                        .form-check.form-switch
+                          label.form-check-label(for='toggle_cluster_boundaries') Cluster boundaries
+                          label.xbox
+                            input#toggle_cluster_boundaries.form-check-input.map-layer-visibility(type='checkbox' data-layer-key='clusterBoundaries' checked)
+                            i
+                            svg(viewBox='0 0 32 32' aria-hidden='true')
+                              path(pathLength='1' d='M5 5L27 27')
+                              path(pathLength='1' d='M27 5L5 27')
+                        .form-check.form-switch
+                          label.form-check-label(for='toggle_markets') Markets
+                          label.xbox
+                            input#toggle_markets.form-check-input.map-layer-visibility(type='checkbox' data-layer-key='markets')
+                            i
+                            svg(viewBox='0 0 32 32' aria-hidden='true')
+                              path(pathLength='1' d='M5 5L27 27')
+                              path(pathLength='1' d='M27 5L5 27')
+                        .form-check.form-switch
+                          label.form-check-label(for='toggle_plot_labels') Plot labels
+                          label.xbox
+                            input#toggle_plot_labels.form-check-input.map-layer-visibility(type='checkbox' data-layer-key='labels' checked)
+                            i
+                            svg(viewBox='0 0 32 32' aria-hidden='true')
+                              path(pathLength='1' d='M5 5L27 27')
+                              path(pathLength='1' d='M27 5L5 27')
+                        .form-check.form-switch
+                          label.form-check-label(for='toggle_parcel_outlines') Parcel outlines
+                          label.xbox
+                            input#toggle_parcel_outlines.form-check-input.map-layer-visibility(type='checkbox' data-layer-key='parcelOutlines' checked)
+                            i
+                            svg(viewBox='0 0 32 32' aria-hidden='true')
+                              path(pathLength='1' d='M5 5L27 27')
+                              path(pathLength='1' d='M27 5L5 27')
+                        .form-check.form-switch
+                          label.form-check-label(for='toggle_survey_bounds') Survey / bounds overlays
+                          label.xbox
+                            input#toggle_survey_bounds.form-check-input.map-layer-visibility(type='checkbox' data-layer-key='surveyBounds' checked)
+                            i
+                            svg(viewBox='0 0 32 32' aria-hidden='true')
+                              path(pathLength='1' d='M5 5L27 27')
+                              path(pathLength='1' d='M27 5L5 27')
+                    fieldset.settings-sidebar-subsection(disabled)
+                      legend More map controls (mockup)
+                      .settings-sidebar-subsection-content
+                        .form-input-group.vertical-stacked-inputs-wrapper
+                          .range-input-wrapper
+                            label(for='cluster_marker_size') Cluster / marker size
+                            input#cluster_marker_size.settings-range-input(type='range' min='2' max='20' value='8')
+                          .range-input-wrapper
+                            label(for='label_density_low_zoom') Label density at low zoom
+                            input#label_density_low_zoom.settings-range-input(type='range' min='0' max='100' value='50')
+                  fieldset.settings-sidebar-section.settings-experimental-section
+                    legend Experimental / Debugging
+                    .form-check.form-switch
+                      label.form-check-label(for='cluster_plot_extrusions_chk') 3D Plot Extrusions
+                      label.xbox
+                        input#cluster_plot_extrusions_chk.form-check-input(type='checkbox' checked=true)
+                        i
+                        svg(viewBox='0 0 32 32' aria-hidden='true')
+                          path(pathLength='1' d='M5 5L27 27')
+                          path(pathLength='1' d='M27 5L5 27')
+                    .form-check.form-switch
+                      label.form-check-label(for='cluster_plot_ambient_occlusion_chk') Ambient Occlusion
+                      label.xbox
+                        input#cluster_plot_ambient_occlusion_chk.form-check-input(type='checkbox')
+                        i
+                        svg(viewBox='0 0 32 32' aria-hidden='true')
+                          path(pathLength='1' d='M5 5L27 27')
+                          path(pathLength='1' d='M27 5L5 27')
+                    .range-input-wrapper
+                      .range-input-heading
+                        label(for='cluster_plot_ambient_occlusion_intensity') AO Intensity
+                        output#cluster_plot_ambient_occlusion_intensity_output(for='cluster_plot_ambient_occlusion_intensity')
+                      input#cluster_plot_ambient_occlusion_intensity.settings-range-input(type='range' min='0' max='1' step='0.1' value='0.3' tabindex='0')
+                    .range-input-wrapper
+                      .range-input-heading
+                        label(for='cluster_plot_ambient_occlusion_radius') AO Radius
+                        output#cluster_plot_ambient_occlusion_radius_output(for='cluster_plot_ambient_occlusion_radius')
+                      input#cluster_plot_ambient_occlusion_radius.settings-range-input(type='range' min='0' max='10' step='0.5' value='3' tabindex='0')
+                  button.settings-report-issue-btn(type='button') Report a map issue
+                  .map-attribution-display(aria-label='Map attribution')
+                    small Active map style and attribution are shown on the map.
                 .settings-sidebar-footer
                   button#settings_default_reset_btn.btn.btn-danger RESET TO DEFAULTS
 
@@ -1069,15 +1194,17 @@ block dashboard
 
             (function() {
 
-              const rangeInput = document.getElementById("cluster_map_zoom");
-              const rangeOutput = document.getElementById("cluster_map_zoom_output");
-
-              rangeOutput.innerHTML = rangeInput.value;
-
-              // Update the current range value (each time you drag the range handle)
-              rangeInput.oninput = function() {
-                rangeOutput.innerHTML = this.value;
-              };
+              document.querySelectorAll(".settings-range-input").forEach((rangeInput) => {
+                const rangeOutput = document.getElementById(`${rangeInput.id}_output`);
+                const updateOutput = () => {
+                  if (!rangeOutput) return;
+                  const multiplier = Number(rangeInput.dataset.displayMultiplier || 1);
+                  const value = Number(rangeInput.value) * multiplier;
+                  rangeOutput.textContent = `${value}${rangeInput.dataset.displaySuffix || ""}`;
+                };
+                updateOutput();
+                rangeInput.addEventListener("input", updateOutput);
+              });
             })();
 
             //- For the JavaScript .remove() method to work in older browsers
@@ -1095,7 +1222,7 @@ block dashboard
           script(src='/src/plugins/lodash.js')
 
           //- MAIN MODULE SCRIPT(S) - UN-SECURED
-          script(src='/src/js/dashboard.js' type='module')
+          script(src='/src/__js/app.js' type='module')
 
           //- MAIN MODULE SCRIPT(S) - SECURED
           //- script(src='/dist/jquery-2.3.1.slim.min.js' type='module')

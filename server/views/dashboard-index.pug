@@ -26,8 +26,9 @@ head
 
    // IMPORTANT -> OK TO DISABLE IF USING WEBPACK BUNDLE BELOW
    //- MAIN STYLESHEET
-   link(rel='stylesheet' href='/src/css/index.css')
+   link(rel='stylesheet' href='/src/__css/entrypoints/shared.css')
 
+   block page-styles
    block dashboard-head-scripts
 
 body
@@ -55,5 +56,5 @@ body
    //- AXIOS
    script(src="https://unpkg.com/axios/dist/axios.min.js")
    
-   //- THE BUNDLED SCRIPT MUST BE PLACED LAST, OTHERWISE src:url(s) FONT ASSETS IN index.css WILL BE GIVEN WRONG REFS. IN index.html
+   //- THE BUNDLED SCRIPT MUST BE PLACED LAST, OTHERWISE LOCAL FONT REFERENCES IN PAGE STYLESHEETS MAY BE RESOLVED INCORRECTLY.
    //- script(src='/dist/jquery-2.3.1.slim.min.js' type='module')

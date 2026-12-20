@@ -1,0 +1,66 @@
+.right-pane-content-body {
+   display: grid;
+   grid-template-columns: 1fr;
+   grid-template-rows: auto 1fr;
+   background-color: white;
+   opacity: 0.8;
+   opacity: 1;
+   transition: opacity .2s ease-in;
+   
+   height: 100%;
+}
+
+.right-pane-content-body:hover {
+   opacity: 1
+}
+
+.right-pane-content-body button.nav-link {
+   background-color: #0000000D;
+   height: 35px;
+   font-size: 0.8rem;
+   font-weight: bold;
+}
+
+.tab-content .tab-pane {
+   height: 100% !important;
+}
+
+.tab-content .geo-cluster-insights-tab-pane {
+   background: paleturquoise;
+   height: 100%;
+   font-family: 'Fira Sans' sans-serif !important;
+
+}
+
+.geo-cluster-insights-tab-pane.active,
+.geo-cluster-details-tab-pane.active {
+   display: none;
+}
+
+.geo-cluster-insights-tab-pane.active {
+   display: flex;
+   flex-direction: column;
+}
+
+.geo-cluster-details-tab-pane.active {
+   display: grid;
+   /* grid-template-rows: 40vh 45px calc(40vh - 60px) auto; */
+   grid-template-rows: 35vh 45px calc(43vh - 20px);
+   grid-template-rows: auto 45px 40vh;
+}
+
+.geo-cluster-details-tab-pane.active:not(.has-selected-cluster) {
+   grid-template-rows: minmax(0, 1fr) 45px 0;
+}
+
+.cluster-features-listing[hidden] {
+   display: none !important;
+}
+
+.geo-cluster-details-tab-pane .tab-pane-footer {
+   max-height: none;
+   min-width: 0;
+   gap: 4px;
+   padding: 4px;
+   background-color: white;
+}

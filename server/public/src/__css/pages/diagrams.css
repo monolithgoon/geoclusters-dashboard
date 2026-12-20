@@ -1,0 +1,195 @@
+.diagrams-content {
+	max-width: none;
+	margin: 0;
+	padding-right: clamp(1rem, 3vw, 2.5rem);
+}
+
+.diagrams-page {
+	--readme-sidebar-width: 220px;
+}
+
+.diagrams-category-nav {
+	margin-bottom: 1rem;
+}
+
+.diagrams-page .readme-menu-toggle {
+	display: grid;
+	width: 2.25rem;
+	height: 2.25rem;
+	flex: 0 0 2.25rem;
+	place-items: center;
+	padding: 0;
+	border: 1px solid #b9c0c8;
+	border-radius: 4px;
+	background: #fff;
+	color: #3a414a;
+	cursor: pointer;
+}
+
+.diagrams-page .readme-menu-toggle svg {
+	width: 1.25rem;
+	height: 1.25rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-linecap: round;
+	stroke-width: 2;
+}
+
+.diagrams-page .readme-menu-toggle:hover {
+	background: #e9edf2;
+}
+
+.diagrams-page .readme-menu-toggle:focus-visible {
+	outline: 2px solid #378add;
+	outline-offset: 2px;
+}
+
+.diagrams-page.is-sidebar-collapsed {
+	grid-template-columns: 0 minmax(0, 1fr);
+}
+
+.diagrams-page.is-sidebar-collapsed .readme-sidebar {
+	width: 0;
+	min-width: 0;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	visibility: hidden;
+}
+
+.diagrams-content > p {
+	max-width: 72ch;
+	color: #59636f;
+}
+
+.diagrams-component {
+	scroll-margin-top: 5rem;
+}
+
+.diagrams-component + .diagrams-component {
+	margin-top: 2rem;
+}
+
+.diagrams-source-breadcrumb {
+	margin: 0.35rem 0 0.9rem;
+	color: #65707d;
+	font-size: 0.78rem;
+}
+
+.diagrams-source-breadcrumb ol {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: none;
+}
+
+.diagrams-content .diagrams-source-breadcrumb ol > li {
+	position: static;
+	margin: 0;
+	padding: 0;
+	counter-increment: none;
+}
+
+.diagrams-content .diagrams-source-breadcrumb ol > li::before {
+	content: none;
+}
+
+.diagrams-source-breadcrumb li + li::before {
+	content: "/";
+	margin-right: 0.25rem;
+	color: #9aa3ad;
+}
+
+.diagrams-source-breadcrumb a {
+	color: #155c9c;
+	text-decoration: underline;
+}
+
+.diagrams-source-breadcrumb code {
+	padding: 0.1rem 0.25rem;
+	border-radius: 3px;
+	background: #f1f3f5;
+	color: inherit;
+	font-family: "Roboto Mono", Consolas, monospace;
+	font-size: inherit;
+}
+
+.diagrams-section-description {
+	max-width: 110ch;
+	margin: 0 0 1rem;
+	color: #3a414a;
+	font-size: 0.88rem;
+	line-height: 1.65;
+}
+
+.diagrams-pair {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: stretch;
+	gap: 0.85rem;
+}
+
+.diagrams-runtime-stack {
+	display: grid;
+	min-width: 0;
+	gap: 0.85rem;
+}
+
+.diagrams-panel {
+	min-width: 0;
+	padding: 0.85rem;
+	border: 1px solid #d5dbe2;
+	border-radius: 5px;
+	background: #fff;
+}
+
+.diagrams-architecture-panel {
+	display: flex;
+	min-height: 0;
+	flex-direction: column;
+}
+
+.diagrams-architecture-panel .mermaid-widget {
+	display: flex;
+	min-height: 0;
+	flex: 1 1 auto;
+	flex-direction: column;
+}
+
+.diagrams-architecture-panel .mermaid-widget-render {
+	height: auto !important;
+	min-height: 140px;
+	max-height: none;
+	flex: 1 1 auto;
+	resize: none;
+}
+
+.diagrams-panel h3 {
+	margin: 0 0 0.45rem;
+	font-size: 1rem;
+}
+
+.diagrams-description {
+	min-height: 3.2em;
+	margin: 0 0 0.8rem;
+	color: #59636f;
+	font-size: 0.8rem;
+	line-height: 1.5;
+}
+
+.diagrams-panel .mermaid-widget {
+	margin: 0;
+}
+
+@media screen and (max-width: 900px) {
+	.diagrams-pair {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.diagrams-description {
+		min-height: 0;
+	}
+}

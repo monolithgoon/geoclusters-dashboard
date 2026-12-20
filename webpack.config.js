@@ -10,7 +10,7 @@ module.exports = {
   context: path.resolve(__dirname, 'server', 'public', 'src'),
 
   // Set the entry point for the application
-  entry: './js/app.js',
+  entry: './__js/app.js',
 
   // Set the output directory and the name of the output file
   output: {
@@ -34,6 +34,7 @@ module.exports = {
     new CopyWebpackPlugin({
       patterns: [
         { from: 'assets/icons', to: 'assets/icons' },
+        { from: 'assets/fonts/Roboto-Latin.woff2', to: 'assets/Roboto-Latin.woff2' },
       ],
     }),
   ],

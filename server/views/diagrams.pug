@@ -1,0 +1,78 @@
+extends dashboard-index
+
+block dashboard-head-scripts
+  link(rel='stylesheet' href='/src/__css/entrypoints/diagrams.css')
+
+block dashboard
+  main.readme-page.diagrams-page
+    aside#diagrams-sidebar.readme-sidebar(aria-label='Diagram navigation')
+      nav.readme-section-list.diagrams-category-nav(aria-label='Diagram categories')
+        a.readme-section(class=diagramGroup === 'frontend' ? 'is-active' : undefined href='/docs/diagrams/frontend.html' aria-current=diagramGroup === 'frontend' ? 'page' : undefined) Frontend
+        a.readme-section(class=diagramGroup === 'backend' ? 'is-active' : undefined href='/docs/diagrams/backend.html' aria-current=diagramGroup === 'backend' ? 'page' : undefined) Backend
+      nav.readme-section-list(aria-label='Controller diagrams')
+        each component in components
+          a.readme-section(href=`#${component.id}`)= component.title
+
+    section.readme-main
+      header.readme-header
+        button.readme-menu-toggle(type='button' aria-controls='diagrams-sidebar' aria-expanded='true' aria-label='Collapse navigation' title='Collapse navigation')
+          svg(viewBox='0 0 24 24' aria-hidden='true')
+            path(d='M4 6h16M4 12h16M4 18h16')
+        a(href='/') Dashboard
+        span /
+        a(href='/docs/diagrams/frontend.html') Diagrams
+        span /
+        span= diagramGroupLabel
+        span /
+        a(href='/docs/decisions.html') Decisions
+
+      article.readme-content.diagrams-content
+        h1= `${diagramGroupLabel} runtime and architecture diagrams`
+        p= diagramGroupDescription
+
+        each component in components
+          section.diagrams-component(id=component.id)
+            h2= component.title
+            //- Older in-process controller versions expose one runtime field.
+            - const runtimeOverview = component.runtimeOverview || component.runtime || ""
+            - const runtimeDetail = component.runtimeDetail || component.runtime || ""
+            - const runtimeOverviewDescription = component.runtimeOverviewDescription || component.runtimeDescription || ""
+            - const runtimeDetailDescription = component.runtimeDetailDescription || component.runtimeDescription || ""
+            - const defaultSourcePath = { "dom-controller": "server/public/src/__js/features/avg-map/dom-controller.js", "maps-controller": "server/public/src/__js/features/avg-map/maps/map-controller.js" }[component.id] || ""
+            - const sourcePath = component.sourcePath || defaultSourcePath
+            - const sourceUrl = component.sourceUrl || (sourcePath ? sourcePath.replace(/^server\/public/, "") : "")
+            - const sourceSegments = sourcePath ? sourcePath.split("/") : []
+            if sourceSegments.length
+              nav.diagrams-source-breadcrumb(aria-label=`${component.title} source path`)
+                ol
+                  each segment, index in sourceSegments
+                    li
+                      if index === sourceSegments.length - 1
+                        a(href=sourceUrl)
+                          code= segment
+                      else
+                        code= segment
+            if component.sectionDescription
+              p.diagrams-section-description= component.sectionDescription
+            .diagrams-pair
+              .diagrams-runtime-stack
+                section.diagrams-panel
+                  h3 Runtime overview
+                  p.diagrams-description= runtimeOverviewDescription
+                  pre
+                    code.language-mermaid= runtimeOverview
+
+                section.diagrams-panel
+                  h3 Runtime detail
+                  p.diagrams-description= runtimeDetailDescription
+                  pre
+                    code.language-mermaid= runtimeDetail
+
+              section.diagrams-panel.diagrams-architecture-panel
+                h3 Architecture
+                p.diagrams-description= component.architectureDescription
+                pre
+                  code.language-mermaid= component.architecture
+
+    .readme-sidebar-backdrop(hidden)
+    script(type='module' src='/src/__js/features/readme.js')

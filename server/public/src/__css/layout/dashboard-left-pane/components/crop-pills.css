@@ -1,0 +1,182 @@
+.result-item-modal-crops {
+   min-width: 0;
+}
+
+.result-item-modal-crop-carousel {
+   position: relative;
+   width: 100%;
+}
+
+.result-item-modal-crop-pills {
+   display: flex;
+   gap: 10px;
+   min-width: 0;
+   padding: 4px 2px 8px;
+   overflow-x: auto;
+   overflow-y: hidden;
+   scroll-behavior: smooth;
+   scroll-snap-type: x mandatory;
+   -webkit-overflow-scrolling: touch;
+   scrollbar-width: none;
+}
+
+.result-item-modal-crop-pills.has-overflow {
+   padding-right: 64px;
+   padding-left: 64px;
+   scroll-padding-inline: 64px;
+}
+
+.result-item-modal-crop-pills::-webkit-scrollbar {
+   display: none;
+}
+
+.result-item-modal-crop-pills:focus-visible {
+   outline: 2px solid var(--color-brand-primary);
+   outline-offset: -2px;
+}
+
+.result-item-modal-crop-pills .result-item-modal-crop-pill {
+   box-sizing: border-box;
+   display: flex;
+   flex: 0 0 170px;
+   min-width: 150px;
+   min-height: 50px;
+   flex-direction: column;
+   justify-content: space-between;
+   gap: 10px;
+   padding: 8px;
+   border: 1.5px solid var(--color-border-gray-200);
+   border-left: none;
+   background: white;
+   background: #f5f5f5;
+   color: black;
+   scroll-snap-align: center;
+}
+
+.result-item-modal-crop-pill-heading {
+   display: flex;
+   min-width: 0;
+   align-items: center;
+   justify-content: space-between;
+   gap: 8px;
+}
+
+.result-item-modal-crop-pill .result-item-modal-crop-name {
+   min-width: 0;
+   overflow: hidden;
+   font-size: 1rem;
+   font-weight: 700;
+   line-height: 1.2;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+}
+
+.result-item-modal-crop-type {
+   flex: 0 0 auto;
+   padding: 3px 6px;
+   border: 1px solid var(--color-brand-primary);
+   border-radius: 999px;
+   background: transparent;
+   color: var(--color-brand-primary);
+   font-size: 0.58rem;
+   font-weight: 600;
+   line-height: 1.2;
+   white-space: nowrap;
+}
+
+.result-item-modal-crop-pill.is-sample .result-item-modal-crop-type {
+   border-color: var(--color-border-gray-100);
+   background: #f1f3f5;
+   color: #5f6368;
+   visibility: hidden;
+}
+
+.result-item-modal-crop-metrics {
+   display: grid;
+   grid-template-columns: 80px minmax(0, 1fr);
+   column-gap: 0;
+}
+
+.result-item-modal-crop-metric {
+   display: flex;
+   min-width: 0;
+   flex-direction: column;
+   gap: 4px;
+}
+
+.result-item-modal-crop-metric-label {
+   overflow: hidden;
+   color: var(--result-item-modal-crop-muted-text-color);
+   font-size: 0.55rem;
+   font-weight: 600;
+   line-height: 1.2;
+   text-transform: uppercase;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+}
+
+.result-item-modal-crop-value {
+   display: flex;
+   min-width: 0;
+   align-items: baseline;
+   gap: 3px;
+   overflow: hidden;
+   color: var(--result-item-modal-crop-text-color);
+   font-size: 0.95rem;
+   font-weight: 600;
+   line-height: 1.15;
+   text-transform: uppercase;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+}
+
+.result-item-modal-crop-unit {
+   color: var(--result-item-modal-crop-muted-text-color);
+   font-size: 0.55rem;
+   font-weight: 600;
+   line-height: 1;
+}
+
+.result-item-modal-crop-edge {
+   position: absolute;
+   z-index: 1;
+   top: 0;
+   bottom: 8px;
+   display: flex;
+   width: 64px;
+   align-items: center;
+   pointer-events: none;
+   opacity: 0;
+   visibility: hidden;
+   transition: opacity 160ms ease, visibility 160ms linear 160ms;
+}
+
+.result-item-modal-crop-edge.is-visible {
+   opacity: 1;
+   visibility: visible;
+   transition-delay: 0s;
+}
+
+.result-item-modal-crop-edge--left {
+   left: 0;
+   justify-content: flex-start;
+   background: linear-gradient(90deg, var(--result-item-modal-surface) 0%, transparent 100%);
+}
+
+.result-item-modal-crop-edge--right {
+   right: 0;
+   justify-content: flex-end;
+   background: linear-gradient(270deg, var(--result-item-modal-surface) 0%, transparent 100%);
+}
+
+.result-item-modal-crop-arrow {
+   pointer-events: auto;
+}
+
+.result-item-modal-carousel-prev.result-item-modal-crop-arrow {
+   left: 8px;
+}
+
+.result-item-modal-carousel-next.result-item-modal-crop-arrow {
+   right: 8px;
+}

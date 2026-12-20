@@ -8,6 +8,7 @@ const NGA_GEO_POL_REGIONS = require("../constants/nga-geo-pol-regions.js");
 const catchAsyncServer = require("../middlewares/catch-async-server-error.js");
 const chalk = require("../utils/chalk-messages.js");
 const { _formatNumByThousand, _combineObjArrays, _catchErrorAsync } = require("../utils/helpers.js");
+const { calculateRegionalSummary } = require("../utils/landing-summary.js");
 
 const parseString = async (str) => {
 	try {
@@ -422,6 +423,11 @@ function retrieveCachedClustersJSON(JSONFiles) {
 	return { returnedClusters, clustersSummary };
 }
 
+exports.getCachedRegionalSummary = () => {
+	const { returnedClusters } = retrieveCachedClustersJSON(LOCAL_FILE_NAMES.FILES.GEOCLUSTERS);
+	return calculateRegionalSummary(returnedClusters);
+};
+
 /**
  * @function getCachedClustersSummary
  * @description A function that retrieves geocluster summary data from the server's local cache and stores it in the application's locals object.
@@ -432,10 +438,13 @@ function retrieveCachedClustersJSON(JSONFiles) {
  */
 exports.getCachedClustersSummary = catchAsyncServer(async (req, res, next) => {
 	// Retrieve the geocluster data and clusters summary from this server's localdata cache
-	const { clustersSummary } = retrieveCachedClustersJSON(LOCAL_FILE_NAMES.FILES.GEOCLUSTERS);
+	const { returnedClusters, clustersSummary } = retrieveCachedClustersJSON(LOCAL_FILE_NAMES.FILES.GEOCLUSTERS);
 
 	// Store the clusters summary in the application's locals object
 	req.app.locals.clustersSummary = clustersSummary;
+	req.app.locals.returnedClusters = returnedClusters;
+	req.app.locals.regionalSummary = calculateRegionalSummary(returnedClusters);
+	res.locals.regionalSummary = req.app.locals.regionalSummary;
 
 	// Call the next middleware function
 	next();

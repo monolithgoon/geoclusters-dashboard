@@ -1,0 +1,291 @@
+flowchart TD
+   %% Legend: amber = user action, purple = decision, gray = work, teal = shared step / idle
+   %% Dotted = returns to waiting. Solid = control flow.
+
+   START(["Page loads"])
+   IDLE{{"Waiting for user"}}
+   NOOP(["Nothing to do"])
+
+   subgraph Boot["1. Boot"]
+      BOOT_SETUP["<b>initializeClusterResultsControls</b><br/>Set up dashboard handlers"]
+      BOOT_LOAD["<b>refreshClusterResults</b><br/>Load initial cluster records"]
+      BOOT_GUARD{"Results list<br/>wrapper exists?"}
+      BOOT_PARSE["Parse DOM result records,<br/>discard invalid"]
+      BOOT_SET["Set cluster controller items"]
+      BOOT_FACETS["<b>renderClusterFilterFacets</b><br/>Build filter facets"]
+      BOOT_RENDER["<b>renderClusterResultsPage</b><br/>Render first cluster page"]
+      BOOT_FEATURE["<b>renderFeaturePage</b><br/>Render first feature page"]
+   end
+
+   subgraph ClusterList["2. Cluster list controls"]
+      A["<b>Search clusters</b>"]
+      A1["<b>setSearch</b><br/>Set text, reset page"]
+      B["<b>Toggle filter panel</b>"]
+      B1{"Toggle and panel<br/>exist?"}
+      B2["Toggle hidden state<br/>and aria-expanded"]
+      C["<b>Change filter checkbox</b>"]
+      C1["<b>setFilter</b><br/>Set or clear facet, reset page"]
+      D["<b>Clear filters</b>"]
+      D1["<b>clearFilters</b><br/>Clear filters, reset page"]
+      D2["Uncheck filter checkboxes"]
+      E["<b>Change sort</b>"]
+      E1{"Menu target<br/>has data-sort?"}
+      E2["<b>setSort</b><br/>preventDefault, set sort, reset page"]
+      H["<b>Scroll cluster results</b>"]
+      H1{"Mode is scroll?"}
+      H2{"More pages<br/>available?"}
+      H3{"Within 80px<br/>of bottom?"}
+      H4["<b>setPage</b><br/>Increment cluster page"]
+      P["<b>Scroll-to-top control</b>"]
+      P1{"Results body<br/>exists?"}
+      P2["Set results scrollTop = 0"]
+   end
+
+   subgraph FeatureList["3. Feature list controls"]
+      I["<b>Scroll feature listing</b>"]
+      I1["Calculate filtered<br/>page metadata"]
+      I2{"Mode is scroll?"}
+      I3{"More pages<br/>available?"}
+      I4{"Within 80px<br/>of bottom?"}
+      I5["Increment feature page"]
+      J["<b>Search feature cards</b>"]
+      J1["Save search text,<br/>reset page to 1"]
+   end
+
+   subgraph Paging["4. Page size and mode"]
+      F["<b>Change page size</b>"]
+      F1["Parse size<br/>'all' = Infinity, else Number"]
+      F2{"Target?"}
+      F3["<b>setPageSize</b><br/>Set cluster size, reset page"]
+      F4["Set feature size,<br/>reset feature page to 1"]
+      G["<b>Change page mode</b>"]
+      G1{"Target?"}
+      G2["Set cluster mode,<br/>reset page to 1"]
+      G3["Set feature mode,<br/>reset page to 1"]
+   end
+
+   subgraph Select["5. Select cluster or feature"]
+      K["<b>Click cluster result</b>"]
+      K1{"Result item<br/>found?"}
+      K2["Scroll into view,<br/>toggle is-active"]
+      K3["Parse selected<br/>cluster GeoJSON"]
+      K4{"GeoJSON valid?"}
+      K5{"Feature-detail<br/>modal open?"}
+      K6["Hide feature-detail modal"]
+      K7["Populate cluster<br/>detail panel"]
+      K8["Switch to cluster-details tab"]
+      K9["Show cluster<br/>feature listing"]
+      K10["<b>clusterFeatsSidebar</b><br/>Build feature cards"]
+      K11["Resize and render<br/>cluster on maps"]
+      K12["<b>APP_STATE.saveRenderedGeojson</b>"]
+      L["<b>Click feature card</b>"]
+      L1{"Listing and card<br/>drawer exist?"}
+      L2{"Selected card<br/>collapsing?"}
+      L5["<b>expandFeatureCard</b><br/>Expand card"]
+      L6{"Card in feature<br/>listing?"}
+      L7["Find matching<br/>feature GeoJSON"]
+      L8{"Match found?"}
+      L9["Pan to cluster plot"]
+      L10["Render feature popup"]
+      M["<b>Click map plot</b><br/>cluster-plot-map-click"]
+      M1{"Event feature ID<br/>is a string?"}
+      M2["Find matching<br/>feature card"]
+      M3{"Card exists?"}
+   end
+
+   subgraph Dismiss["6. Dismiss"]
+      N["<b>Close cluster modal</b>"]
+      N1{"Close button<br/>exists?"}
+      N2["Hide result-modal panel"]
+      N3["<b>resetSelectedCluster</b><br/>Clear selected cluster"]
+      N4{"Feature-detail<br/>modal open?"}
+      N5["Hide feature-detail modal"]
+      N6["Clear selection classes<br/>and listings"]
+      N7["Reset feature page<br/>and search text"]
+      N8["Reset cluster<br/>summary values"]
+      N9["Reset maps,<br/>clear rendered GeoJSON"]
+      O["<b>Click outside<br/>selected card</b>"]
+      O1{"Target is a card or<br/>parcelization map,<br/>or popup is open?"}
+      O4{"Selected card<br/>exists?"}
+   end
+
+   subgraph Shared["7. Shared steps"]
+      RESETCL["<b>Reset cluster scroll</b><br/>Results body scrollTop = 0<br/><i>skipped if body missing</i>"]
+      RESETFEAT["<b>Reset feature scroll</b><br/>Listing scroll = 0<br/><i>skipped if listing missing</i>"]
+      CLEARCARD["<b>Clear card state</b><br/>Selected-card and drawer states"]
+      RESETPLOTS["<b>Reset cluster plots map</b>"]
+   end
+
+   subgraph FeatureRender["8. Feature list render"]
+      FR1["<b>renderFeaturePage</b><br/>Get feature listing"]
+      FR2{"Listing exists?"}
+      FR3["<b>getFilteredFeatureRows</b>"]
+      FR4["<b>paginateItems</b>"]
+      FR5["Show or hide rows"]
+      FR6{"Pagination mode?"}
+      FR8["Render numbered pagination"]
+      FR9["Clear pagination controls"]
+      FR7["Build scroll or<br/>pagination summary"]
+   end
+
+   subgraph ClusterRender["9. Cluster list render"]
+      MR1["<b>renderClusterResultsPage</b><br/>Get results DOM"]
+      MR2{"List wrapper<br/>exists?"}
+      MR3["Get current page"]
+      MR4{"Page mode?"}
+      MR5["Select scroll slice"]
+      MR6["Select pagination items"]
+      MR7["Order and show or<br/>hide result rows"]
+      MR8["Update cluster and<br/>farmer counts"]
+      MR9["Update pagination summary"]
+      MR10{"Pagination mode?"}
+      MR11["Render numbered pagination"]
+      MR12["Clear pagination controls"]
+   end
+
+   %% Boot
+   START --> BOOT_SETUP --> BOOT_LOAD --> BOOT_GUARD
+   BOOT_GUARD -->|yes| BOOT_PARSE --> BOOT_SET --> BOOT_FACETS --> BOOT_RENDER --> BOOT_FEATURE
+   BOOT_GUARD -->|no| IDLE
+   BOOT_FEATURE --> IDLE
+
+   %% User actions fan out from idle
+   IDLE --> A & B & C & D & E & F & G & H & I & J & K & L & M & N & O & P
+   IDLE -.->|"list refresh"| MR1
+   NOOP -.-> IDLE
+
+   %% 2. Cluster list controls
+   A --> A1 --> RESETCL
+   B --> B1
+   B1 -->|yes| B2
+   B1 -->|no| NOOP
+   B2 -.-> IDLE
+   C --> C1 --> RESETCL
+   D --> D1 --> D2 --> RESETCL
+   E --> E1
+   E1 -->|yes| E2 --> RESETCL
+   E1 -->|no| NOOP
+   H --> H1
+   H1 -->|yes| H2
+   H1 -->|no| NOOP
+   H2 -->|yes| H3
+   H2 -->|no| NOOP
+   H3 -->|yes| H4 --> MR1
+   H3 -->|no| NOOP
+   P --> P1
+   P1 -->|yes| P2
+   P1 -->|no| NOOP
+   P2 -.-> IDLE
+
+   %% 3. Feature list controls
+   I --> I1 --> I2
+   I2 -->|yes| I3
+   I2 -->|no| NOOP
+   I3 -->|yes| I4
+   I3 -->|no| NOOP
+   I4 -->|yes| I5 --> FR1
+   I4 -->|no| NOOP
+   J --> J1 --> RESETFEAT
+
+   %% 4. Page size and mode
+   F --> F1 --> F2
+   F2 -->|clusters| F3 --> RESETCL
+   F2 -->|features| F4 --> RESETFEAT
+   G --> G1
+   G1 -->|clusters| G2 --> RESETCL
+   G1 -->|features| G3 --> RESETFEAT
+
+   %% 5. Select cluster or feature
+   K --> K1
+   K1 -->|yes| K2 --> K3 --> K4
+   K1 -->|no| NOOP
+   K4 -->|yes| K5
+   K4 -->|no| NOOP
+   K5 -->|yes| K6 --> K7
+   K5 -->|no| K7
+   K7 --> K8 --> K9 --> K10 --> K11 --> K12
+   K12 -.-> IDLE
+   L --> L1
+   L1 -->|yes| L2
+   L1 -->|no| NOOP
+   L2 -->|yes| CLEARCARD
+   L2 -->|no| L5
+   L5 --> L6
+   L6 -->|yes| L7 --> L8
+   L6 -->|no| NOOP
+   L8 -->|yes| L9 --> L10
+   L8 -->|no| NOOP
+   L10 -.-> IDLE
+   M --> M1
+   M1 -->|yes| M2 --> M3
+   M1 -->|no| NOOP
+   M3 -->|yes| L5
+   M3 -->|no| NOOP
+
+   %% 6. Dismiss
+   N --> N1
+   N1 -->|yes| N2 --> N3 --> N4
+   N1 -->|no| NOOP
+   N4 -->|yes| N5 --> N6
+   N4 -->|no| N6
+   N6 --> N7 --> N8 --> N9
+   N9 -.-> IDLE
+   O --> O1
+   O1 -->|yes| NOOP
+   O1 -->|no| O4
+   O4 -->|yes| CLEARCARD
+   O4 -->|no| NOOP
+
+   %% 7. Shared steps fan into renderers
+   RESETCL --> MR1
+   RESETFEAT --> FR1
+   CLEARCARD --> RESETPLOTS
+   RESETPLOTS -.-> IDLE
+
+   %% 8. Feature list render
+   FR1 --> FR2
+   FR2 -->|yes| FR3 --> FR4 --> FR5 --> FR6
+   FR2 -->|no| NOOP
+   FR6 -->|pagination| FR8 --> FR7
+   FR6 -->|scroll| FR9 --> FR7
+   FR7 -.-> IDLE
+
+   %% 9. Cluster list render
+   MR1 --> MR2
+   MR2 -->|yes| MR3 --> MR4
+   MR2 -->|no| NOOP
+   MR4 -->|scroll| MR5 --> MR7
+   MR4 -->|pagination| MR6 --> MR7
+   MR7 --> MR8 --> MR9 --> MR10
+   MR10 -->|pagination| MR11
+   MR10 -->|scroll| MR12
+   MR11 -.-> IDLE
+   MR12 -.-> IDLE
+
+   classDef fn fill:#EFEFEF,stroke:#5E5E5E,color:#2C2C2C
+   classDef action fill:#FAEEDA,stroke:#854F0B,color:#633806
+   classDef decision fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+   classDef shared fill:#E1F5EE,stroke:#0F6E56,color:#085041
+   classDef idle fill:#E1F5EE,stroke:#0F6E56,color:#085041,stroke-width:3px
+   classDef noop fill:#FFFFFF,stroke:#999,color:#5E5E5E,stroke-dasharray:3 3
+
+   class START,BOOT_SETUP,BOOT_LOAD,BOOT_PARSE,BOOT_SET,BOOT_FACETS,BOOT_RENDER,BOOT_FEATURE fn
+   class A1,B2,C1,D1,D2,E2,H4,P2,I1,I5,J1,F1,F3,F4,G2,G3 fn
+   class K2,K3,K6,K7,K8,K9,K10,K11,K12,L5,L7,L9,L10,M2 fn
+   class N2,N3,N5,N6,N7,N8,N9 fn
+   class FR1,FR3,FR4,FR5,FR8,FR9,FR7,MR1,MR3,MR5,MR6,MR7,MR8,MR9,MR11,MR12 fn
+   class A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P action
+   class BOOT_GUARD,B1,E1,H1,H2,H3,P1,I2,I3,I4,F2,G1,K1,K4,K5,L1,L2,L6,L8,M1,M3,N1,N4,O1,O4,FR2,FR6,MR2,MR4,MR10 decision
+   class RESETCL,RESETFEAT,CLEARCARD,RESETPLOTS shared
+   class IDLE idle
+   class NOOP noop
+
+   style Boot fill:none,stroke:#999,stroke-dasharray:4 3
+   style ClusterList fill:none,stroke:#999,stroke-dasharray:4 3
+   style FeatureList fill:none,stroke:#999,stroke-dasharray:4 3
+   style Paging fill:none,stroke:#999,stroke-dasharray:4 3
+   style Select fill:none,stroke:#999,stroke-dasharray:4 3
+   style Dismiss fill:none,stroke:#999,stroke-dasharray:4 3
+   style Shared fill:none,stroke:#0F6E56,stroke-dasharray:4 3
+   style FeatureRender fill:none,stroke:#999,stroke-dasharray:4 3
+   style ClusterRender fill:none,stroke:#999,stroke-dasharray:4 3

@@ -1,0 +1,16 @@
+#avg_base_map_container {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100vh;
+	outline: none;
+}
+
+#landing_page_map_container,
+#parcelization_map_container,
+#feature_detail_map_container,
+#feature_detail_map_wrapper {
+	width: 100%;
+	height: 100%;
+}

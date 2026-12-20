@@ -1,5 +1,8 @@
 extends dashboard-index.pug
 
+block page-styles
+   link(rel='stylesheet' href='/src/__css/entrypoints/error-page.css')
+
 block 404
 
    .main-container
@@ -21,4 +24,4 @@ block 404
             //- .color-div
 
          //- script to disable sign-in btn. after click
-         script(src="/src/js/404.js" type="module") 
+         script(src="/src/__js/404.js" type="module") 

@@ -12,6 +12,7 @@ const cookieParser = require('cookie-parser');
 const compression = require("compression"); // server response compression
 const chalk = require('./utils/chalk-messages.js');
 const globalErrorHandler = require("./controllers/error-controller.js");
+const countryRegionData = require("country-region-data");
 
 
 // APPEND THE APP BASE DIR. TO THE GLOBAL OBJ.
@@ -30,6 +31,8 @@ EXPRESS_SERVER.head("/status", (req, res) => {
 // SET THE TEMPLATING ENGINE TO "PUG"
 EXPRESS_SERVER.set("view engine", "pug");
 EXPRESS_SERVER.set("views", path.join(__dirname, "views"));
+EXPRESS_SERVER.locals.accessRequestCountries = [...countryRegionData.countryTuples]
+	.sort((a, b) => a[0].localeCompare(b[0]));
 
 
 // GLOBAL 3RD PARTY M-WARE >
@@ -51,6 +54,7 @@ EXPRESS_SERVER.use(`/api`, limiter);
 
 // 3. SERVE STATIC FILES
 EXPRESS_SERVER.use(express.static(path.join(__dirname, "public")));
+EXPRESS_SERVER.use("/documentation", express.static(path.join(__dirname, "..", "documentation")));
 
 
 // 6. middleware that parses JSON data from the request body into req.body
@@ -102,6 +106,7 @@ EXPRESS_SERVER.use(express.urlencoded({ extended: true }));
 // Load the routes
 const viewRouter = require("./routes/view-routes.js");
 const userRouter = require("./routes/user-routes.js");
+const accessRequestRouter = require("./routes/access-request-routes.js");
 const geojsonRoutes = require("./routes/geojson-routes.js");
 const webhookRouter = require("./routes/webhook-routes.js");
 
@@ -116,6 +121,8 @@ const webhookRouter = require("./routes/webhook-routes.js");
 // MOUNT THE ROUTES
 EXPRESS_SERVER.use("/", viewRouter);
 EXPRESS_SERVER.use("/api/v1/users/", userRouter);
+EXPRESS_SERVER.use("/api/v1/access-requests/", accessRequestRouter);
+EXPRESS_SERVER.use("/locations/", accessRequestRouter);
 EXPRESS_SERVER.use("/api/v1/geojson/", geojsonRoutes);
 EXPRESS_SERVER.use("/api/v1/webhook/", webhookRouter);
 

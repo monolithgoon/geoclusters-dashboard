@@ -1,0 +1,21 @@
+flowchart TD
+    START["Render engine receives cluster GeoJSON"]
+    PREPARE["Prepare feature polygons and optional buffers"]
+    LAYERS["Create Mapbox fill and outline layers"]
+    EVENTS["Attach click and hover handlers"]
+    IDLE{{"Wait for map interaction"}}
+    HOVER["Highlight plot and update pointer cursor"]
+    CLICK["Read clicked feature data"]
+    POPUP["Open feature popup"]
+    EVENT["Dispatch cluster-plot-map-click"]
+    DOM["DOM controller selects matching feature card"]
+    BOUNDS["Stage selected feature bounds"]
+    MODAL["Show and fit Leaflet feature-detail map"]
+    DETAILS["Render feature outline and boundary measurements"]
+
+    START --> PREPARE --> LAYERS --> EVENTS --> IDLE
+    IDLE --> HOVER --> IDLE
+    IDLE --> CLICK
+    CLICK --> POPUP
+    CLICK --> EVENT --> DOM
+    CLICK --> BOUNDS --> MODAL --> DETAILS

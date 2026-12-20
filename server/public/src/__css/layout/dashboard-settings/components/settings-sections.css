@@ -1,0 +1,50 @@
+.settings-master-controls {
+	margin-block: 0 1rem;
+}
+
+.settings-base-map-section {
+	margin-block: 0 1rem;
+}
+
+.settings-cluster-plot-section {
+	margin-block: var(--settings-cluster-plot-section-margin-block);
+}
+
+.settings-experimental-section {
+	margin-block: var(--settings-cluster-plot-section-margin-block);
+}
+
+.settings-cluster-features-section {
+	margin-block: var(--settings-cluster-features-section-margin-block);
+}
+
+.settings-sidebar-body fieldset.settings-cluster-features-section {
+	margin-block: var(--settings-cluster-features-section-margin-block);
+}
+
+.settings-report-issue-btn {
+	display: block;
+	width: 100%;
+	margin-top: 0.75rem;
+	padding: 0.55rem 0.85rem;
+	border: 1px solid #cbd5e1;
+	border-radius: 0.5rem;
+	background: #fff;
+	color: #475569;
+	font: inherit;
+	font-weight: 600;
+	letter-spacing: normal;
+	text-align: center;
+	transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.settings-report-issue-btn:hover {
+	border-color: #64748b;
+	background: #f1f5f9;
+	color: #1e293b;
+}
+
+.settings-report-issue-btn:focus-visible {
+	outline: 2px solid var(--color-brand-primary);
+	outline-offset: 2px;
+}

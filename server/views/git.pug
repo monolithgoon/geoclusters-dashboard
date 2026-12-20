@@ -1,0 +1,38 @@
+extends dashboard-index
+
+block dashboard-head-scripts
+  link(rel='stylesheet' href='/src/__css/entrypoints/git-cheatsheet.css')
+
+block dashboard
+  main.readme-page.git-page
+    aside#git-sidebar.readme-sidebar(aria-label='Git cheat sheet navigation')
+      a.readme-home-link(href='/') Dashboard
+      nav.readme-section-list(aria-label='Git cheat sheet sections')
+        each section in sections
+          a.readme-section(class=`readme-nav-link-level-${section.level}` href=`#${section.id}`)= section.title
+      .readme-scroll-control(aria-label='Sidebar scroll controls')
+        button.readme-scroll-button(type='button' data-scroll-target='sidebar' data-scroll-direction='top' aria-label='Scroll Git cheat sheet navigation to top')
+          svg(viewBox='0 0 24 24' aria-hidden='true')
+            path(d='m6 14 6-6 6 6')
+        button.readme-scroll-button(type='button' data-scroll-target='sidebar' data-scroll-direction='bottom' aria-label='Scroll Git cheat sheet navigation to bottom')
+          svg(viewBox='0 0 24 24' aria-hidden='true')
+            path(d='m6 10 6 6 6-6')
+
+    section.readme-main
+      header.readme-header
+        button.readme-menu-toggle(type='button' aria-controls='git-sidebar' aria-expanded='false' aria-label='Open navigation')
+          svg(viewBox='0 0 24 24' aria-hidden='true')
+            path(d='M4 6h16M4 12h16M4 18h16')
+        a(href='/') Dashboard
+        span /
+        span Git Cheat Sheet
+      article.readme-content!= gitCheatSheetHtml
+      .readme-scroll-control.readme-main-scroll-control(aria-label='Page scroll controls')
+        button.readme-scroll-button(type='button' data-scroll-target='main' data-scroll-direction='top' aria-label='Scroll Git cheat sheet to top')
+          svg(viewBox='0 0 24 24' aria-hidden='true')
+            path(d='m6 14 6-6 6 6')
+        button.readme-scroll-button(type='button' data-scroll-target='main' data-scroll-direction='bottom' aria-label='Scroll Git cheat sheet to bottom')
+          svg(viewBox='0 0 24 24' aria-hidden='true')
+            path(d='m6 10 6 6 6-6')
+    .readme-sidebar-backdrop(hidden)
+    script(type='module' src='/src/__js/features/readme.js')

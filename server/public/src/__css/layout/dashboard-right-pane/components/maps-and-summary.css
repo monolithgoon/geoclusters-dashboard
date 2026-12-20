@@ -1,0 +1,73 @@
+.parcelization-map,
+.cluster-summary,
+.cluster-features-listing,
+.plot-detail-map {
+   overflow: hidden;
+   height: 100%;
+}
+
+.parcelization-map,
+.plot-detail-map {
+   position: relative;
+   overflow: hidden;
+}
+
+.parcelization-map .map-overlay {
+   position: absolute;
+   right: 10px;
+   top: 10px;
+   border-radius: 50px;
+   display: grid;
+   place-items: center;
+   height: 35px; width: 35px;
+   cursor: pointer;
+   background-color: white;
+   border: 1px solid #333;
+   z-index: var(--z-index-501);
+}
+
+.cluster-summary .wrapper {
+   margin: 3px 0;
+   margin-top: 0;
+   /* padding: 5px 0; */
+   display: flex;
+   flex-direction: row;
+   align-items: center;
+   justify-content: center;
+   background-color: whitesmoke;
+   overflow: hidden;
+
+   width: 100%;
+   border-radius: 5px;
+   border-top-right-radius: 0;
+   border-top-left-radius: 0;
+   border: 1px solid var(--color-border-gray-200);
+   border-top: none;
+   background-color: #f2f2f2;
+}
+
+.cluster-summary .wrapper > div {
+   flex: 1;
+   display: flex;
+   flex-direction: column;
+   align-items: flex-start;
+   align-items: center;
+   font-family: 'Roboto', sans-serif;
+   line-height: 1.4;
+}
+
+.cluster-summary .wrapper > div > span {
+   flex: 1;
+}
+
+.cluster-summary .wrapper > div > span:first-of-type {
+   font-family: 'Roboto', sans-serif;
+   font-size: 0.54rem;
+   font-weight: 300;
+}
+
+.cluster-summary .wrapper > div > span:last-of-type {
+   font-family: 'Roboto', sans-serif;
+   font-size: 0.8rem;
+   font-weight: 600;
+}

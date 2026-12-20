@@ -1,0 +1,117 @@
+flowchart TB
+
+subgraph MAP_CONFIG["Map instances and configuration"]
+	MAPS_CONFIG["maps-config.js<br/>AVG_BASE_MAP, FEAT_DETAIL_MAP, CLUSTER_PLOTS_MAP"]
+	MAPBOX_COLORS["mapbox-layer-colors.js<br/>LAYER_COLORS"]
+end
+
+subgraph LEAFLET_SUPPORT["Leaflet layer and tile support"]
+	TILE_LAYERS["leaflet-tile-layers.js<br/>createLeafletTileLayers"]
+	LEAFLET_RUNTIME["Leaflet runtime<br/>map, tile, GeoJSON, marker and layer-group APIs"]
+end
+
+subgraph SHARED_UI["Shared UI and GeoJSON markup and helpers"]
+	CLUSTER_MARKUP["cluster-markup.js<br/>cluster popup and metadata markup"]
+	SHARED_HELPERS["helpers.js<br/>buffering, GeoJSON, geometry and formatting helpers"]
+end
+
+subgraph SETTINGS["Settings"]
+	SETTINGS_CTRL["settings-controller.js<br/>_pollAVGSettingsValues, getClusterBufferAmount"]
+end
+
+subgraph MONITORING["Monitoring"]
+	FN_MONITOR["fn-monitor.js<br/>_MONITOR_EXECUTION"]
+end
+
+subgraph CONTROLLER["map-controller.js ownership and facades"]
+	LLG["LLayerGroupController"]
+	LLG_STATE["Owned state<br/>baseMapLayerGroup, selectedClusterPlotsLayerGroup,<br/>modalMapLayerGroup, LAYER_GROUP_OBJS"]
+	LEAF_SETUP["LeafletMapsSetup"]
+	LEAF_SETUP_STATE["Owned state<br/>baseMapStyles, activeBaseMapStyle,<br/>automaticBaseMapTileSwitching"]
+	LEAF_CTRL["LeafletMapsController"]
+	LEAF_STATE["Owned state<br/>MARKER_GROUPS"]
+
+	MARKET_STATE["Owned state<br/>marketsLayer, marketsLoaded,<br/>BASE_MAP_LAYER_VISIBILITY"]
+	MARKET_LAYER["MarketCanvasLayer"]
+
+	MAPBOX_LAYERS["MapboxLayersController"]
+	MAPBOX_LAYER_STATE["Owned state<br/>renderedLayers, clusterPlotLayerIds, clickedLayers"]
+	MAPBOX_MARKERS["MapboxMarkersController"]
+	MAPBOX_MARKER_STATE["Owned state<br/>renderedMarkers"]
+	MAPBOX_POPUPS["MapboxPopupsController"]
+	MAPBOX_POPUP_STATE["Owned state<br/>openPopups"]
+
+	MAPBOX_CTRL["MapboxMapsController"]
+	MAPBOX_POPUP_STATE_2["Owned state<br/>hasOpenFeaturePopup"]
+	MAPBOX_HANDLER["MapboxFillLayerHandler"]
+	MAPBOX_HANDLER_STATE["Owned state<br/>pendingFeatureBounds, modalIsShown,<br/>FEAT_BOUNDARY_DATA"]
+
+	RENDER["exported _RenderEngine facade"]
+
+	HELPERS["Significant local helpers<br/>calculateOptimalClusterCamera, getPresentationPoly,<br/>getMapboxLayers, getMapboxLabelLayer, getFeatCenter"]
+end
+
+MAPS_CONFIG --> LLG
+MAPS_CONFIG --> LEAF_SETUP
+MAPS_CONFIG --> LEAF_CTRL
+MAPS_CONFIG --> MAPBOX_CTRL
+MAPS_CONFIG --> MAPBOX_HANDLER
+MAPS_CONFIG --> RENDER
+
+TILE_LAYERS --> LEAF_SETUP
+LEAFLET_RUNTIME --- LLG
+LEAFLET_RUNTIME --- LEAF_SETUP
+LEAFLET_RUNTIME --- LEAF_CTRL
+LEAFLET_RUNTIME --- MARKET_LAYER
+MAPBOX_COLORS --> HELPERS
+
+CLUSTER_MARKUP -.-> LEAF_CTRL
+CLUSTER_MARKUP -.-> MAPBOX_CTRL
+SHARED_HELPERS -.-> LEAF_CTRL
+SHARED_HELPERS -.-> MAPBOX_CTRL
+SHARED_HELPERS -.-> MAPBOX_HANDLER
+SHARED_HELPERS -.-> HELPERS
+SHARED_HELPERS -.-> RENDER
+
+SETTINGS_CTRL -.-> RENDER
+SETTINGS_CTRL -.-> LEAF_CTRL
+SETTINGS_CTRL -.-> MAPBOX_HANDLER
+FN_MONITOR -.-> RENDER
+
+LLG --- LLG_STATE
+LEAF_SETUP --- LEAF_SETUP_STATE
+LEAF_CTRL --- LEAF_STATE
+MARKET_LAYER --- MARKET_STATE
+MAPBOX_LAYERS --- MAPBOX_LAYER_STATE
+MAPBOX_MARKERS --- MAPBOX_MARKER_STATE
+MAPBOX_POPUPS --- MAPBOX_POPUP_STATE
+MAPBOX_CTRL --- MAPBOX_POPUP_STATE_2
+MAPBOX_HANDLER --- MAPBOX_HANDLER_STATE
+
+LLG --> RENDER
+LEAF_SETUP --> RENDER
+LEAF_CTRL --> RENDER
+MAPBOX_CTRL --> RENDER
+
+RENDER -->|"pan and fit base map"| LEAF_CTRL
+RENDER -->|"render Leaflet polygons, markers and layer groups"| LLG
+RENDER -->|"configure base maps and visibility"| LEAF_SETUP
+RENDER -->|"render Mapbox polygons, labels and popups"| MAPBOX_CTRL
+RENDER -->|"owns and coordinates markets state"| MARKET_STATE
+
+LEAF_SETUP -.->|"zoom and move events update visibility"| LLG
+LEAF_SETUP -.->|"dispatches basemap style and zoom events"| LEAF_SETUP_STATE
+
+MAPBOX_CTRL --> MAPBOX_LAYERS
+MAPBOX_CTRL --> MAPBOX_MARKERS
+MAPBOX_CTRL --> MAPBOX_POPUPS
+MAPBOX_CTRL -->|"adds fill, outline and label layers"| HELPERS
+MAPBOX_CTRL -.->|"Mapbox map events"| MAPBOX_HANDLER
+MAPBOX_HANDLER -->|"extracts and adds interactive fill data"| MAPBOX_CTRL
+MAPBOX_HANDLER -.->|"uses Mapbox click and hover events"| MAPBOX_HANDLER_STATE
+MAPBOX_HANDLER -->|"renders modal Leaflet bounds and survey details"| LEAF_CTRL
+MAPBOX_HANDLER --- MAPBOX_HANDLER_STATE
+
+HELPERS -.-> LEAF_CTRL
+HELPERS -.-> MAPBOX_CTRL
+HELPERS -.-> RENDER

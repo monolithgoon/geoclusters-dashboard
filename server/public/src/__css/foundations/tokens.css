@@ -1,0 +1,55 @@
+:root {
+	--scrollbar-width: 7px;
+	--app-header-height: 40px;
+
+	/* DASHBOARD GRID */
+	--dashboard-grid-template-columns: 400px 240px 1.2fr 1.2fr 25vw;
+	--dashboard-grid-template-rows: auto 2fr;
+
+	/* COLORS */
+	--color-brand-primary: #009432;
+	--result-item-modal-surface: #fff;
+	--result-item-modal-crop-text-color: black;
+	--result-item-modal-crop-muted-text-color: gray;
+	--color-border-gray-50: #eee;
+	--color-border-gray-100: #dfe6e9;
+	--color-border-gray-200: lightgrey;
+	--color-button-primary: #0078d4;
+	--color-button-primary-hover: #006cbe;
+	--color-button-primary-active: #0d6efd;
+	--error-page-background-color: rgba(43, 49, 55, .2);
+
+	/* FONT SIZES */
+	--font-size-small: 0.7rem;
+	--dashboard-header-font-size: 11.5px;
+	--filter-group-font-size: 0.6rem;
+	--filter-pill-font-size: 0.5rem;
+	--cluster-feature-card-header-font-size: 0.75rem;
+	--cluster-feature-card-detail-font-size: 0.7rem;
+	--settings-sidebar-header-font-size: 0.7rem;
+	--settings-sidebar-body-font-size: 0.75rem;
+	--settings-sidebar-input-font-size: 0.8rem;
+	--cluster-metadata-label-font-size: 0.8rem;
+
+	/* FONT SPACING */
+	--tracking-normal: 0em;
+
+	/* Z-INDEXES */
+	--z-index-500: 500;
+	--z-index-501: 501;
+	--z-index-502: 502;
+	--z-index-9999: 9999;
+
+	/* PADDING */
+	--spacing-10: 10px;
+	--filter-pill-inline-padding: 5px;
+	--app-content-padding: 10px;
+
+	/* MARGINS */
+	--cluster-feature-card-margin: 8px;
+	--range-input-thumb-top-offset: -5px;
+
+	/* SETTINGS SIDEBAR FIELDSET SPACING */
+	--settings-cluster-plot-section-margin-block: 0 1rem;
+	--settings-cluster-features-section-margin-block: 0.75rem 0;
+}
