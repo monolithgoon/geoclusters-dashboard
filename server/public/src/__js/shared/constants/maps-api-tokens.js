@@ -1,16 +1,11 @@
-const getMetaContent = (name) =>
-	document.querySelector(`meta[name="${name}"]`)?.content || "";
-
-const mapboxPublicToken = getMetaContent("mapbox-public-token");
-
 const MAPS_API_TOKENS = Object.freeze({
-	LANDING_PAGE: Object.freeze({
-		MAPBOX: mapboxPublicToken,
-	}),
-	DASHBOARD: Object.freeze({
-		MAPBOX: mapboxPublicToken,
-		BING: getMetaContent("bing-maps-api-key"),
-	}),
+        LANDING_PAGE: {
+                MAPBOX: `pk.eyJ1IjoibW9ub2xpdGhnb29uIiwiYSI6ImNrN3B1MnNjaDBhNTczcHFkdmJ0aHR6dWEifQ.O0mHuJ2wKNqKz3E_BIsnog`,
+        },
+        DASHBOARD: {
+                MAPBOX: `pk.eyJ1IjoibW9ub2xpdGhnb29uIiwiYSI6ImNsb2NwbmltNTAwZDkycXFucnpwdDBpZ2UifQ.mfEcIq-AX1FAir8iyStfwg`,
+                BING: `ArOrASno0BM9N0a3FfAOKXbzNfZA8BdB5Y7OFqbDIcbhkTiDHwmiNGfNFXoL9CTY`,
+        },
 });
 
 export default MAPS_API_TOKENS;
