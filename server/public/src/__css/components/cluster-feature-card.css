@@ -125,6 +125,7 @@
 
 .main-card-text > span:last-of-type {
    font-family: "Google Sans Code";
+   color: darkgreen;
    font-size: var(--cluster-feature-card-detail-font-size);
    letter-spacing: -0.02rem;
 }

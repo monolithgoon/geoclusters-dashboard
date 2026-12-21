@@ -30,7 +30,7 @@ module.exports = Object.freeze({
 
 	geoclustersHostUrl: process.env.AUTO_LAND_SUBDIVISION_HOST_URL,
 
-	port: parseInt(process.env.GEOCLUSTERS_DASHBOARD_PORT, 10) || 9090,
+	port: parseInt(process.env.PORT || process.env.GEOCLUSTERS_DASHBOARD_PORT, 10) || 9090,
 
 	mapsApiTokens: Object.freeze({
 		LANDING_PAGE: Object.freeze({

@@ -10,7 +10,7 @@
 
 - [x] **Field coverage at a glance.** Replaces scattered spreadsheets with a unified Leaflet/Mapbox view, surfacing active farm clusters and coverage gaps immediately.
 - [x] **Seven geographic layers, one view.** Overlays farm data on national, regional, state, LGA, ward, market, and waterway layers to support decisions at any scale.
-- [ ] **Live cluster updates — Needs verification.** The cache worker fetches and saves data once at startup (`server/server.js`, `server/workers/cache-geoclusters-api-data.js`); no WebSocket or cursor-replay implementation is present. Verify in a browser whether an open dashboard reflects refreshed data without a reload.
+- [ ] **Live cluster updates — Needs verification.** The dashboard starts a recursive polling worker and checks for newly available parcelized clusters (`server/public/src/__js/app.js`, `server/public/src/__js/features/avg-map/controllers/parcelized-clusters-controller.js`), but its cache merge references an undefined `collectionName` and `renderNewClusters` is empty. Verify in a browser that a new cluster reaches the map and sidebar without a reload; the separate server cache worker runs at startup (`server/server.js`, `server/workers/cache-geoclusters-api-data.js`).
 - [x] **Offline-resilient.** Local caching of cluster summaries and GeoJSON keeps maps rendering when upstream sources or field connectivity drop.
 - [x] **Swappable basemaps.** Isolated provider modules make switching basemaps a configuration change, not a rewrite.
 - [x] **Role-gated access.** Full auth flow (sign-in, account requests, password reset, email approval) restricting dashboard routes strictly to `manager` and `admin` roles.
@@ -590,4 +590,4 @@ The repository currently includes no Docker or Docker Compose configuration. Dep
 4. Verify the affected routes and browser behavior.
 5. Document configuration or route changes in this README.
 
-Last reviewed: 2026-12-20
+Last reviewed: 2026-12-21
