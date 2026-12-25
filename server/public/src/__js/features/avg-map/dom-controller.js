@@ -1568,8 +1568,7 @@ const DelegatePreloadedDOMElementsEvents = ((dom) => {
 			if (featureCollection) renderClusterWithCurrentSettings(featureCollection);
 		} catch (styleError) {
 			dom.plotsMapStyleSelect.value = activeClusterPlotsMapStyleKey;
-			console.error(`Unable to switch cluster plot map style: ${styleError.message}`);
-			setMapSearchStatus("Unable to load the selected cluster map style.");
+			console.error("Unable to switch cluster plot map style:", styleError);
 		}
 	});
 

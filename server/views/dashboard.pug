@@ -9,9 +9,9 @@ block append dashboard-head-scripts
   meta(name="mapbox-public-token" content=mapsApiTokens.DASHBOARD.MAPBOX)
   meta(name="bing-maps-api-key" content=mapsApiTokens.DASHBOARD.BING)
 
-  //- Mapbox GL JS 3 supports fill-extrusion ambient occlusion.
-  script(src='https://api.mapbox.com/mapbox-gl-js/v3.0.0/mapbox-gl.js')
-  link(href='https://api.mapbox.com/mapbox-gl-js/v3.0.0/mapbox-gl.css' rel='stylesheet')
+  //- Keep Mapbox GL JS current for modern Mapbox style-spec features.
+  script(src='https://api.mapbox.com/mapbox-gl-js/v3.37.1/mapbox-gl.js')
+  link(href='https://api.mapbox.com/mapbox-gl-js/v3.37.1/mapbox-gl.css' rel='stylesheet')
 
   //- LEAFLET
   script(src='https://unpkg.com/leaflet@1.7.1/dist/leaflet.js' integrity='sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA==' crossorigin='')

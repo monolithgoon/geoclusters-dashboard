@@ -1778,7 +1778,7 @@ const MapboxMapsController = ((subplotsMap) => {
 				const onError = (error) => {
 					map.off("style.load", onStyleLoad);
 					map.off("error", onError);
-					reject(error);
+					reject(error.error || error);
 				};
 				const onStyleLoad = () => {
 					map.off("error", onError);
