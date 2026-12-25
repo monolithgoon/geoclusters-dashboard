@@ -6,10 +6,9 @@ import {
 } from "../config/map-instances.js";
 import { createLeafletTileLayers } from "../config/leaflet-tile-layers.js";
 import {
-	_getClusterFeatPopupMarkup,
-	_GenerateClusterFeatMarkup,
-	_getClusterMetadaMarkerMarkup,
-} from "../../../shared/utils/ui/cluster-markup.js";
+	createClusterFeaturePopupMarkup,
+	createClusterMetadataMarkerMarkup,
+} from "../markup/cluster-map-markup.js";
 import {
 	_pollAVGSettingsValues,
 	getClusterBufferAmount,
@@ -1163,7 +1162,7 @@ const LeafletMapsController = ((baseMap) => {
 				draggable: draggable,
 				icon: L.divIcon({
 					className: `${styleClass}`,
-					html: _getClusterMetadaMarkerMarkup(props),
+					html: createClusterMetadataMarkerMarkup(props),
 				}),
 				zIndexOffset: 100,
 			});
@@ -1994,7 +1993,7 @@ const MapboxMapsController = ((subplotsMap) => {
 			// const popup = new mapboxgl.Popup({ className: "mapbox-metadata-popup" })
 			const popup = new mapboxgl.Popup({ closeOnClick: false })
 				.setLngLat(centerLngLat)
-				.setHTML(_getClusterFeatPopupMarkup(props))
+				.setHTML(createClusterFeaturePopupMarkup(props))
 				.addTo(map);
 			hasOpenFeaturePopup = true;
 			popup.on("close", () => {

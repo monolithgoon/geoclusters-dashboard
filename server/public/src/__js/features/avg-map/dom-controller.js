@@ -12,7 +12,7 @@
  * - GET_DOM_ELEMENTS() supplies the page's cached DOM-element references.
  * - APP_STATE owns the GeoJSON currently rendered/selected by the map workflow.
  * - _RenderEngine owns map rendering, resizing, navigation, and popup operations.
- * - cluster-markup.js creates the cluster, feature-card, and modal markup.
+ * - markup/ builds AVG cluster results, the selected-cluster modal, and feature cards.
  * - cluster-results-controller.js owns cluster filtering/sorting/page calculations;
  *   paginateItems() is also used for feature-card pagination.
  * - GeoJSON helpers/validator provide feature identifiers, coordinate helpers, and
@@ -56,11 +56,11 @@ import {
 import { _ManipulateDOM } from "../../shared/utils/ui/dom-utils.js";
 import { APP_STATE } from "../../state/app-state.js";
 import {
-	_GenerateClusterFeatMarkup,
-	_GenerateClusterRecordMarkup,
-	_GenClusterModalMarkup,
 	addClusterResultSpark,
-} from "../../shared/utils/ui/cluster-markup.js";
+	createClusterResultElement,
+} from "./markup/cluster-result.js";
+import { createClusterResultModalMarkup } from "./markup/cluster-result-modal.js";
+import { createClusterFeatureCard } from "./markup/cluster-feature-card.js";
 import { _clientSideRouter, _navigateTo } from "../../router.js";
 import { GET_DASHBOARD_DOM_ELEMENTS as GET_DOM_ELEMENTS } from "../../shared/utils/ui/get-dashboard-dom-elements.js";
 import DEFAULT_APP_SETTINGS from "../../shared/constants/default-app-settings.js";
@@ -1067,7 +1067,7 @@ export const _PopulateDOM = ((dom) => {
 			modalDiv.innerHTML = ``;
 
 			const clusterProps = featureCollection.properties;
-			modalDiv.innerHTML += _GenClusterModalMarkup.getInnerMarkup(clusterProps);
+			modalDiv.innerHTML = createClusterResultModalMarkup(clusterProps);
 
 			_ManipulateDOM.blockElement(modalDiv);
 			initializeCropCarousel(modalDiv);
@@ -1242,8 +1242,7 @@ export const _PopulateDOM = ((dom) => {
 					const clusterID = geoClusterGeoJSON?.properties?.clusterID;
 					if (clusterID && existingIds.has(clusterID)) return;
 
-					const clusterResultDiv =
-						_GenerateClusterRecordMarkup.getClusterResultDiv(geoClusterGeoJSON);
+					const clusterResultDiv = createClusterResultElement(geoClusterGeoJSON);
 					_ManipulateDOM.populateDataset(
 						clusterResultDiv,
 						DEFAULT_APP_SETTINGS.GEOCLUSTER_RECORD_DATA_ATTR_NAME,
@@ -1292,8 +1291,10 @@ export const _PopulateDOM = ((dom) => {
 
 						console.log({ clusterFeature })
 
-						const { clusterFeatCard, clusterFeatCardWrapper } =
-							await _GenerateClusterFeatMarkup.getClusterFeatDiv(clusterFeature.properties);
+						const {
+							featureCard: clusterFeatCard,
+							featureCardWrapper: clusterFeatCardWrapper,
+						} = await createClusterFeatureCard(clusterFeature.properties);
 
 						// ASSIGN A UNIQE ID TO THE CARD DIV
 						clusterFeatCard.id = _ProcessGeoJSON.getId(clusterFeature);
