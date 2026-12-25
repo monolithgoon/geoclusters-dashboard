@@ -1,0 +1,70 @@
+extends dashboard-index
+
+mixin rightChevron
+  svg.docs-chevron(viewBox='0 0 24 24' focusable='false' aria-hidden='true')
+    path(d='m9 5 7 7-7 7')
+
+block dashboard-head-scripts
+  link(rel='stylesheet' href='/src/__css/entrypoints/docs-index.css')
+
+block dashboard
+  main.readme-page.docs-index-page
+    section.readme-main.docs-main
+      header.readme-header.docs-header
+        a(href='/') Dashboard
+        span /
+        span Documentation
+
+      article.readme-content.docs-content
+        section.docs-hero#start-here
+          .docs-hero-copy
+            p.docs-eyebrow ACTIVE FARM CLUSTER MAP
+            h1 Documentation
+            p Guides to the AVG Dashboard, its geospatial workflows, technical architecture, and project planning.
+          a.docs-hero-link(href='/readme')
+            span Project overview
+            +rightChevron
+
+        .docs-index-grid
+          section.docs-section#product-guides
+            .docs-section-heading
+              h2 Product guides
+            nav.docs-link-list(aria-label='Product guides')
+              a.docs-wire-link(href='/readme')
+                span.docs-link-number 01
+                span Project README
+                +rightChevron
+
+          section.docs-section#technical-reference
+            .docs-section-heading
+              h2 Technical reference
+            nav.docs-link-list(aria-label='Technical reference')
+              a.docs-wire-link(href='/docs/diagrams/frontend.html')
+                span.docs-link-number 01
+                span Frontend diagrams
+                +rightChevron
+              a.docs-wire-link(href='/docs/diagrams/backend.html')
+                span.docs-link-number 02
+                span Backend diagrams
+                +rightChevron
+              a.docs-wire-link(href='/docs/git')
+                span.docs-link-number 03
+                span Git cheat sheet
+                +rightChevron
+
+          section.docs-section#planning
+            .docs-section-heading
+              h2 Planning
+            nav.docs-link-list(aria-label='Project planning')
+              a.docs-wire-link(href='/docs/feature-backlog')
+                span.docs-link-number 01
+                span Feature backlog
+                +rightChevron
+              a.docs-wire-link(href='/docs/issue-backlog')
+                span.docs-link-number 02
+                span Issue backlog
+                +rightChevron
+              a.docs-wire-link(href='/docs/decisions.html')
+                span.docs-link-number 03
+                span Architecture decisions
+                +rightChevron

@@ -10,6 +10,7 @@ router.get("/",
 	viewsController.renderLandingPage
 );
 
+router.get(["/docs", "/docs/", "/docs.html"], viewsController.renderDocsIndex);
 router.get("/landing",
 	dataController.getCachedClustersSummary,
 	viewsController.renderLandingPage

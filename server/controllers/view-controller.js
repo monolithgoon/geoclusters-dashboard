@@ -21,6 +21,18 @@ const catchAsync = require("../middlewares/catch-async-server-error.js");
 const dataController = require("./data-controller.js");
 
 /**
+ * Render the documentation landing page with links to the existing guides.
+ * @param {object} req - Express request.
+ * @param {object} res - Express response used to render the Pug page.
+ * @remarks Asynchronous errors are forwarded to Express error middleware by catchAsync.
+ */
+exports.renderDocsIndex = catchAsync(async (req, res) => {
+   res.status(200).render("docs-index", {
+      title: "Documentation",
+   });
+}, "renderDocsIndexErr");
+
+/**
  * Selects the visual treatment used for feature-backlog progress indicators.
  * @type {"wireframe" | "solid"}
  */
