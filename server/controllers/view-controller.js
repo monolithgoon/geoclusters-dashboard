@@ -68,6 +68,30 @@ const renderBacklogCheckbox = (checked, label) =>
    </label>`;
 
 /**
+ * Render backlog links, mapping repository source paths to their GitHub view.
+ * @param {string} href - Markdown link target.
+ * @param {string | null} title - Optional link title.
+ * @param {string} text - Rendered link text.
+ * @returns {string} Safe HTML for the link or plain text for an unsafe target.
+ */
+const renderBacklogLink = (href, title, text) => {
+   const sourcePath = /^\.\.\/server\/(.+)$/.exec(href)?.[1];
+   let targetHref = href;
+
+   if (sourcePath) {
+      if (sourcePath.split("/").includes("..")) return text;
+      const sourceType = sourcePath.endsWith("/") ? "tree" : "blob";
+      targetHref = `https://github.com/monolithgoon/geoclusters-dashboard/${sourceType}/master/server/${sourcePath}`;
+   }
+
+   const safeHref = /^(https?:\/\/|mailto:|\/|#|\.{1,2}\/)/i.test(targetHref) ? targetHref : null;
+   if (!safeHref) return text;
+
+   const titleAttribute = title ? ` title="${escapeHtml(title)}"` : "";
+   return `<a href="${escapeHtml(safeHref)}"${titleAttribute}>${text}</a>`;
+};
+
+/**
  * Feature-backlog Markdown renderer. Escapes raw HTML, assigns stable heading
  * IDs, creates the summary status filter, and renders checklist items.
  * @type {import("marked").Renderer}
@@ -96,13 +120,7 @@ backlogRenderer.heading = (text, level, raw) => {
    return `<h${level} id="${escapeHtml(id)}">${text}</h${level}>\n`;
 };
 backlogRenderer.checkbox = (checked) => renderBacklogCheckbox(checked, "acceptance criterion");
-backlogRenderer.link = (href, title, text) => {
-   const safeHref = /^(https?:\/\/|mailto:|\/|#|\.{1,2}\/)/i.test(href) ? href : null;
-   if (!safeHref) return text;
-
-   const titleAttribute = title ? ` title="${escapeHtml(title)}"` : "";
-   return `<a href="${escapeHtml(safeHref)}"${titleAttribute}>${text}</a>`;
-};
+backlogRenderer.link = renderBacklogLink;
 backlogRenderer.image = (_href, _title, text) => escapeHtml(text);
 
 /**
@@ -136,13 +154,7 @@ issueRenderer.heading = (text, level, raw) => {
    return `<h${level} id="${escapeHtml(issueIdFromHeading(heading))}">${text}</h${level}>\n`;
 };
 issueRenderer.checkbox = (checked) => renderBacklogCheckbox(checked, "issue checklist item");
-issueRenderer.link = (href, title, text) => {
-   const safeHref = /^(https?:\/\/|mailto:|\/|#|\.{1,2}\/)/i.test(href) ? href : null;
-   if (!safeHref) return text;
-
-   const titleAttribute = title ? ` title="${escapeHtml(title)}"` : "";
-   return `<a href="${escapeHtml(safeHref)}"${titleAttribute}>${text}</a>`;
-};
+issueRenderer.link = renderBacklogLink;
 issueRenderer.image = (_href, _title, text) => escapeHtml(text);
 
 /**

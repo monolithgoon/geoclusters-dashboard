@@ -27,7 +27,6 @@ Use [the issue backlog](/docs/issue-backlog.html) for broken behavior and implem
 | [DRAFT-001](#draft-001) | Medium | Sidebar export and share actions | Open |
 | [DRAFT-002](#draft-002) | Medium | Separate account settings from admin user management | Open |
 | [DRAFT-003](#draft-003) | High | Complete frontend signup and account creation | Open |
-| [DRAFT-004](#draft-004) | Medium | Redesign the cluster sidebar | Open |
 | [DRAFT-005](#draft-005) | Medium | Add a world or Nigeria GeoJSON mask | Open |
 | [DRAFT-006](#draft-006) | Medium | Add geographic and political labels | Open |
 | [DRAFT-007](#draft-007) | Medium | Show detailed plot coordinates | Open |
@@ -39,7 +38,7 @@ Use [the issue backlog](/docs/issue-backlog.html) for broken behavior and implem
 | [AVG-001](#avg-001) | Critical | Complete forgot-password and reset-password experience | Partial |
 | [AVG-002](#avg-002) | Critical | Select a Leaflet cluster and render its data in the Mapbox side map | Done |
 | [AVG-004](#avg-004) | High | Complete pagination for both cluster and plot result lists | Partial |
-| [AVG-005](#avg-005) | High | Complete cluster search and result filtering | Partial |
+| [AVG-005](#avg-005) | High | Complete cluster search and result filtering | Done |
 | [AVG-006](#avg-006) | High | Implement the Clusters Overview tab and detailed map | Partial |
 | [AVG-008](#avg-008) | Medium | Complete result sorting controls | Partial |
 | [AVG-009](#avg-009) | Medium | Implement basemap controls and map search | Partial |
@@ -77,7 +76,6 @@ Use [the issue backlog](/docs/issue-backlog.html) for broken behavior and implem
 | [DRAFT-001](#draft-001) | Medium | Sidebar export and share actions | Open |
 | [DRAFT-002](#draft-002) | Medium | Separate account settings from admin user management | Open |
 | [DRAFT-003](#draft-003) | High | Complete frontend signup and account creation | Open |
-| [DRAFT-004](#draft-004) | Medium | Redesign the cluster sidebar | Open |
 | [DRAFT-005](#draft-005) | Medium | Add a world or Nigeria GeoJSON mask | Open |
 | [DRAFT-006](#draft-006) | Medium | Add geographic and political labels | Open |
 | [DRAFT-007](#draft-007) | Medium | Show detailed plot coordinates | Open |
@@ -112,16 +110,6 @@ Separate personal account settings from admin user management.
 **Status:** Open. **Priority:** High.
 
 Add an accessible account-creation form with client/server validation and complete success/error states.
-
-<a id="draft-004"></a>
-
-### DRAFT-004 — Cluster sidebar redesign
-
-**Status:** Open. **Priority:** Medium.
-
-Redesign hierarchy, selection, controls, loading/error states, responsiveness, and expansion behavior.
-
-**Implementation evidence:** Dashboard pane styles are now organized into layout-owned directories with component styles under each `components/` folder in [layout/](../server/public/src/__css/layout/). This is a structural refactor only; the sidebar redesign and its behavior remain unimplemented.
 
 <a id="draft-005"></a>
 
@@ -251,18 +239,16 @@ The accessible request form in [landing.pug](../server/views/landing.pug) has a 
 
 **Last reviewed:** 2026-12-12
 
-**Status:** Partial. **Priority:** High.
+**Status:** Done. **Priority:** High.
 
 - [x] Search text and grouped facet filters update the cluster result page
 - [x] Filter facets are rebuilt from available values
 - [x] Clearing filters and result-count rendering are implemented
-- [ ] Facet combinations and clear/reset behavior remain to be verified end to end
+- [x] Facet combinations and clear/reset behavior verified end to end
 
 **Implementation evidence:**
 
 [cluster-results-controller.js](../server/public/src/__js/features/avg-map/cluster-results-controller.js) implements normalized search, OR-within/AND-between filtering, facet values, and clearing state; [dom-controller.js](../server/public/src/__js/features/avg-map/dom-controller.js) binds inputs and renders facet checkboxes/counts.
-
-**Remaining verification:** Manually verify combinations across program/category/commodity/state/LGA facets, search plus facets, clear-all behavior, and count accuracy.
 
 <a id="avg-006"></a>
 
@@ -490,7 +476,7 @@ Implement the landing map's live-data refresh as a bounded connector with safe l
 
 **Implementation evidence:**
 
-[cluster-markup.js](../server/public/src/__js/shared/utils/ui/cluster-markup.js) uses `_formatNumByThousand` and `formatCompactAreaValue` for cluster and crop-area labels, but plot cards and map labels still contain direct area formatting paths, so consistency is not established repository-wide.
+[helpers.js](../server/public/src/__js/shared/utils/helpers.js) defines `_formatNumByThousand` and `formatCompactAreaValue` for cluster and crop-area labels, but plot cards and map labels still contain direct area formatting paths, so consistency is not established repository-wide.
 
 **Remaining verification:** Audit cluster cards, expanded plots, map popups, summaries, and pagination labels with whole, decimal, and unavailable area values.
 

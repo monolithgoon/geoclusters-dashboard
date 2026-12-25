@@ -590,4 +590,4 @@ The repository currently includes no Docker or Docker Compose configuration. Dep
 4. Verify the affected routes and browser behavior.
 5. Document configuration or route changes in this README.
 
-Last reviewed: 2026-12-24
+Last reviewed: 2026-12-25

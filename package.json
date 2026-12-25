@@ -11,6 +11,7 @@
     "secure": "node obfuscate.js",
     "docs:sync-readme": "node scripts/sync-readme-diagrams.js",
     "validate:markdown-pages": "node scripts/validate-markdown-pages.js",
+    "validate:backlog-links": "node scripts/validate-backlog-links.js",
     "test:diagram-watch": "node --test scripts/resolve-js-dependencies.test.js && npm run validate:diagram-watchers",
     "validate:diagram-watchers": "node scripts/validate-diagram-watchers.js",
     "diagram:watch:maps-runtime": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/watch-maps-controller-runtime.ps1",
