@@ -36,8 +36,7 @@
 }
 
 .cluster-result-outline-spark path {
-   fill: currentColor;
-   fill-opacity: 0.12;
+   fill-opacity: 0.4;
    stroke: currentColor;
    stroke-width: 1.0;
    stroke-linecap: round;
@@ -53,7 +52,7 @@
 
 .result-item:hover .cluster-result-outline-spark path,
 .result-item:focus-within .cluster-result-outline-spark path {
-   fill-opacity: 0.18;
+   fill-opacity: 0.5;
 }
 
 .cluster-results-body .results-list-wrapper {
