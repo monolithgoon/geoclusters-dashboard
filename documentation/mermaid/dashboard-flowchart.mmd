@@ -1,0 +1,128 @@
+flowchart TD
+   %% Legend: amber = entry, purple = decision, gray = work, teal = data/state, coral = denied
+
+   subgraph Boot["1. Server startup (once)"]
+      Env["Load environment<br/>configuration"]
+      DB[("Connect to<br/>MongoDB")]
+      Listen["Start Express<br/>listener"]
+      Cache["Start cluster cache<br/>worker"]
+   end
+
+   subgraph Middleware["2. Express request middleware"]
+      Start(["Application request"])
+      Static{"Static or<br/>health route?"}
+      Status["GET or HEAD /status<br/>200 OK"]
+      Assets["Serve public assets<br/>or /documentation files"]
+      APIThrottle{"Request under<br/>/api?"}
+      Parse["Parse JSON or form body,<br/>cookies, and request time"]
+      Sanitize["Sanitize MongoDB and XSS input"]
+      Compress["Compress response"]
+      Route{"Requested route"}
+   end
+
+   subgraph LandingPath["Landing"]
+      Landing["Load cached cluster<br/>regional summary"]
+      LandingView["Render landing Pug page"]
+   end
+
+   subgraph DashPath["Dashboard"]
+      LoggedIn["Read JWT cookie<br/>and attach current user"]
+      Protect["Verify JWT and user"]
+      Role{"Manager or admin?"}
+      Denied["Send 401 or 403;<br/>render 404 Pug for pages"]
+      Data["Load cached<br/>cluster data"]
+      DashboardView["Render dashboard Pug page"]
+   end
+
+   subgraph DocPath["Documentation"]
+      Markdown["Read Markdown file"]
+      Marked["Convert Markdown to HTML"]
+      DocView["Render documentation Pug page"]
+   end
+
+   subgraph APIPath["API and webhook routes"]
+      API["Dispatch by mounted route"]
+      Users["Users and auth<br/>/api/v1/users"]
+      Access["Access requests or states<br/>/api/v1/access-requests, /locations"]
+      GeoJSON["GeoJSON datasets<br/>/api/v1/geojson"]
+      Webhook["Cache refresh webhook<br/>/api/v1/webhook"]
+      APIResponse["JSON success or<br/>global error response"]
+   end
+
+   subgraph Client["3. Browser"]
+      Browser["Initialize<br/>browser modules"]
+      Pages["Render Pug page"]
+      Maps["Render Leaflet or Mapbox<br/>maps and GeoJSON"]
+      Fetch["Call API routes<br/>for data or forms"]
+   end
+
+   %% Startup order
+   Env --> DB --> Listen --> Cache
+
+   %% Per-request middleware
+   Start --> Static
+   Static -->|"GET or HEAD /status"| Status
+   Static -->|"Public or documentation asset"| Assets
+   Static -->|"Application request"| APIThrottle
+   APIThrottle -->|"Yes"| Parse
+   APIThrottle -->|"No"| Parse
+   APIThrottle -. "10 requests per hour<br/>per IP" .-> API
+   Parse --> Sanitize --> Compress --> Route
+
+   %% Route dispatch
+   Route -->|"Landing"| Landing
+   Route -->|"Dashboard"| LoggedIn
+   Route -->|"Docs, README, decisions, diagrams"| Markdown
+   Route -->|"API or webhook"| API
+
+   %% Landing
+   Landing --> LandingView
+
+   %% Dashboard
+   LoggedIn --> Protect
+   Protect --> Role
+   Role -->|"No or unauthenticated"| Denied
+   Role -->|"Yes"| Data
+   Data --> DashboardView
+
+   %% Documentation
+   Markdown --> Marked --> DocView
+
+   %% API
+   API --> Users
+   API --> Access
+   API --> GeoJSON
+   API --> Webhook
+   Users --> APIResponse
+   Access --> APIResponse
+   GeoJSON --> APIResponse
+   Webhook --> APIResponse
+
+   %% Client
+   LandingView --> Pages
+   DashboardView --> Pages
+   DocView --> Pages
+   Pages --> Browser
+   Browser --> Maps
+   Browser --> Fetch
+   Fetch --> API
+
+   classDef fn fill:#EFEFEF,stroke:#5E5E5E,color:#2C2C2C
+   classDef entry fill:#FAEEDA,stroke:#854F0B,color:#633806
+   classDef decision fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+   classDef state fill:#E1F5EE,stroke:#0F6E56,color:#085041
+   classDef denied fill:#FAECE7,stroke:#993C1D,color:#712B13
+
+   class Env,Listen,Cache,Status,Assets,Parse,Sanitize,Compress,Landing,LandingView,LoggedIn,Protect,Data,DashboardView,Markdown,Marked,DocView,API,Users,Access,GeoJSON,Webhook,APIResponse,Pages,Maps,Fetch,Browser fn
+   class Start entry
+   class Static,APIThrottle,Route,Role decision
+   class DB state
+   class Denied denied
+
+   style Boot fill:none,stroke:#999,stroke-dasharray:4 3
+   style Middleware fill:none,stroke:#999,stroke-dasharray:4 3
+   style LandingPath fill:none,stroke:#bbb,stroke-dasharray:2 3
+   style DashPath fill:none,stroke:#bbb,stroke-dasharray:2 3
+   style DocPath fill:none,stroke:#bbb,stroke-dasharray:2 3
+   style APIPath fill:none,stroke:#bbb,stroke-dasharray:2 3
+   style Client fill:none,stroke:#999,stroke-dasharray:4 3

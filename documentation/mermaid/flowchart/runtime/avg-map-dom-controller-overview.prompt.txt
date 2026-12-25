@@ -1,0 +1,22 @@
+Read the detailed runtime flowchart at C:\Users\Nduka 1\OneDrive\Web Development Projects\mapping\avg-dashboard\documentation\mermaid\flowchart\runtime\avg-map-dom-controller.mmd. Write a higher-level overview of it to C:\Users\Nduka 1\OneDrive\Web Development Projects\mapping\avg-dashboard\documentation\mermaid\flowchart\runtime\avg-map-dom-controller-overview.mmd. Use C:\Users\Nduka 1\OneDrive\Web Development Projects\mapping\avg-dashboard\server\public\src\__js\features\avg-map\dom-controller.js only to verify names and behavior. Do not modify any other files or make application-code changes. Preserve the overview's existing content where possible.
+
+Structure:
+- Use flowchart TD.
+- START(["Page loads"]) goes to one boot node that summarizes handler setup, loading cluster records, building facets and the first render, then to IDLE{{"Waiting for user"}}.
+- From IDLE, show about six branches, grouping related actions from the detailed diagram:
+  - Browse clusters: search, filter, sort, page size or mode, scroll, scroll-to-top.
+  - Browse features: feature search, page size or mode, scroll.
+  - Click a cluster result.
+  - Click a feature card or a plot on the map (both reach the same expand or collapse step).
+  - Click outside the selected card.
+  - Close the cluster modal.
+- Node IDs: A, A1 for the first branch, B, B1 for the second, and so on. Put a comment before each branch (%% A, %% B, and so on).
+- Keep only decision diamonds that change the flow, with "yes" and "no" edge labels. Drop per-branch guards such as "results body exists".
+- Put real function names on a second line (via br tags) only where they help, for example expandFeatureCard, resetSelectedCluster, renderClusterResultsPage.
+- Merge the two list-render routines into one subgraph (direction TB) with the pagination versus infinite-scroll branch, joined to the main flow by edges from the browse branches.
+
+Rules:
+- If the output is embedded in a Markdown document that also contains an architecture flowchart, place the runtime flowchart before the architecture diagram.
+- Every node must correspond to something in the detailed diagram or the source file. Do not add steps that are not in either. If something is ambiguous, omit it.
+- Wrap labels containing special characters in double quotes.
+- Write valid Mermaid source directly to the .mmd file without Markdown fences.

@@ -1,0 +1,121 @@
+flowchart LR
+   %% Legend: gray = current code, teal = target (ADR-001), amber = current and target, white = external
+   %% Solid arrows = current runtime flow. Dotted arrows = target dependencies and migration paths.
+
+   Browser(["Browser"])
+
+   subgraph Frontend["Browser application: current code and ADR-001 target boundaries"]
+      direction TB
+
+      subgraph Current["Current"]
+         Pug["<b>Pug-rendered HTML</b>"]
+         JS["<b>Existing browser modules</b>"]
+         Leaflet["<b>Leaflet map</b>"]
+         Bing["<b>Bing tiles</b>"]
+      end
+
+      Mapbox["<b>Mapbox GL</b><br/>current and target"]
+
+      subgraph Pages["pages/ : composition"]
+         Landing["<b>Landing page</b>"]
+         Dashboard["<b>Dashboard page</b>"]
+      end
+
+      subgraph Features["features/ : product behavior"]
+         AVG["<b>AVG map feature</b>"]
+         SettingsController["<b>AVG settings controller</b><br/>existing controls adapter"]
+      end
+
+      subgraph MapPlatform["map-platform/ : Mapbox mechanics"]
+         MapLifecycle["<b>Map lifecycle</b><br/>and registries"]
+         MapUpdates["<b>GeoJSON source</b><br/>update scheduler"]
+      end
+
+      subgraph DataPlatform["data-platform/ : shared data services"]
+         Connectors["<b>Connectors</b><br/>and connection state"]
+         DataUpdates["<b>Normalization,</b><br/>update batcher, coordinator"]
+      end
+
+      subgraph State["state/ and shared/persistence/"]
+         AppState["<b>app-state.js</b><br/>current app cache,<br/>legacy settings snapshots"]
+         SettingsStore["<b>settings-store.js</b><br/>target preference owner"]
+         SettingsSchema["<b>settings-schema.js</b><br/>target defaults, validation"]
+         Persistence["<b>settings-persistence.js</b><br/>target adapter"]
+         AVGState["<b>avg-map-state.js</b><br/>target transient feature state"]
+         LandingState["<b>landing-map-state.js</b><br/>target page state"]
+      end
+
+      LocalStorage[("<b>Browser localStorage</b>")]
+   end
+
+   subgraph Backend["Express server: current"]
+      Routes["<b>View and API routes</b>"]
+      Controllers["<b>Controllers</b>"]
+      Auth["<b>JWT and role</b><br/>middleware"]
+      Cache["<b>Startup cache</b><br/>worker"]
+      UserSettings["<b>Per-user settings API</b><br/>target"]
+   end
+
+   subgraph ExternalSys["External systems and data"]
+      Mongo[("MongoDB")]
+      Local[("Local GeoJSON and<br/>cluster files")]
+      External["Land-subdivision API"]
+      SMTP["SMTP provider"]
+   end
+
+   Browser --> Pug
+   Pug --> JS
+   JS --> AppState
+   JS --> Leaflet
+   JS --> Mapbox
+   JS --> Bing
+   Pug --> Pages
+   Browser --> Routes
+   Routes --> Controllers
+   Controllers --> Auth
+   Controllers --> Mongo
+   Cache --> External
+   Cache --> Local
+   Controllers --> Local
+   Controllers --> SMTP
+
+   Pages -. "compose" .-> Features
+   Pages -. "own transient state" .-> LandingState
+   Features -. "own transient state" .-> AVGState
+   Features -. "read persisted preferences" .-> SettingsStore
+   SettingsController -. "update/read" .-> SettingsStore
+   Pages -. "read persisted preferences" .-> SettingsStore
+   Features -. "render through" .-> MapLifecycle
+   Features -. "consume" .-> Connectors
+   Connectors -. "normalize and coordinate" .-> DataUpdates
+   MapLifecycle -. "schedule source writes" .-> MapUpdates
+   SettingsStore -. "validate with" .-> SettingsSchema
+   SettingsStore -. "load/save/reset through" .-> Persistence
+   Persistence -. "anonymous users" .-> LocalStorage
+   Persistence -. "signed-in users" .-> UserSettings
+   UserSettings -.-> Routes
+   AppState -. "legacy settings snapshots migrate to" .-> SettingsStore
+   MapLifecycle -.-> Mapbox
+
+   classDef current fill:#EFEFEF,stroke:#5E5E5E,color:#2C2C2C
+   classDef target fill:#E1F5EE,stroke:#0F6E56,color:#085041
+   classDef both fill:#FAEEDA,stroke:#854F0B,color:#633806
+   classDef ext fill:#FFFFFF,stroke:#5E5E5E,color:#2C2C2C
+   classDef entry fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+
+   class Pug,JS,Leaflet,Bing,Routes,Controllers,Auth,Cache current
+   class Landing,Dashboard,AVG,SettingsController,MapLifecycle,MapUpdates,Connectors,DataUpdates target
+   class SettingsStore,SettingsSchema,Persistence,AVGState,LandingState,UserSettings target
+   class AppState,Mapbox both
+   class LocalStorage,Mongo,Local,External,SMTP ext
+   class Browser entry
+
+   style Frontend fill:none,stroke:#999,stroke-dasharray:4 3
+   style Backend fill:none,stroke:#999,stroke-dasharray:4 3
+   style ExternalSys fill:none,stroke:#999,stroke-dasharray:4 3
+   style Current fill:none,stroke:#bbb,stroke-dasharray:2 3
+   style Pages fill:none,stroke:#0F6E56,stroke-dasharray:4 3
+   style Features fill:none,stroke:#0F6E56,stroke-dasharray:4 3
+   style MapPlatform fill:none,stroke:#0F6E56,stroke-dasharray:4 3
+   style DataPlatform fill:none,stroke:#0F6E56,stroke-dasharray:4 3
+   style State fill:none,stroke:#0F6E56,stroke-dasharray:4 3

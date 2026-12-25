@@ -368,7 +368,7 @@ The Express entry point is `server/server.js`. It connects to MongoDB, starts th
 
 ## Prerequisites
 
-- Node.js 18
+- Node.js 24
 - npm
 - A reachable MongoDB database
 - Mapbox and Bing credentials when using the corresponding map providers
@@ -590,4 +590,4 @@ The repository currently includes no Docker or Docker Compose configuration. Dep
 4. Verify the affected routes and browser behavior.
 5. Document configuration or route changes in this README.
 
-Last reviewed: 2026-12-21
+Last reviewed: 2026-12-24

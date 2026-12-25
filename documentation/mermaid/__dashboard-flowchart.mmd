@@ -1,0 +1,26 @@
+flowchart TD
+   Start["Application request"] --> Health{"Health check?"}
+   Health -->|GET /status| Status["200 OK"]
+   Health -->|Page request| Env["Load environment configuration"]
+   Env --> DB["Connect to MongoDB"]
+   DB --> Listen["Start Express listener"]
+   Listen --> Cache["Cache cluster and external data"]
+   Cache --> Route{"Requested route"}
+
+   Route -->|Landing| Landing["Load regional summary"]
+   Landing --> LandingView["Render landing Pug page"]
+
+   Route -->|Dashboard| LoggedIn["Check login session"]
+   LoggedIn --> Role{"Manager or admin?"}
+   Role -->|No| Denied["Redirect or authorization response"]
+   Role -->|Yes| Data["Load cached cluster data"]
+   Data --> DashboardView["Render dashboard Pug page"]
+
+   Route -->|Backlog or README| Markdown["Read Markdown file"]
+   Markdown --> Marked["Convert Markdown to HTML"]
+   Marked --> DocView["Render documentation Pug page"]
+
+   LandingView --> Browser["Initialize browser modules"]
+   DashboardView --> Browser
+   DocView --> Browser
+   Browser --> Maps["Render map tiles and GeoJSON"]

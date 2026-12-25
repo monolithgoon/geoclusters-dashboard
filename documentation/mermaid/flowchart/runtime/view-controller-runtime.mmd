@@ -1,0 +1,44 @@
+flowchart TD
+    START(["HTTP request reaches a view route"])
+    START --> WRAPPED["catchAsync invokes the selected async handler"]
+    WRAPPED --> SELECT{"Matched handler"}
+
+    SELECT -->|renderFeatureBacklog| FB_READ["Read FEATURE_BACKLOG.md"]
+    FB_READ --> FB_NORMALIZE["Remove manual anchor tags"]
+    FB_NORMALIZE --> FB_PROGRESS["addSummaryProgress: count checklist criteria and add table placeholders"]
+    FB_PROGRESS --> FB_NAV["Extract feature heading navigation"]
+    FB_NAV --> FB_MARK["marked.parse with backlogRenderer"]
+    FB_MARK --> FB_SVG["Replace progress placeholders with SVG"]
+    FB_SVG --> FB_VIEW["Render feature-backlog with issues and backlogHtml"]
+
+    SELECT -->|renderIssueBacklog| IB_READ["Read issue-backlog.md"]
+    IB_READ --> IB_TOC["Build heading navigation with issueIdFromHeading"]
+    IB_TOC --> IB_NORMALIZE["Remove manual anchor tags"]
+    IB_NORMALIZE --> IB_MARK["marked.parse with issueRenderer"]
+    IB_MARK --> IB_VIEW["Render issue-backlog with issueBacklogNavigation and issueBacklogHtml"]
+
+    SELECT -->|renderDecisions| ADR_READ["Read decisions.md"]
+    ADR_READ --> ADR_NAV["Build ADR heading navigation and stable IDs"]
+    ADR_NAV --> ADR_MARK["marked.parse with decisionsRenderer"]
+    ADR_MARK --> ADR_VIEW["Render decisions with decisions and decisionsHtml"]
+
+    SELECT -->|renderReadme| RM_READ["Read README_GEN.md"]
+    RM_READ --> RM_MARKERS["Remove README diagram markers"]
+    RM_MARKERS --> RM_TOC["Build section navigation from headings"]
+    RM_TOC --> RM_MARK["marked.parse with readmeRenderer"]
+    RM_MARK --> RM_VIEW["Render readme with sections and readmeHtml"]
+
+    SELECT -->|renderDiagrams| DG_READ["Promise.all reads runtime overview, runtime detail and architecture files"]
+    DG_READ --> DG_VIEW["Render diagrams with component descriptions and source"]
+
+    SELECT -->|renderLandingPage| LP_SUMMARY{"Find regional summary"}
+    LP_SUMMARY -->|res.locals.regionalSummary array| LP_TOTALS["Read cluster totals from app.locals"]
+    LP_SUMMARY -->|Else app.locals.regionalSummary array| LP_TOTALS
+    LP_SUMMARY -->|Cached summary fallback| LP_TOTALS
+    LP_TOTALS --> LP_VIEW["Render landing with config, totals and regionalSummary"]
+
+    SELECT -->|renderAVGDashboard| DB_DATA["Read returnedClusters and feature total from app.locals"]
+    DB_DATA --> DB_VIEW["Render dashboard"]
+    DB_VIEW --> DB_NEXT["Call next()"]
+
+    WRAPPED -. "handler promise rejects" .-> ERROR["catchAsync sets statusCode and caller, then calls next(error)"]

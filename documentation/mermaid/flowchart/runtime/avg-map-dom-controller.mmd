@@ -1,0 +1,266 @@
+flowchart TD
+    START(["Page loads"])
+    BOOT_SETUP["Set up dashboard event handlers<br/>initializeClusterResultsControls"]
+    BOOT_LOAD["Load initial cluster records<br/>refreshClusterResults"]
+    BOOT_GUARD1{"Results list wrapper exists?"}
+    BOOT_PARSE["Parse DOM result records and discard invalid records"]
+    BOOT_SET["Set cluster controller items"]
+    BOOT_FACETS["Build filter facets<br/>renderClusterFilterFacets"]
+    BOOT_RENDER["Render initial cluster result page<br/>renderClusterResultsPage"]
+    BOOT_FEATURE["Render initial feature page<br/>renderFeaturePage"]
+    IDLE{{"Waiting for user"}}
+
+    START --> BOOT_SETUP
+    BOOT_SETUP --> BOOT_LOAD
+    BOOT_LOAD --> BOOT_GUARD1
+    BOOT_GUARD1 -->|"yes"| BOOT_PARSE
+    BOOT_GUARD1 -->|"no"| IDLE
+    BOOT_PARSE --> BOOT_SET
+    BOOT_SET --> BOOT_FACETS
+    BOOT_FACETS --> BOOT_RENDER
+    BOOT_RENDER --> BOOT_FEATURE
+    BOOT_FEATURE --> IDLE
+
+    %% A
+    IDLE --> A["Search cluster results"]
+    A --> A1["Set cluster search text and reset page<br/>setSearch"]
+    A1 --> A2{"Cluster results body exists?"}
+    A2 -->|"yes"| A3["Reset results scroll to top"]
+    A2 -->|"no"| MR1
+    A3 --> MR1
+
+    %% B
+    IDLE --> B["Toggle filter panel"]
+    B --> B1{"Filter toggle and panel exist?"}
+    B1 -->|"yes"| B2["Toggle panel hidden state and aria-expanded"]
+    B1 -->|"no"| IDLE
+    B2 --> IDLE
+
+    %% C
+    IDLE --> C["Change a filter checkbox"]
+    C --> C1["Set or clear the facet value and reset page<br/>setFilter"]
+    C1 --> C2{"Cluster results body exists?"}
+    C2 -->|"yes"| C3["Reset results scroll to top"]
+    C2 -->|"no"| MR1
+    C3 --> MR1
+
+    %% D
+    IDLE --> D["Clear cluster filters"]
+    D --> D1["Clear controller filters and reset page<br/>clearFilters"]
+    D1 --> D2["Uncheck filter checkboxes"]
+    D2 --> D3{"Cluster results body exists?"}
+    D3 -->|"yes"| D4["Reset results scroll to top"]
+    D3 -->|"no"| MR1
+    D4 --> MR1
+
+    %% E
+    IDLE --> E["Change cluster sort"]
+    E --> E1{"Sort menu target has data-sort?"}
+    E1 -->|"yes"| E2["Prevent default, set sort, and reset page<br/>setSort"]
+    E1 -->|"no"| IDLE
+    E2 --> E3{"Cluster results body exists?"}
+    E3 -->|"yes"| E4["Reset results scroll to top"]
+    E3 -->|"no"| MR1
+    E4 --> MR1
+
+    %% F
+    IDLE --> F["Change page size"]
+    F --> F1{"Selected size is all?"}
+    F1 -->|"yes"| F2["Use Infinity"]
+    F1 -->|"no"| F3["Convert value to a number"]
+    F2 --> F4{"Page-size target?"}
+    F3 --> F4
+    F4 -->|"clusters"| F5["Set cluster page size and reset page<br/>setPageSize"]
+    F4 -->|"features"| F6["Set feature page size and reset feature page to 1"]
+    F5 --> F7{"Cluster results body exists?"}
+    F7 -->|"yes"| F8["Reset results scroll to top"]
+    F7 -->|"no"| MR1
+    F8 --> MR1
+    F6 --> F9["Reset feature listing scroll"]
+    F9 --> FR1
+
+    %% G
+    IDLE --> G["Change page mode"]
+    G --> G1{"Page-mode target?"}
+    G1 -->|"clusters"| G2["Set cluster mode and reset cluster page to 1"]
+    G1 -->|"features"| G3["Set feature mode and reset feature page to 1"]
+    G2 --> G4{"Cluster results body exists?"}
+    G4 -->|"yes"| G5["Reset results scroll to top"]
+    G4 -->|"no"| MR1
+    G5 --> MR1
+    G3 --> G6["Reset feature listing scroll"]
+    G6 --> FR1
+
+    %% H
+    IDLE --> H["Scroll cluster results"]
+    H --> H1{"Cluster mode is scroll?"}
+    H1 -->|"yes"| H2{"More cluster pages are available?"}
+    H1 -->|"no"| IDLE
+    H2 -->|"yes"| H3{"Scrolled within 80 pixels of the bottom?"}
+    H2 -->|"no"| IDLE
+    H3 -->|"yes"| H4["Increment cluster page<br/>setPage"]
+    H3 -->|"no"| IDLE
+    H4 --> MR1
+
+    %% I
+    IDLE --> I["Scroll feature listing"]
+    I --> I1["Calculate filtered feature page metadata"]
+    I1 --> I2{"Feature mode is scroll?"}
+    I2 -->|"yes"| I3{"More feature pages are available?"}
+    I2 -->|"no"| IDLE
+    I3 -->|"yes"| I4{"Scrolled within 80 pixels of the bottom?"}
+    I3 -->|"no"| IDLE
+    I4 -->|"yes"| I5["Increment feature page"]
+    I4 -->|"no"| IDLE
+    I5 --> FR1
+
+    %% J
+    IDLE --> J["Search feature cards"]
+    J --> J1["Save feature search text"]
+    J1 --> J2["Reset feature page to 1"]
+    J2 --> J3{"Feature listing exists?"}
+    J3 -->|"yes"| J4["Reset feature listing scroll"]
+    J3 -->|"no"| FR1
+    J4 --> FR1
+
+    %% K
+    IDLE --> K["Click cluster result"]
+    K --> K1{"Result item was found?"}
+    K1 -->|"no"| IDLE
+    K1 -->|"yes"| K2["Scroll result into view and toggle is-active"]
+    K2 --> K3["Parse selected cluster GeoJSON"]
+    K3 --> K4{"GeoJSON is valid?"}
+    K4 -->|"no"| IDLE
+    K4 -->|"yes"| K5{"Feature-detail modal is open?"}
+    K5 -->|"yes"| K6["Hide feature-detail modal"]
+    K5 -->|"no"| K7["Populate cluster detail panel"]
+    K6 --> K7
+    K7 --> K8["Switch to cluster-details tab"]
+    K8 --> K9["Show cluster feature listing"]
+    K9 --> K10["Build feature cards<br/>clusterFeatsSidebar"]
+    K10 --> K11["Resize and render selected cluster on maps"]
+    K11 --> K12["Save rendered GeoJSON<br/>APP_STATE.saveRenderedGeojson"]
+    K12 --> IDLE
+
+    %% L
+    IDLE --> L["Click feature card"]
+    L --> L1{"Listing and card drawer exist?"}
+    L1 -->|"no"| IDLE
+    L1 -->|"yes"| L2{"Selected card is collapsing?"}
+    L2 -->|"yes"| L3["Clear selected-card and drawer states"]
+    L3 --> L4["Reset cluster plots map"]
+    L4 --> IDLE
+    L2 -->|"no"| L5["Expand feature card<br/>expandFeatureCard"]
+    L5 --> L6{"Card belongs to the feature listing?"}
+    L6 -->|"no"| IDLE
+    L6 -->|"yes"| L7["Find matching feature GeoJSON"]
+    L7 --> L8{"Matching feature found?"}
+    L8 -->|"no"| IDLE
+    L8 -->|"yes"| L9["Pan to cluster plot"]
+    L9 --> L10["Render feature popup"]
+    L10 --> IDLE
+
+    %% M
+    IDLE --> M["Click plot on map<br/>cluster-plot-map-click"]
+    M --> M1{"Custom-event feature ID is a string?"}
+    M1 -->|"no"| IDLE
+    M1 -->|"yes"| M2["Find matching feature card"]
+    M2 --> M3{"Matching card exists?"}
+    M3 -->|"no"| IDLE
+    M3 -->|"yes"| L5
+
+    %% N
+    IDLE --> N["Close cluster modal"]
+    N --> N1{"Close button exists?"}
+    N1 -->|"no"| IDLE
+    N1 -->|"yes"| N2["Hide result-modal panel"]
+    N2 --> N3["Clear selected cluster<br/>resetSelectedCluster"]
+    N3 --> N4{"Feature-detail modal is open?"}
+    N4 -->|"yes"| N5["Hide feature-detail modal"]
+    N4 -->|"no"| N6["Clear cluster selection classes and listings"]
+    N5 --> N6
+    N6 --> N7["Reset feature page and search text"]
+    N7 --> N8["Reset cluster summary values"]
+    N8 --> N9["Reset maps and clear rendered GeoJSON"]
+    N9 --> IDLE
+
+    %% O
+    IDLE --> O["Click outside selected feature card"]
+    O --> O1{"Target is a feature card?"}
+    O1 -->|"yes"| IDLE
+    O1 -->|"no"| O2{"Target is parcelization map?"}
+    O2 -->|"yes"| IDLE
+    O2 -->|"no"| O3{"A feature popup is open?"}
+    O3 -->|"yes"| IDLE
+    O3 -->|"no"| O4{"A selected card exists?"}
+    O4 -->|"no"| IDLE
+    O4 -->|"yes"| O5["Clear card and drawer visual states"]
+    O5 --> L4
+
+    %% P
+    IDLE --> P["Use scroll-to-top control"]
+    P --> P1{"Results body exists?"}
+    P1 -->|"yes"| P2["Set results scrollTop to 0"]
+    P1 -->|"no"| IDLE
+    P2 --> IDLE
+
+    subgraph FEATURE_RENDER["Feature list render - renderFeaturePage"]
+        direction TB
+        FR1["Get feature listing"]
+        FR2{"Feature listing exists?"}
+        FR3["Filter feature rows<br/>getFilteredFeatureRows"]
+        FR4["Paginate filtered feature rows<br/>paginateItems"]
+        FR5["Show or hide feature rows"]
+        FR6{"Feature pagination mode?"}
+        FR7["Build scroll or pagination summary"]
+        FR8["Render numbered feature pagination"]
+        FR9["Clear feature pagination controls"]
+        FR10["Feature list render complete"]
+
+        FR1 --> FR2
+        FR2 -->|"no"| IDLE
+        FR2 -->|"yes"| FR3
+        FR3 --> FR4
+        FR4 --> FR5
+        FR5 --> FR6
+        FR6 -->|"pagination"| FR8
+        FR6 -->|"scroll"| FR9
+        FR8 --> FR7
+        FR9 --> FR7
+        FR7 --> FR10
+        FR10 --> IDLE
+    end
+
+    subgraph MAIN_LIST_RENDER["Main list render - renderClusterResultsPage"]
+        direction TB
+        MR1["Get cluster results DOM"]
+        MR2{"Results list wrapper exists?"}
+        MR3["Get current cluster page"]
+        MR4{"Cluster page mode?"}
+        MR5["Select scroll slice"]
+        MR6["Select pagination items"]
+        MR7["Order and show or hide result rows"]
+        MR8["Update cluster and farmer counts"]
+        MR9["Update pagination summary"]
+        MR10{"Cluster pagination mode?"}
+        MR11["Render numbered cluster pagination"]
+        MR12["Clear cluster pagination controls"]
+
+        MR1 --> MR2
+        MR2 -->|"no"| IDLE
+        MR2 -->|"yes"| MR3
+        MR3 --> MR4
+        MR4 -->|"scroll"| MR5
+        MR4 -->|"pagination"| MR6
+        MR5 --> MR7
+        MR6 --> MR7
+        MR7 --> MR8
+        MR8 --> MR9
+        MR9 --> MR10
+        MR10 -->|"pagination"| MR11
+        MR10 -->|"scroll"| MR12
+        MR11 --> IDLE
+        MR12 --> IDLE
+    end
+
+    IDLE -.-> MR1

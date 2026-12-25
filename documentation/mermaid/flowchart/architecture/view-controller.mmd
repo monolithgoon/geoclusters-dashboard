@@ -1,0 +1,102 @@
+flowchart TB
+    subgraph EXT["Imported dependencies"]
+        FS["fs/promises<br/>Read Markdown and Mermaid files"]
+        PATH["path<br/>Resolve documentation paths"]
+        MARKED["marked / Renderer<br/>Parse Markdown with custom renderers"]
+        CHALK["chalk-messages<br/>Format success log messages"]
+        CONFIG["app config<br/>Landing and dashboard page metadata"]
+        CATCH["catchAsync<br/>Wrap async route handlers and forward errors"]
+        DATA["data-controller<br/>Read cached regional summary"]
+    end
+
+    subgraph MOD["server/controllers/view-controller.js"]
+        subgraph HELPERS["Shared helpers"]
+            ESCAPE["escapeHtml"]
+            CHECKBOX["renderBacklogCheckbox"]
+            ISSUE_ID["issueIdFromHeading"]
+            SUMMARY["addSummaryProgress"]
+        end
+
+        subgraph RENDERERS["Markdown renderers"]
+            BACKLOG_RENDERER["backlogRenderer"]
+            ISSUES_RENDERER["issueRenderer"]
+            README_RENDERER["readmeRenderer"]
+            DECISIONS_RENDERER["decisionsRenderer"]
+        end
+
+        subgraph DOCS["Documentation handlers"]
+            FEATURE["renderFeatureBacklog"]
+            ISSUE_BACKLOG["renderIssueBacklog"]
+            README["renderReadme"]
+            DECISIONS["renderDecisions"]
+            DIAGRAMS["renderDiagrams"]
+        end
+
+        subgraph PAGES["Application page handlers"]
+            LANDING["renderLandingPage"]
+            DASHBOARD["renderAVGDashboard"]
+        end
+    end
+
+    FEATURE --> SUMMARY
+    FEATURE --> BACKLOG_RENDERER
+    ISSUES --> ISSUE_ID
+    ISSUES --> ISSUES_RENDERER
+    README --> README_RENDERER
+    DECISIONS --> DECISIONS_RENDERER
+    DIAGRAMS --> FS
+    LANDING --> DATA
+    LANDING --> CONFIG
+    DASHBOARD --> CONFIG
+
+    BACKLOG_RENDERER --> ESCAPE
+    BACKLOG_RENDERER --> CHECKBOX
+    ISSUES_RENDERER --> ESCAPE
+    ISSUES_RENDERER --> CHECKBOX
+    ISSUES_RENDERER --> ISSUE_ID
+    README_RENDERER --> ESCAPE
+    README_RENDERER --> CHECKBOX
+    DECISIONS_RENDERER --> ESCAPE
+    DECISIONS_RENDERER -. "reuse safe links" .-> README_RENDERER
+
+    FEATURE --> FS
+    ISSUES --> FS
+    README --> FS
+    DECISIONS --> FS
+    FEATURE --> MARKED
+    ISSUES --> MARKED
+    README --> MARKED
+    DECISIONS --> MARKED
+
+    FEATURE -. "resolve input path" .-> PATH
+    ISSUES -. "resolve input path" .-> PATH
+    README -. "resolve input path" .-> PATH
+    DECISIONS -. "resolve input path" .-> PATH
+    DIAGRAMS -. "resolve diagram paths" .-> PATH
+
+    FEATURE -.-> CATCH
+    ISSUES -.-> CATCH
+    README -.-> CATCH
+    DECISIONS -.-> CATCH
+    DIAGRAMS -.-> CATCH
+    LANDING -.-> CATCH
+    DASHBOARD -.-> CATCH
+    LANDING -. "success logging" .-> CHALK
+
+    subgraph VIEWS["Pug page outputs"]
+        FEATURE_PAGE["feature-backlog"]
+        ISSUE_BACKLOG_PAGE["issue-backlog"]
+        README_PAGE["readme"]
+        DECISIONS_PAGE["decisions"]
+        DIAGRAMS_PAGE["diagrams"]
+        LANDING_PAGE["landing"]
+        DASHBOARD_PAGE["dashboard"]
+    end
+
+    FEATURE --> FEATURE_PAGE
+    ISSUE_BACKLOG --> ISSUE_BACKLOG_PAGE
+    README --> README_PAGE
+    DECISIONS --> DECISIONS_PAGE
+    DIAGRAMS --> DIAGRAMS_PAGE
+    LANDING --> LANDING_PAGE
+    DASHBOARD --> DASHBOARD_PAGE

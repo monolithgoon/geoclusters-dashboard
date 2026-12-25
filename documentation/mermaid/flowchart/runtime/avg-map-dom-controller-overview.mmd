@@ -1,0 +1,55 @@
+flowchart TD
+    START(["Page loads"])
+    BOOT["Set up handlers, load cluster records, build facets, and render the first cluster and feature pages<br/>initializeClusterResultsControls / refreshClusterResults / renderClusterFilterFacets / renderClusterResultsPage / renderFeaturePage"]
+    IDLE{{"Waiting for user"}}
+
+    START --> BOOT
+    BOOT --> IDLE
+
+    %% A
+    IDLE --> A["Browse clusters"]
+    A --> A1["Search, filter, clear, sort, set page size or mode, scroll, or scroll to top"]
+    A1 --> MR1
+
+    %% B
+    IDLE --> B["Browse features"]
+    B --> B1["Search, set page size or mode, or scroll"]
+    B1 --> MR1
+
+    %% C
+    IDLE --> C["Click a cluster result"]
+    C --> C1{"Valid selected cluster?"}
+    C1 -->|"yes"| C2["Activate the result, populate details, show feature cards, resize maps, and save GeoJSON<br/>clusterFeatsSidebar / APP_STATE.saveRenderedGeojson"]
+    C1 -->|"no"| IDLE
+    C2 --> IDLE
+
+    %% D
+    IDLE --> D["Click a feature card or a plot on the map"]
+    D --> D1{"Selected feature is collapsing?"}
+    D1 -->|"yes"| D3["Clear selected-card state and reset cluster plots"]
+    D1 -->|"no"| D2["Expand the card, pan to the plot, and render its popup<br/>expandFeatureCard"]
+    D2 --> IDLE
+    D3 --> IDLE
+
+    %% E
+    IDLE --> E["Click outside the selected card"]
+    E --> E1{"Selected card exists?"}
+    E1 -->|"yes"| E2["Clear card and drawer states, then reset cluster plots"]
+    E1 -->|"no"| IDLE
+    E2 --> IDLE
+
+    %% F
+    IDLE --> F["Close the cluster modal"]
+    F --> F1["Hide the modal and clear selected-cluster state<br/>resetSelectedCluster"]
+    F1 --> IDLE
+
+    subgraph LIST_RENDER["List rendering"]
+        direction TB
+        MR1{"Infinite-scroll mode?"}
+        MR2["Render the selected page or pagination controls<br/>renderClusterResultsPage / renderFeaturePage"]
+        MR3["Render the expanded scroll slice and update the summary"]
+        MR1 -->|"yes"| MR3
+        MR1 -->|"no"| MR2
+        MR2 --> IDLE
+        MR3 --> IDLE
+    end

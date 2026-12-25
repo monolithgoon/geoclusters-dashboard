@@ -1,0 +1,78 @@
+flowchart TD
+    subgraph Render["server/public/src/__js/features/avg-map/maps/map-controller.js: cluster plot rendering"]
+        A["map-controller.js / _RenderEngine.renderClusterPlotsOnSidemap(featColl, options)<br/>Iterate featColl.features and derive featureCardId"]
+        B["map-controller.js / getPresentationPoly(geoJSONPoly, options)<br/>Return the original polygon or apply _getBufferedPolygon"]
+        C["map-controller.js / getMapboxLayers(geoJSON, options)<br/>Create fill and outline Mapbox layers; fill id is featureCardId"]
+        D["map-controller.js / MapboxMapsController.drawGJPolygon<br/>Add the outline and fill layers"]
+        E["map-controller.js / MapboxMapsController.addLayer<br/>Add a layer, replacing source and layer if already present"]
+        F["map-controller.js / MapboxFillLayerHandler.addInteraction(map, fillLayer)<br/>Register click, mouseenter, and mouseleave handlers"]
+        G["map-controller.js / MapboxLayersController.saveLayers<br/>Track outline and fill layers"]
+    end
+
+    subgraph Click["server/public/src/__js/features/avg-map/maps/map-controller.js: fill-layer click"]
+        H["map-controller.js / MapboxFillLayerHandler.layerClick(map, fillLayer)<br/>Listen with map.on click on fillLayer.id"]
+        I["map-controller.js / MapboxMapsController.getLayerData(layer)<br/>Read first feature, properties, geometry, coordinates, lngLat and latLng center<br/>The returned object does not define featureIndex"]
+        J["map-controller.js / MapboxFillLayerHandler.layerClick<br/>Dispatch document CustomEvent cluster-plot-map-click<br/>detail.featureId is fillLayer.id"]
+        K["map-controller.js / MapboxMapsController.openFeatPopup(map, props, lngLatCenter)<br/>Clear existing popups and open a Mapbox popup"]
+        K1["map-controller.js state / hasOpenFeaturePopup<br/>Set true on open; set false on popup close or clearPopups"]
+        L["map-controller.js / getMapboxLayers(layerGeoJSON, options)<br/>Create black fill layer id clickedLayer_fillLayer.id"]
+        M["map-controller.js / MapboxMapsController.sanitizeLayers<br/>Remove previously tracked clicked layers"]
+        N["map-controller.js / MapboxMapsController.addLayer<br/>Add the clicked fill layer"]
+        O["map-controller.js / MapboxLayersController.saveLayers and saveClickedLayers<br/>Track the clicked fill layer"]
+    end
+
+    subgraph Sidebar["server/public/src/__js/features/avg-map/dom-controller.js: map-to-sidebar event"]
+        P["dom-controller.js / cluster-plot-map-click listener<br/>Read detail.featureId and find document.getElementById(featureId)"]
+        Q["dom-controller.js / expandFeatureCard(card)<br/>Remove sibling selected/flex/dim/disable states, select card, open drawer, scroll wrapper"]
+    end
+
+    subgraph Modal["server/public/src/__js/features/avg-map/maps/map-controller.js: feature-detail modal"]
+        R["map-controller.js state / pendingFeatureBounds and modalIsShown<br/>pendingFeatureBounds starts null; modalIsShown starts false"]
+        R1["map-controller.js state / FEAT_BOUNDARY_DATA<br/>feature_index, start_coords, vertex_pairs, vertex_bearings, vertex_deltas"]
+        S["map-controller.js / showFeatDetailMapContainer(clickedLayerId)<br/>Get featBounds from L.geoJson(layerGeometry).getBounds and clear modalMapLayerGroup"]
+        S1["map-controller.js / showFeatDetailMapContainer<br/>Set FEAT_BOUNDARY_DATA.feature_index to layerData.featureIndex and reset start/arrays, then store pendingFeatureBounds"]
+        T["map-controller.js / showFeatDetailMapContainer<br/>Call jQuery featureDetailModal.modal show"]
+        U{"map-controller.js state / modalIsShown"}
+        V["map-controller.js / showFeatDetailMapContainer<br/>If already true, next frame invalidate size and fit featBounds"]
+        W["map-controller.js / shown.bs.modal handler<br/>Set modalIsShown true; invalidate size; fit pendingFeatureBounds"]
+        X["map-controller.js / hidden.bs.modal handler<br/>Set modalIsShown false; clear pending bounds/layers and vertex arrays"]
+        Y["map-controller.js / ResizeObserver on modalDialog<br/>Invalidate Leaflet detail-map size"]
+        Z["map-controller.js / modal-header pointerdown/pointermove handlers<br/>Drag the modal dialog"]
+        AA["map-controller.js / resizeDialog and resize-handle handlers<br/>Pointer and keyboard resize update modal-dialog dimensions"]
+    end
+
+    subgraph Details["server/public/src/__js/features/avg-map/maps/map-controller.js: modal plot details"]
+        AB["map-controller.js / renderBoundsDetails(featureData, leafletMap, leafletLayerGroup)<br/>If renderMultiFeatsChk is false, clear the modal map layer group"]
+        AC["map-controller.js / renderBoundsDetails<br/>Add center marker, Leaflet polygon outline/fill, and cluster plot metadata marker"]
+        AD["map-controller.js / renderBoundsDetails<br/>For each coordinate pair calculate midpoint, distance, Turf and geometry bearings"]
+        AE["map-controller.js state / FEAT_BOUNDARY_DATA.vertex_pairs<br/>Push fromPlotCorner to toPlotCorner pair"]
+        AF["map-controller.js state / FEAT_BOUNDARY_DATA.vertex_bearings and vertex_deltas<br/>Push qualifying bearing and distance values"]
+        AG["map-controller.js state / FEAT_BOUNDARY_DATA.start_coords<br/>Set to plotCorner when Turf bearing equals zero"]
+    end
+
+    subgraph Hover["server/public/src/__js/features/avg-map/maps/map-controller.js: hover handlers"]
+        AH["map-controller.js / MapboxFillLayerHandler.layerMouseIn(map, fillLayer)<br/>Set pointer cursor and add map-hovered to fillLayer.id element"]
+        AI["map-controller.js / MapboxFillLayerHandler.layerMouseOut(map, fillLayer)<br/>Clear pointer cursor and remove map-hovered"]
+    end
+
+    A --> B --> C --> D --> E --> F --> G
+    F --> H
+    H --> I --> J
+    J --> P --> Q
+    I --> K --> K1
+    I --> L --> M --> N --> O
+    O --> S --> S1 --> T
+    R --> S
+    R1 --> S
+    T --> U
+    U -- "already true" --> V
+    U -- "not yet true" --> W
+    W --> Y
+    Y --> Z --> AA
+    T -. "later Bootstrap modal event" .-> X
+    O --> AB --> AC --> AD
+    AD --> AE
+    AD --> AF
+    AD --> AG
+    F --> AH
+    F --> AI

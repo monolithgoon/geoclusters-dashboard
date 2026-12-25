@@ -1,0 +1,19 @@
+Inspect C:\Users\Nduka 1\OneDrive\Web Development Projects\mapping\avg-dashboard\server\public\src\__js\features\avg-map\dom-controller.js and the modules it imports. Write a Mermaid runtime flowchart of this file to C:\Users\Nduka 1\OneDrive\Web Development Projects\mapping\avg-dashboard\documentation\mermaid\flowchart\runtime\avg-map-dom-controller.mmd, based only on the code. Do not modify any other files or make application-code changes. Preserve the diagram's existing content where possible.
+
+Structure:
+- Use flowchart TD.
+- Start with START(["Page loads"]) and trace boot in order: event handler setup, initial data load from the DOM, filter facet building, first render. End boot at an IDLE{{"Waiting for user"}} node.
+- From IDLE, branch to one node per user action found in the code, for example: search, filter, sort, page size or page mode changes; clicking a cluster result; clicking a feature card; clicking a plot on the map (custom event); closing the cluster modal. Each action ends back at IDLE or at a shared render step.
+- Node IDs by branch: A, A1, A2 for the first action, B, B1, B2 for the second, and so on. Use a comment before each branch (%% A, %% B, and so on).
+- Use decision diamonds with "yes" and "no" edge labels for every guard in the code: early returns, validity checks, toggle states, missing elements. Failed guards return to IDLE.
+- Label each step in plain language. Where a step maps to a real function, put the function name on the first or second line (second line via br tags).
+- Reuse a node when two paths converge, for example a map plot click and a feature card click both reaching the expand-card step.
+- Add one subgraph (direction TB) expanding the main list render function, including its pagination versus infinite-scroll branch, joined to the main flow with a dotted edge (-.->).
+- Include state changes where they matter to the flow (saving or clearing the rendered GeoJSON, resetting page numbers or search text).
+
+Rules:
+- If the output is embedded in a Markdown document that also contains an architecture flowchart, place the runtime flowchart before the architecture diagram.
+- Every step must be traceable to code in the file or in the modules it imports. Do not infer relationships that are not evident in the code. If something is ambiguous, omit it.
+- Skip dead code, TODO stubs, sandbox code and console logging.
+- Wrap labels containing special characters in double quotes.
+- Write valid Mermaid source directly to the .mmd file without Markdown fences.

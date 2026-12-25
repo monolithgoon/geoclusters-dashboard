@@ -1,0 +1,29 @@
+flowchart TD
+    START(["Express request"])
+    START --> WRAP["catchAsync wraps the selected view handler"]
+    WRAP --> ROUTE{"Which view handler matched?"}
+
+    ROUTE -->|Feature backlog| FEATURE["Read and enrich backlog Markdown"]
+    FEATURE --> FEATURE_VIEW["Render feature-backlog"]
+
+    ROUTE -->|Issue backlog| ISSUE_BACKLOG["Read issue backlog and build heading navigation"]
+    ISSUE_BACKLOG --> ISSUE_BACKLOG_VIEW["Render issue-backlog"]
+
+    ROUTE -->|Architecture decisions| DECISIONS["Read decisions.md and build ADR navigation"]
+    DECISIONS --> DECISIONS_VIEW["Render decisions"]
+
+    ROUTE -->|Generated README| README["Read README_GEN.md and build section navigation"]
+    README --> README_VIEW["Render readme"]
+
+    ROUTE -->|Diagrams| DIAGRAMS["Read component Mermaid files in parallel"]
+    DIAGRAMS --> DIAGRAMS_VIEW["Render diagrams"]
+
+    ROUTE -->|Landing page| SUMMARY{"Regional summary available?"}
+    SUMMARY -->|Response locals| LANDING["Render landing with summary and cluster totals"]
+    SUMMARY -->|Otherwise, app locals| LANDING
+    SUMMARY -->|Otherwise, cached data| LANDING
+
+    ROUTE -->|AVG dashboard| DASHBOARD["Read dashboard data from app locals"]
+    DASHBOARD --> DASHBOARD_VIEW["Render dashboard, then call next()"]
+
+    WRAP -. "async handler error" .-> ERROR["Forward error to Express middleware"]
