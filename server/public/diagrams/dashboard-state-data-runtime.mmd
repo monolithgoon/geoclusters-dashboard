@@ -1,0 +1,82 @@
+flowchart TD
+   %% Legend: amber = action, purple = decision, gray = work, teal = state
+   %% File: server/public/src/__js/app.js and features/avg-map/controllers/parcelized-clusters-controller.js
+
+   subgraph Startup["1. Initial data setup"]
+      Ready(["DOMContentLoaded"])
+      Defaults["Poll settings controls"]
+      Snapshot["Save default snapshot"]
+      Embedded["Parse embedded cluster dataset"]
+      ClusterCache["Cache initial clusters"]
+      Render["Render initial clusters"]
+      Bounds["Fetch configured admin-boundary resources"]
+      BoundsCache["Cache and render each response"]
+      Timer["Schedule first poll after 60 seconds"]
+   end
+
+   subgraph Refresh["2. Timed cluster refresh"]
+      Poll(["Timer callback"])
+      EnsureCollections["Ensure cluster and metadata caches"]
+      Metadata["Fetch live cluster metadata"]
+      Compare["Compare live and cached IDs"]
+      HasNew{"New cluster IDs?"}
+      Details["Fetch each new cluster"]
+      Merge["Call cacheNewClusters"]
+      MergeError["ReferenceError: collectionName undefined"]
+      Sidebar["Refresh legacy cluster sidebar"]
+      Wait["Increase delay after no new IDs"]
+      Retry["Increase delay after failed metadata request"]
+      Limit{"Delay reached 65 seconds?"}
+      Stop(["Stop polling"])
+      NextPoll["Schedule next poll"]
+   end
+
+   subgraph Stores["3. Browser-owned state"]
+      AppState[("APP_STATE")]
+      Controls[("Settings controls")]
+      RemoteAPI["External geoclusters API"]
+      Map["Basemap and cluster map"]
+   end
+
+   %% Startup path
+   Ready --> Defaults --> Snapshot --> AppState
+   Ready --> Embedded --> ClusterCache --> AppState
+   ClusterCache --> Render --> Map
+   Ready --> Bounds --> RemoteAPI
+   RemoteAPI --> BoundsCache --> AppState
+   BoundsCache --> Map
+   Ready --> Timer --> Poll
+
+   %% Polling path
+   Poll --> EnsureCollections --> AppState
+   EnsureCollections --> Metadata
+   Metadata --> RemoteAPI
+   Metadata --> Compare --> HasNew
+   HasNew -->|yes| Details
+   Details --> RemoteAPI --> Merge --> MergeError
+   Merge -. "unreachable after current error" .-> Sidebar
+   Sidebar --> AppState
+   HasNew -->|no| Wait
+   Metadata -. "request returns null" .-> Retry
+   Wait --> Limit
+   Retry --> Limit
+   Sidebar --> Limit
+   Limit -->|yes| Stop
+   Limit -->|no| NextPoll --> Poll
+
+   %% Settings and rendering observations
+   Controls -. "settings are polled from DOM" .-> Defaults
+   AppState -. "cached datasets" .-> Map
+   Sidebar -. "new clusters are not rendered here" .-> Map
+
+   classDef work fill:#EFEFEF,stroke:#5E5E5E,color:#2C2C2C
+   classDef action fill:#FAEEDA,stroke:#854F0B,color:#633806
+   classDef decision fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+   classDef state fill:#E1F5EE,stroke:#0F6E56,color:#085041
+   classDef error fill:#FAECE7,stroke:#993C1D,color:#712B13
+
+   class Defaults,Snapshot,Embedded,ClusterCache,Render,Bounds,BoundsCache,Timer,EnsureCollections,Metadata,Compare,Details,Merge,Sidebar,Wait,Retry,NextPoll,RemoteAPI,Map work
+   class Ready,Poll,Stop action
+   class HasNew,Limit decision
+   class AppState,Controls state
+   class MergeError error

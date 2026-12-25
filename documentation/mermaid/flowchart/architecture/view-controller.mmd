@@ -14,6 +14,7 @@ flowchart TB
             ESCAPE["escapeHtml"]
             CHECKBOX["renderBacklogCheckbox"]
             ISSUE_ID["issueIdFromHeading"]
+            GUIDE_ID["createUniqueHeadingId"]
             SUMMARY["addSummaryProgress"]
         end
 
@@ -21,13 +22,17 @@ flowchart TB
             BACKLOG_RENDERER["backlogRenderer"]
             ISSUES_RENDERER["issueRenderer"]
             README_RENDERER["readmeRenderer"]
+            GUIDE_RENDERER["diagramGuideRenderer"]
             DECISIONS_RENDERER["decisionsRenderer"]
         end
 
         subgraph DOCS["Documentation handlers"]
+            DOCS_INDEX["renderDocsIndex"]
             FEATURE["renderFeatureBacklog"]
             ISSUE_BACKLOG["renderIssueBacklog"]
             README["renderReadme"]
+            GIT["renderGitCheatSheet"]
+            GUIDE["renderDiagramsIndex"]
             DECISIONS["renderDecisions"]
             DIAGRAMS["renderDiagrams"]
         end
@@ -43,6 +48,9 @@ flowchart TB
     ISSUES --> ISSUE_ID
     ISSUES --> ISSUES_RENDERER
     README --> README_RENDERER
+    GIT --> README_RENDERER
+    GUIDE --> GUIDE_RENDERER
+    GUIDE --> GUIDE_ID
     DECISIONS --> DECISIONS_RENDERER
     DIAGRAMS --> FS
     LANDING --> DATA
@@ -56,27 +64,39 @@ flowchart TB
     ISSUES_RENDERER --> ISSUE_ID
     README_RENDERER --> ESCAPE
     README_RENDERER --> CHECKBOX
+    GUIDE_RENDERER --> ESCAPE
+    GUIDE_RENDERER --> GUIDE_ID
+    GUIDE_RENDERER -. "reuse safe links and images" .-> README_RENDERER
     DECISIONS_RENDERER --> ESCAPE
     DECISIONS_RENDERER -. "reuse safe links" .-> README_RENDERER
 
     FEATURE --> FS
     ISSUES --> FS
     README --> FS
+    GIT --> FS
+    GUIDE --> FS
     DECISIONS --> FS
     FEATURE --> MARKED
     ISSUES --> MARKED
     README --> MARKED
+    GIT --> MARKED
+    GUIDE --> MARKED
     DECISIONS --> MARKED
 
     FEATURE -. "resolve input path" .-> PATH
     ISSUES -. "resolve input path" .-> PATH
     README -. "resolve input path" .-> PATH
+    GIT -. "resolve input path" .-> PATH
+    GUIDE -. "resolve input path" .-> PATH
     DECISIONS -. "resolve input path" .-> PATH
     DIAGRAMS -. "resolve diagram paths" .-> PATH
 
     FEATURE -.-> CATCH
+    DOCS_INDEX -.-> CATCH
     ISSUES -.-> CATCH
     README -.-> CATCH
+    GIT -.-> CATCH
+    GUIDE -.-> CATCH
     DECISIONS -.-> CATCH
     DIAGRAMS -.-> CATCH
     LANDING -.-> CATCH
@@ -84,9 +104,11 @@ flowchart TB
     LANDING -. "success logging" .-> CHALK
 
     subgraph VIEWS["Pug page outputs"]
+        DOCS_INDEX_PAGE["docs-index"]
         FEATURE_PAGE["feature-backlog"]
         ISSUE_BACKLOG_PAGE["issue-backlog"]
         README_PAGE["readme"]
+        GUIDE_PAGE["diagrams-index"]
         DECISIONS_PAGE["decisions"]
         DIAGRAMS_PAGE["diagrams"]
         LANDING_PAGE["landing"]
@@ -94,8 +116,10 @@ flowchart TB
     end
 
     FEATURE --> FEATURE_PAGE
+    DOCS_INDEX --> DOCS_INDEX_PAGE
     ISSUE_BACKLOG --> ISSUE_BACKLOG_PAGE
     README --> README_PAGE
+    GUIDE --> GUIDE_PAGE
     DECISIONS --> DECISIONS_PAGE
     DIAGRAMS --> DIAGRAMS_PAGE
     LANDING --> LANDING_PAGE

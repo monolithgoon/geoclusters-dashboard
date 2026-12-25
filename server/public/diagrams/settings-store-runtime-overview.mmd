@@ -1,0 +1,60 @@
+flowchart TD
+   %% Legend: amber = action, purple = decision, gray = work, teal = state
+   %% File: ADR-002 settings-store and persistence contract
+
+   subgraph Load["1. Startup hydration"]
+      Start(["Application startup"])
+      Identity{"Signed-in user?"}
+      ServerLoad["Load per-user settings"]
+      BrowserLoad["Load anonymous settings"]
+      Defaults["Read versioned defaults and schema"]
+      Validate["Validate persisted values"]
+      Merge["Merge valid values with defaults"]
+      Store[("In-memory settings store")]
+   end
+
+   subgraph Consumers["2. Settings consumers"]
+      Controls["Hydrate controls from store"]
+      Subscriber["Notify page and feature subscribers"]
+      Change(["User changes preference"])
+      Update["Validate and apply patch"]
+   end
+
+   subgraph Persistence["3. Persistence"]
+      Adapter["Persistence adapter"]
+      SaveIdentity{"Signed-in user?"}
+      SaveServer["Save per-user settings"]
+      SaveBrowser["Save to localStorage"]
+      Failure["Surface failure"]
+   end
+
+   Start --> Identity
+   Start --> Defaults --> Validate
+   Identity -->|yes| ServerLoad --> Validate
+   Identity -->|no| BrowserLoad --> Validate
+   Validate --> Merge --> Store
+
+   Store --> Controls
+   Store --> Subscriber
+   Change --> Update --> Store
+   Update --> Adapter --> SaveIdentity
+   SaveIdentity -->|yes| SaveServer
+   SaveIdentity -->|no| SaveBrowser
+   SaveServer -. "persistence failure" .-> Failure
+   SaveBrowser -. "persistence failure" .-> Failure
+
+   classDef work fill:#EFEFEF,stroke:#5E5E5E,color:#2C2C2C
+   classDef action fill:#FAEEDA,stroke:#854F0B,color:#633806
+   classDef decision fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+   classDef state fill:#E1F5EE,stroke:#0F6E56,color:#085041
+   classDef error fill:#FAECE7,stroke:#993C1D,color:#712B13
+
+   class ServerLoad,BrowserLoad,Defaults,Validate,Merge,Controls,Subscriber,Update,Adapter,SaveServer,SaveBrowser work
+   class Start,Change action
+   class Identity,SaveIdentity decision
+   class Store state
+   class Failure error
+
+   style Load fill:none,stroke:#999,stroke-dasharray:4 3
+   style Consumers fill:none,stroke:#999,stroke-dasharray:4 3
+   style Persistence fill:none,stroke:#999,stroke-dasharray:4 3

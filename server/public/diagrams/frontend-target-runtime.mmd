@@ -1,0 +1,63 @@
+flowchart TD
+   %% Legend: amber = action, purple = decision, gray = work, teal = state
+   %% File: ADR-001 target boundaries
+
+   subgraph Lifecycle["1. Proposed feature lifecycle"]
+      Page(["Page entry starts"])
+      Compose["Compose feature entry points"]
+      DomReady{"Required container exists?"}
+      Runtime["Mount feature runtime"]
+      Register["Register sources and layers"]
+      Listen["Attach owned listeners and controls"]
+      Teardown(["Page or feature unmounts"])
+      Cleanup["Remove listeners and controls"]
+   end
+
+   subgraph Incoming["2. Proposed update coordination"]
+      Event["Receive connector event"]
+      Normalizer["Normalize payload"]
+      Domain["Feature validates domain data"]
+      Queue["Batch pending updates"]
+      Coordinator["Coordinate independent updates"]
+      Scheduler["Schedule map source write"]
+      Source["Update registered source"]
+      NoUpdate(["No applicable update"])
+   end
+
+   subgraph Settings["3. Proposed preference flow"]
+      Hydrate["Hydrate settings store"]
+      Store[("Validated settings")]
+      Consumer["Page and feature consumer"]
+      Change(["User changes preference"])
+      Persist["Save through persistence adapter"]
+   end
+
+   %% Lifecycle path
+   Page --> Compose --> DomReady
+   DomReady -->|yes| Runtime --> Register --> Listen
+   DomReady -->|no| NoUpdate
+   Listen -. "cleanup on unmount" .-> Teardown --> Cleanup
+
+   %% Update path
+   Listen --> Event --> Normalizer --> Domain --> Queue --> Coordinator
+   Coordinator -->|work available| Scheduler --> Source
+   Coordinator -->|no work| NoUpdate
+   Source -. "map platform owns write timing" .-> Scheduler
+
+   %% Preference path
+   Runtime --> Hydrate --> Store
+   Store -. "read or subscribe" .-> Consumer
+   Change --> Store
+   Store --> Persist
+   Consumer -. "preference change" .-> Change
+
+   classDef work fill:#EFEFEF,stroke:#5E5E5E,color:#2C2C2C
+   classDef action fill:#FAEEDA,stroke:#854F0B,color:#633806
+   classDef decision fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+   classDef state fill:#E1F5EE,stroke:#0F6E56,color:#085041
+   classDef error fill:#FAECE7,stroke:#993C1D,color:#712B13
+
+   class Compose,Runtime,Register,Listen,Cleanup,Event,Normalizer,Domain,Queue,Coordinator,Scheduler,Source,Hydrate,Consumer,Persist work
+   class Page,Teardown,Change,NoUpdate action
+   class DomReady decision
+   class Store state

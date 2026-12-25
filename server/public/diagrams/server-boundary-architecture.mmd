@@ -1,0 +1,70 @@
+flowchart LR
+   %% Legend: gray = current code, teal = target, amber = current and target
+   %% File: ADR-003 target server boundaries
+
+   subgraph Http["Proposed HTTP boundary"]
+      direction TB
+      Routes["Explicit route modules"]
+      Controllers["Domain controllers<br/>HTTP request and response"]
+      Middleware["Authentication and error middleware"]
+   end
+
+   subgraph Services["Proposed non-HTTP work"]
+      direction TB
+      ClusterService["Cluster-cache service"]
+      GeoJSONService["GeoJSON-file service"]
+      SettingsService["Settings persistence service"]
+   end
+
+   subgraph Sources["Owned data sources"]
+      direction TB
+      LocalFiles[("Local GeoJSON files")]
+      UserRecord[("Per-user settings record")]
+   end
+
+   subgraph Current["Current mixed controller modules"]
+      direction TB
+      DataController["data-controller.js<br/>HTTP handlers and file/cache work"]
+      ViewController["view-controller.js<br/>docs and application pages"]
+      WebhookController["webhook-controller.js"]
+   end
+
+   subgraph Shared["Shared support"]
+      direction TB
+      HandlerFactory["Shared CRUD handler factory"]
+      Markdown["Markdown renderers and transforms"]
+      DiagramCatalog["Diagram metadata"]
+   end
+
+   Routes --> Controllers
+   Routes -. "compose guards" .-> Middleware
+   Controllers --> ClusterService
+   Controllers --> GeoJSONService
+   Controllers --> SettingsService
+   ClusterService --> LocalFiles
+   GeoJSONService --> LocalFiles
+   SettingsService --> UserRecord
+   Controllers -. "global failure handling" .-> Middleware
+
+   DataController -. "split responsibilities" .-> ClusterService
+   DataController -. "split responsibilities" .-> GeoJSONService
+   ViewController -. "separate HTTP domains" .-> Controllers
+   WebhookController -. "route through domain boundary" .-> Controllers
+   Controllers -. "reuse generic CRUD support" .-> HandlerFactory
+   Controllers -. "documentation controller delegates" .-> Markdown
+   Controllers -. "documentation controller owns catalog" .-> DiagramCatalog
+
+   classDef current fill:#EFEFEF,stroke:#5E5E5E,color:#2C2C2C
+   classDef target fill:#E1F5EE,stroke:#0F6E56,color:#085041
+   classDef both fill:#FAEEDA,stroke:#854F0B,color:#633806
+   classDef ext fill:#FFFFFF,stroke:#5E5E5E,color:#2C2C2C
+
+   class Routes,Controllers,Middleware,ClusterService,GeoJSONService,SettingsService,HandlerFactory,Markdown,DiagramCatalog target
+   class DataController,ViewController,WebhookController current
+   class LocalFiles,UserRecord ext
+
+   style Http fill:none,stroke:#0F6E56,stroke-dasharray:4 3
+   style Services fill:none,stroke:#0F6E56,stroke-dasharray:4 3
+   style Sources fill:none,stroke:#999,stroke-dasharray:4 3
+   style Current fill:none,stroke:#bbb,stroke-dasharray:2 3
+   style Shared fill:none,stroke:#0F6E56,stroke-dasharray:4 3

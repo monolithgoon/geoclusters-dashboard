@@ -4,14 +4,20 @@ block dashboard-head-scripts
   link(rel='stylesheet' href='/src/__css/entrypoints/diagrams.css')
 
 block dashboard
+  - const statusGroups = typeof diagramStatusGroups === "undefined" ? [{ id: "current", label: "Current implementation", description: "These diagrams describe behavior found in the current code." }] : diagramStatusGroups
+  - const diagramItems = components.map((component) => ({ ...component, status: component.status || "current" }))
   main.readme-page.diagrams-page
     aside#diagrams-sidebar.readme-sidebar(aria-label='Diagram navigation')
       nav.readme-section-list.diagrams-category-nav(aria-label='Diagram categories')
         a.readme-section(class=diagramGroup === 'frontend' ? 'is-active' : undefined href='/docs/diagrams/frontend.html' aria-current=diagramGroup === 'frontend' ? 'page' : undefined) Frontend
         a.readme-section(class=diagramGroup === 'backend' ? 'is-active' : undefined href='/docs/diagrams/backend.html' aria-current=diagramGroup === 'backend' ? 'page' : undefined) Backend
-      nav.readme-section-list(aria-label='Controller diagrams')
-        each component in components
-          a.readme-section(href=`#${component.id}`)= component.title
+      nav.readme-section-list(aria-label='Diagram navigation')
+        each statusGroup in statusGroups
+          - const statusComponents = diagramItems.filter((component) => component.status === statusGroup.id)
+          if statusComponents.length
+            a.readme-section.diagrams-nav-group(href=`#${statusGroup.id}-diagrams`)= statusGroup.label
+            each component in statusComponents
+              a.readme-section.diagrams-nav-component(href=`#${component.id}`)= component.title
 
     section.readme-main
       header.readme-header
@@ -20,7 +26,7 @@ block dashboard
             path(d='M4 6h16M4 12h16M4 18h16')
         a(href='/') Dashboard
         span /
-        a(href='/docs/diagrams/frontend.html') Diagrams
+        a(href='/docs/diagrams') Diagrams
         span /
         span= diagramGroupLabel
         span /
@@ -30,49 +36,63 @@ block dashboard
         h1= `${diagramGroupLabel} runtime and architecture diagrams`
         p= diagramGroupDescription
 
-        each component in components
-          section.diagrams-component(id=component.id)
-            h2= component.title
-            //- Older in-process controller versions expose one runtime field.
-            - const runtimeOverview = component.runtimeOverview || component.runtime || ""
-            - const runtimeDetail = component.runtimeDetail || component.runtime || ""
-            - const runtimeOverviewDescription = component.runtimeOverviewDescription || component.runtimeDescription || ""
-            - const runtimeDetailDescription = component.runtimeDetailDescription || component.runtimeDescription || ""
-            - const defaultSourcePath = { "dom-controller": "server/public/src/__js/features/avg-map/dom-controller.js", "maps-controller": "server/public/src/__js/features/avg-map/maps/map-controller.js" }[component.id] || ""
-            - const sourcePath = component.sourcePath || defaultSourcePath
-            - const sourceUrl = component.sourceUrl || (sourcePath ? sourcePath.replace(/^server\/public/, "") : "")
-            - const sourceSegments = sourcePath ? sourcePath.split("/") : []
-            if sourceSegments.length
-              nav.diagrams-source-breadcrumb(aria-label=`${component.title} source path`)
-                ol
-                  each segment, index in sourceSegments
-                    li
-                      if index === sourceSegments.length - 1
-                        a(href=sourceUrl)
-                          code= segment
-                      else
-                        code= segment
-            if component.sectionDescription
-              p.diagrams-section-description= component.sectionDescription
-            .diagrams-pair
-              .diagrams-runtime-stack
-                section.diagrams-panel
-                  h3 Runtime overview
-                  p.diagrams-description= runtimeOverviewDescription
-                  pre
-                    code.language-mermaid= runtimeOverview
+        each statusGroup in statusGroups
+          - const statusComponents = diagramItems.filter((component) => component.status === statusGroup.id)
+          if statusComponents.length
+            section.diagrams-status-group(id=`${statusGroup.id}-diagrams`)
+              h2= statusGroup.label
+              p.diagrams-status-description= statusGroup.description
 
-                section.diagrams-panel
-                  h3 Runtime detail
-                  p.diagrams-description= runtimeDetailDescription
-                  pre
-                    code.language-mermaid= runtimeDetail
+              each component in statusComponents
+                section.diagrams-component(id=component.id)
+                  .diagrams-component-heading
+                    h3= component.title
+                    span.diagrams-status-badge(class=`is-${component.status}`)= statusGroup.label
+                  //- Older in-process controller versions expose one runtime field.
+                  - const runtimeOverview = component.runtimeOverview || component.runtime || ""
+                  - const runtimeDetail = component.runtimeDetail || component.runtime || ""
+                  - const runtimeOverviewDescription = component.runtimeOverviewDescription || component.runtimeDescription || ""
+                  - const runtimeDetailDescription = component.runtimeDetailDescription || component.runtimeDescription || ""
+                  - const defaultSourcePath = { "dom-controller": "server/public/src/__js/features/avg-map/dom-controller.js", "maps-controller": "server/public/src/__js/features/avg-map/maps/map-controller.js" }[component.id] || ""
+                  - const sourcePath = component.sourcePath || defaultSourcePath
+                  - const sourceUrl = component.sourceUrl || (sourcePath ? sourcePath.replace(/^server\/public/, "") : "")
+                  - const sourceSegments = sourcePath ? sourcePath.split("/") : []
+                  if sourceSegments.length
+                    nav.diagrams-source-breadcrumb(aria-label=`${component.title} source path`)
+                      ol
+                        each segment, index in sourceSegments
+                          li
+                            if index === sourceSegments.length - 1
+                              a(href=sourceUrl)
+                                code.diagrams-source-file= segment
+                            else
+                              code= segment
+                  if component.authorityLinks
+                    p.diagrams-authority(aria-label='Architecture decisions')
+                      span Authority:
+                      each authorityLink in component.authorityLinks
+                        a(href=authorityLink.url)= authorityLink.label
+                  if component.sectionDescription
+                    p.diagrams-section-description= component.sectionDescription
+                  .diagrams-pair
+                    .diagrams-runtime-stack
+                      section.diagrams-panel
+                        h4 Runtime overview
+                        p.diagrams-description= runtimeOverviewDescription
+                        pre
+                          code.language-mermaid= runtimeOverview
 
-              section.diagrams-panel.diagrams-architecture-panel
-                h3 Architecture
-                p.diagrams-description= component.architectureDescription
-                pre
-                  code.language-mermaid= component.architecture
+                      section.diagrams-panel
+                        h4 Runtime detail
+                        p.diagrams-description= runtimeDetailDescription
+                        pre
+                          code.language-mermaid= runtimeDetail
+
+                    section.diagrams-panel.diagrams-architecture-panel
+                      h4 Architecture
+                      p.diagrams-description= component.architectureDescription
+                      pre
+                        code.language-mermaid= component.architecture
 
     .readme-sidebar-backdrop(hidden)
     script(type='module' src='/src/__js/features/readme.js')

@@ -40,6 +40,7 @@
 - [Issue backlog](/docs/issue-backlog.html)
 - [Feature backlog](/docs/feature-backlog.html)
 - [Architecture decisions](/docs/decisions.html)
+- [Runtime and architecture diagram guide](/docs/diagrams)
 - [Frontend runtime and architecture diagrams](/docs/diagrams/frontend.html)
 - [Backend runtime and architecture diagrams](/docs/diagrams/backend.html)
 - [Live application](http://51.20.7.129/landing/)
@@ -335,6 +336,7 @@ The dashboard is **not** a React or Redux application. It does not currently req
 | `/docs/feature-backlog` | Feature backlog rendered from `documentation/feature-backlog.md` |
 | `/docs/issue-backlog` | Issue backlog rendered from `documentation/issue-backlog.md` |
 | `/docs/decisions` | Architecture decisions register |
+| `/docs/diagrams` | Diagram guide rendered from `documentation/DIAGRAMS.md` |
 | `/docs/diagrams/frontend.html` | Frontend DOM and map controller diagrams |
 | `/docs/diagrams/backend.html` | Backend view controller diagrams |
 | `/readme` | This README rendered from `README.md` |

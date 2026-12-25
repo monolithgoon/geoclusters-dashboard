@@ -1,0 +1,59 @@
+flowchart TD
+   %% Legend: amber = action, purple = decision, gray = work, teal = state
+   %% File: ADR-001 target boundaries
+
+   subgraph Mount["1. Page and feature startup"]
+      Entry(["Load active page entry"])
+      Compose["Page composes feature entry points"]
+      Ready{"Required DOM exists?"}
+      MountFeature["Mount feature runtime"]
+      Config["Read owner-specific configuration"]
+      Dispose["Dispose feature listeners and controls"]
+      NoMount(["Do not mount"])
+   end
+
+   subgraph Data["2. Proposed shared data path"]
+      Connector["Receive source payload"]
+      Normalize["Normalize generic payload"]
+      Batch["Batch incoming updates"]
+      Coordinate["Coordinate source-independent work"]
+      Adapt["Apply feature data rules"]
+      Schedule["Schedule map-source writes"]
+      Write["Update registered map source"]
+   end
+
+   subgraph State["3. Proposed state ownership"]
+      Settings[("Shared settings store")]
+      FeatureState[("Feature transient state")]
+      PageState[("Page transient state")]
+      Preferences["Load persisted preferences"]
+   end
+
+   %% Page and feature lifecycle
+   Entry --> Compose --> Ready
+   Ready -->|yes| MountFeature --> Config
+   Ready -->|no| NoMount
+   MountFeature -. "owns cleanup" .-> Dispose
+
+   %% Data and map flow
+   MountFeature --> Connector --> Normalize --> Batch --> Coordinate
+   Coordinate --> Adapt --> Schedule --> Write
+   Config -. "feature-owned rules" .-> Adapt
+
+   %% State reads and writes
+   Preferences --> Settings
+   Settings -. "preferences" .-> Compose
+   Settings -. "preferences" .-> MountFeature
+   MountFeature -. "owns interactions" .-> FeatureState
+   Compose -. "owns page interactions" .-> PageState
+
+   classDef work fill:#EFEFEF,stroke:#5E5E5E,color:#2C2C2C
+   classDef action fill:#FAEEDA,stroke:#854F0B,color:#633806
+   classDef decision fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+   classDef state fill:#E1F5EE,stroke:#0F6E56,color:#085041
+   classDef error fill:#FAECE7,stroke:#993C1D,color:#712B13
+
+   class Compose,MountFeature,Config,Dispose,Connector,Normalize,Batch,Coordinate,Adapt,Schedule,Write,Preferences work
+   class Entry action
+   class Ready decision
+   class Settings,FeatureState,PageState state

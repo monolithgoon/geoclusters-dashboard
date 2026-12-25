@@ -1,0 +1,64 @@
+flowchart TD
+   %% Legend: amber = action, purple = decision, gray = work, teal = state
+   %% File: server/workers/cache-geoclusters-api-data.js
+
+   subgraph Refresh["1. Server-side cache refresh"]
+      Startup(["Server startup"])
+      Webhook(["POST cache webhook"])
+      Worker["Run cache worker"]
+      Fetch["Fetch configured API collections"]
+      Normalize["Normalize cluster documents"]
+      Write["Write JSON files to localdata"]
+   end
+
+   subgraph Pages["2. Server-rendered page data"]
+      Landing(["GET landing page"])
+      Dashboard(["GET protected dashboard"])
+      ReadFiles["Read configured cluster files"]
+      Summary["Calculate cluster summaries"]
+      Locals[("Express application locals")]
+      RenderLanding["Render landing Pug"]
+      RenderDashboard["Embed clusters in dashboard Pug"]
+   end
+
+   subgraph GeoJSON["3. GeoJSON API"]
+      Browser(["Browser requests GeoJSON"])
+      Route["Dispatch GeoJSON route"]
+      LocalFiles["Read local GeoJSON files"]
+      Response["Return JSON data"]
+   end
+
+   subgraph Storage["Current data sources"]
+      Upstream["External geoclusters API"]
+      Files[("server/localdata JSON")]
+   end
+
+   Startup --> Worker
+   Webhook --> Worker
+   Worker --> Fetch --> Upstream
+   Fetch --> Normalize --> Write --> Files
+
+   Landing --> ReadFiles
+   Dashboard --> ReadFiles
+   ReadFiles --> Files
+   ReadFiles --> Summary --> Locals
+   Locals --> RenderLanding
+   Locals --> RenderDashboard
+
+   Browser --> Route --> LocalFiles --> Files
+   LocalFiles --> Response
+
+   classDef work fill:#EFEFEF,stroke:#5E5E5E,color:#2C2C2C
+   classDef action fill:#FAEEDA,stroke:#854F0B,color:#633806
+   classDef decision fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+   classDef state fill:#E1F5EE,stroke:#0F6E56,color:#085041
+   classDef error fill:#FAECE7,stroke:#993C1D,color:#712B13
+
+   class Worker,Fetch,Normalize,Write,ReadFiles,Summary,RenderLanding,RenderDashboard,Route,LocalFiles,Response,Upstream work
+   class Startup,Webhook,Landing,Dashboard,Browser action
+   class Locals,Files state
+
+   style Refresh fill:none,stroke:#999,stroke-dasharray:4 3
+   style Pages fill:none,stroke:#999,stroke-dasharray:4 3
+   style GeoJSON fill:none,stroke:#999,stroke-dasharray:4 3
+   style Storage fill:none,stroke:#999,stroke-dasharray:4 3

@@ -1,0 +1,43 @@
+extends dashboard-index
+
+block dashboard-head-scripts
+  link(rel='stylesheet' href='/src/__css/entrypoints/readme.css')
+
+block dashboard
+  main.readme-page.diagrams-index-page
+    aside#diagrams-index-sidebar.readme-sidebar(aria-label='Diagram guide navigation')
+      a.readme-home-link(href='/') Dashboard
+      nav.readme-section-list(aria-label='Diagram pages')
+        a.readme-section(href='/docs/diagrams/frontend.html') Frontend diagrams
+        a.readme-section(href='/docs/diagrams/backend.html') Backend diagrams
+      nav.readme-section-list(aria-label='Diagram guide sections')
+        each section in sections
+          a.readme-section(class=`readme-nav-link-level-${section.level}` href=`#${section.id}`)= section.title
+      .readme-scroll-control(aria-label='Sidebar scroll controls')
+        button.readme-scroll-button(type='button' data-scroll-target='sidebar' data-scroll-direction='top' aria-label='Scroll diagram guide navigation to top')
+          svg(viewBox='0 0 24 24' aria-hidden='true')
+            path(d='m6 14 6-6 6 6')
+        button.readme-scroll-button(type='button' data-scroll-target='sidebar' data-scroll-direction='bottom' aria-label='Scroll diagram guide navigation to bottom')
+          svg(viewBox='0 0 24 24' aria-hidden='true')
+            path(d='m6 10 6 6 6-6')
+
+    section.readme-main
+      header.readme-header
+        button.readme-menu-toggle(type='button' aria-controls='diagrams-index-sidebar' aria-expanded='false' aria-label='Open navigation')
+          svg(viewBox='0 0 24 24' aria-hidden='true')
+            path(d='M4 6h16M4 12h16M4 18h16')
+        a(href='/') Dashboard
+        span /
+        a(href='/docs') Documentation
+        span /
+        span Diagrams
+      article.readme-content!= diagramsGuideHtml
+      .readme-scroll-control.readme-main-scroll-control(aria-label='Diagram guide page scroll controls')
+        button.readme-scroll-button(type='button' data-scroll-target='main' data-scroll-direction='top' aria-label='Scroll diagram guide to top')
+          svg(viewBox='0 0 24 24' aria-hidden='true')
+            path(d='m6 14 6-6 6 6')
+        button.readme-scroll-button(type='button' data-scroll-target='main' data-scroll-direction='bottom' aria-label='Scroll diagram guide to bottom')
+          svg(viewBox='0 0 24 24' aria-hidden='true')
+            path(d='m6 10 6 6 6-6')
+    .readme-sidebar-backdrop(hidden)
+    script(type='module' src='/src/__js/features/readme.js')

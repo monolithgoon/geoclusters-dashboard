@@ -53,6 +53,7 @@ EXPRESS_SERVER.use(`/api`, limiter);
 
 
 // 3. SERVE STATIC FILES
+EXPRESS_SERVER.get("/diagrams", (_req, res) => res.redirect(301, "/docs/diagrams"));
 EXPRESS_SERVER.use(express.static(path.join(__dirname, "public")));
 EXPRESS_SERVER.use("/documentation", express.static(path.join(__dirname, "..", "documentation")));
 

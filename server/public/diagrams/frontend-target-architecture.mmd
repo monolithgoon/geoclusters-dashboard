@@ -1,0 +1,81 @@
+flowchart LR
+   %% Legend: gray = current code, teal = target, amber = current and target
+   %% File: ADR-001 frontend ownership boundaries
+
+   subgraph Application["Proposed frontend ownership"]
+      direction TB
+
+      subgraph Pages["pages/"]
+         Landing["Landing page<br/>composition and page state"]
+         LandingData["Landing map and data<br/>page-specific semantics"]
+         Dashboard["Dashboard page<br/>feature composition"]
+      end
+
+      subgraph Features["features/"]
+         AVG["AVG map<br/>domain behavior and transient state"]
+         Clusters["Cluster management<br/>capability behavior"]
+      end
+
+      subgraph Platforms["Cross-feature platforms"]
+         MapPlatform["map-platform/<br/>engine lifecycle and source writes"]
+         DataPlatform["data-platform/<br/>connectors and update coordination"]
+      end
+
+      subgraph SharedState["Application state and shared contracts"]
+         AppState["state/app-state.js<br/>current cache and legacy settings"]
+         SettingsStore["state/settings-store.js<br/>target persisted preferences"]
+         SettingsSchema["state/settings-schema.js<br/>target defaults and validation"]
+         Persistence["shared/persistence/<br/>target persistence adapter"]
+      end
+
+      subgraph OwnedState["Page and feature transient state"]
+         PageState["Landing and dashboard<br/>page-only interaction state"]
+         FeatureState["AVG and cluster management<br/>feature caches and interactions"]
+      end
+   end
+
+   subgraph External["External boundaries"]
+      direction TB
+      MapEngine["Map engine"]
+      Sources["Data sources"]
+      Storage["Browser storage or user API"]
+   end
+
+   Dashboard --> AVG
+   Dashboard --> Clusters
+   Landing --> LandingData
+   AVG --> MapPlatform
+   AVG --> DataPlatform
+   Clusters --> MapPlatform
+   Clusters --> DataPlatform
+   LandingData --> MapPlatform
+   LandingData --> DataPlatform
+
+   Pages -. "own transient state" .-> PageState
+   Features -. "own transient state and caches" .-> FeatureState
+   Pages -. "retain only app-wide cache" .-> AppState
+   Pages -. "read preferences" .-> SettingsStore
+   Features -. "read preferences" .-> SettingsStore
+   SettingsStore -. "validate" .-> SettingsSchema
+   SettingsStore -. "load save reset" .-> Persistence
+
+   MapPlatform --> MapEngine
+   DataPlatform --> Sources
+   Persistence --> Storage
+
+   classDef current fill:#EFEFEF,stroke:#5E5E5E,color:#2C2C2C
+   classDef target fill:#E1F5EE,stroke:#0F6E56,color:#085041
+   classDef both fill:#FAEEDA,stroke:#854F0B,color:#633806
+   classDef ext fill:#FFFFFF,stroke:#5E5E5E,color:#2C2C2C
+
+   class Landing,Dashboard,AVG,Clusters,LandingData,MapPlatform,DataPlatform,SettingsStore,SettingsSchema,Persistence target
+   class AppState both
+   class MapEngine,Sources,Storage ext
+
+   style Application fill:none,stroke:#0F6E56,stroke-dasharray:4 3
+   style Pages fill:none,stroke:#0F6E56,stroke-dasharray:4 3
+   style Features fill:none,stroke:#0F6E56,stroke-dasharray:4 3
+   style Platforms fill:none,stroke:#0F6E56,stroke-dasharray:4 3
+   style SharedState fill:none,stroke:#0F6E56,stroke-dasharray:4 3
+   style OwnedState fill:none,stroke:#0F6E56,stroke-dasharray:4 3
+   style External fill:none,stroke:#999,stroke-dasharray:4 3

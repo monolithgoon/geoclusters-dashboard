@@ -1,0 +1,53 @@
+flowchart LR
+   %% Legend: gray = current code, teal = target, amber = current and target
+   %% File: ADR-002 settings-store and persistence contract
+
+   subgraph Browser["Proposed browser settings ownership"]
+      direction TB
+      Controls["Page and feature controls"]
+      Consumers["Page and feature consumers"]
+      Store["state/settings-store.js<br/>single runtime owner"]
+      Schema["state/settings-schema.js<br/>versioned defaults and validation"]
+      Adapter["shared/persistence/settings-persistence.js<br/>load save and reset boundary"]
+      LocalStorage[("Browser localStorage<br/>anonymous durable source")]
+   end
+
+   subgraph Server["Proposed authenticated persistence"]
+      direction TB
+      Route["Settings route"]
+      Auth["Authentication middleware"]
+      Controller["Settings controller"]
+      Service["Settings service"]
+      Record[("Per-user settings record")]
+   end
+
+   subgraph Legacy["Current code to migrate"]
+      direction TB
+      AppState["state/app-state.js<br/>legacy settings snapshots"]
+      SettingsController["AVG settings-controller.js<br/>existing controls adapter"]
+   end
+
+   Controls -. "input updates" .-> Store
+   Store -. "hydrate" .-> Controls
+   Store -. "read or subscribe" .-> Consumers
+   Store -. "validate" .-> Schema
+   Store -. "load save reset" .-> Adapter
+   Adapter -. "anonymous users" .-> LocalStorage
+   Adapter -. "signed-in users" .-> Route
+   Route --> Auth --> Controller --> Service --> Record
+
+   AppState -. "legacy snapshots migrate" .-> Store
+   SettingsController -. "becomes consumer adapter" .-> Store
+
+   classDef current fill:#EFEFEF,stroke:#5E5E5E,color:#2C2C2C
+   classDef target fill:#E1F5EE,stroke:#0F6E56,color:#085041
+   classDef both fill:#FAEEDA,stroke:#854F0B,color:#633806
+   classDef ext fill:#FFFFFF,stroke:#5E5E5E,color:#2C2C2C
+
+   class Controls,Consumers,Store,Schema,Adapter,Route,Auth,Controller,Service target
+   class AppState,SettingsController current
+   class LocalStorage,Record ext
+
+   style Browser fill:none,stroke:#0F6E56,stroke-dasharray:4 3
+   style Server fill:none,stroke:#0F6E56,stroke-dasharray:4 3
+   style Legacy fill:none,stroke:#bbb,stroke-dasharray:2 3

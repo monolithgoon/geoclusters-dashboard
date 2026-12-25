@@ -1,0 +1,71 @@
+flowchart TD
+   %% Legend: amber = action, purple = decision, gray = work, teal = state
+   %% File: ADR-002 settings-store and persistence contract
+
+   subgraph Hydration["1. Hydrate one runtime owner"]
+      Start(["Application startup"])
+      Identity{"Signed-in user?"}
+      Server["Read server record"]
+      Local["Read localStorage"]
+      Defaults["Load versioned schema and defaults"]
+      Validate["Discard invalid or unknown values"]
+      Merge["Merge valid values with defaults"]
+      Store[("Settings store")]
+   end
+
+   subgraph Interaction["2. Controls and consumers"]
+      Controls["Populate controls from store"]
+      Consumers["Page and feature subscribers"]
+      UserChange(["Preference control changes"])
+      Patch["Validate settings patch"]
+      Reset(["Reset to defaults"])
+   end
+
+   subgraph Save["3. Durable save"]
+      Adapter["Call persistence adapter"]
+      SaveIdentity{"Signed-in user?"}
+      ServerSave["Save per-user record"]
+      LocalSave["Save anonymous preference"]
+      Error["Report persistence failure"]
+      Keep["Keep last valid in-memory settings"]
+   end
+
+   %% Hydration
+   Start --> Identity
+   Start --> Defaults --> Validate
+   Identity -->|yes| Server --> Validate
+   Identity -->|no| Local --> Validate
+   Validate --> Merge --> Store
+
+   %% Interaction updates
+   Store --> Controls
+   Store -. "notify subscribers" .-> Consumers
+   UserChange --> Patch --> Store
+   Reset --> Defaults
+   Reset --> Store
+
+   %% Save and error handling
+   Patch --> Adapter
+   Reset --> Adapter
+   Adapter --> SaveIdentity
+   SaveIdentity -->|yes| ServerSave
+   SaveIdentity -->|no| LocalSave
+   ServerSave -. "failure" .-> Error
+   LocalSave -. "failure" .-> Error
+   Error --> Keep --> Store
+
+   classDef work fill:#EFEFEF,stroke:#5E5E5E,color:#2C2C2C
+   classDef action fill:#FAEEDA,stroke:#854F0B,color:#633806
+   classDef decision fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+   classDef state fill:#E1F5EE,stroke:#0F6E56,color:#085041
+   classDef error fill:#FAECE7,stroke:#993C1D,color:#712B13
+
+   class Server,Local,Defaults,Validate,Merge,Controls,Consumers,Patch,Adapter,ServerSave,LocalSave,Keep work
+   class Start,UserChange,Reset action
+   class Identity,SaveIdentity decision
+   class Store state
+   class Error error
+
+   style Hydration fill:none,stroke:#999,stroke-dasharray:4 3
+   style Interaction fill:none,stroke:#999,stroke-dasharray:4 3
+   style Save fill:none,stroke:#999,stroke-dasharray:4 3

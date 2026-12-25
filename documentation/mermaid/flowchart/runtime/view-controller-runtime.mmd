@@ -3,6 +3,8 @@ flowchart TD
     START --> WRAPPED["catchAsync invokes the selected async handler"]
     WRAPPED --> SELECT{"Matched handler"}
 
+    SELECT -->|renderDocsIndex| DOCS_INDEX["Render docs-index without Markdown input"]
+
     SELECT -->|renderFeatureBacklog| FB_READ["Read FEATURE_BACKLOG.md"]
     FB_READ --> FB_NORMALIZE["Remove manual anchor tags"]
     FB_NORMALIZE --> FB_PROGRESS["addSummaryProgress: count checklist criteria and add table placeholders"]
@@ -22,11 +24,21 @@ flowchart TD
     ADR_NAV --> ADR_MARK["marked.parse with decisionsRenderer"]
     ADR_MARK --> ADR_VIEW["Render decisions with decisions and decisionsHtml"]
 
-    SELECT -->|renderReadme| RM_READ["Read README_GEN.md"]
+    SELECT -->|renderReadme| RM_READ["Read README.md"]
     RM_READ --> RM_MARKERS["Remove README diagram markers"]
     RM_MARKERS --> RM_TOC["Build section navigation from headings"]
     RM_TOC --> RM_MARK["marked.parse with readmeRenderer"]
     RM_MARK --> RM_VIEW["Render readme with sections and readmeHtml"]
+
+    SELECT -->|renderGitCheatSheet| GIT_READ["Read git-cheatsheet.md"]
+    GIT_READ --> GIT_TOC["Build heading navigation"]
+    GIT_TOC --> GIT_MARK["marked.parse with readmeRenderer"]
+    GIT_MARK --> GIT_VIEW["Render git with sections and guide HTML"]
+
+    SELECT -->|renderDiagramsIndex| GUIDE_READ["Read documentation/DIAGRAMS.md"]
+    GUIDE_READ --> GUIDE_NAV["Build section navigation with unique heading IDs"]
+    GUIDE_NAV --> GUIDE_MARK["marked.parse with safe diagram-guide renderer"]
+    GUIDE_MARK --> GUIDE_VIEW["Render diagrams-index with guide HTML"]
 
     SELECT -->|renderDiagrams| DG_READ["Promise.all reads runtime overview, runtime detail and architecture files"]
     DG_READ --> DG_VIEW["Render diagrams with component descriptions and source"]

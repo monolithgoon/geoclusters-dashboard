@@ -1,0 +1,38 @@
+flowchart TD
+   %% Legend: amber = action, purple = decision, gray = work, teal = state
+   %% File: ADR-003 target server boundaries
+
+   subgraph Request["1. Proposed HTTP request boundary"]
+      Start(["HTTP request"])
+      Route["Explicit route module"]
+      Protected{"Authentication required?"}
+      Auth["Authentication middleware"]
+      Controller["Domain controller"]
+      Service["Data or domain service"]
+      Source[("Owned data source")]
+      Response["Controller shapes response"]
+      Error["Global error middleware"]
+   end
+
+   Start --> Route --> Protected
+   Protected -->|yes| Auth --> Controller
+   Protected -->|no| Controller
+   Controller --> Service --> Source
+   Source --> Service --> Response
+   Route -. "route or handler failure" .-> Error
+   Auth -. "authentication failure" .-> Error
+   Service -. "operation failure" .-> Error
+
+   classDef work fill:#EFEFEF,stroke:#5E5E5E,color:#2C2C2C
+   classDef action fill:#FAEEDA,stroke:#854F0B,color:#633806
+   classDef decision fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+   classDef state fill:#E1F5EE,stroke:#0F6E56,color:#085041
+   classDef error fill:#FAECE7,stroke:#993C1D,color:#712B13
+
+   class Route,Auth,Controller,Service,Response work
+   class Start action
+   class Protected decision
+   class Source state
+   class Error error
+
+   style Request fill:none,stroke:#0F6E56,stroke-dasharray:4 3

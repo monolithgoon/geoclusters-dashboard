@@ -3,6 +3,9 @@ flowchart TD
     START --> WRAP["catchAsync wraps the selected view handler"]
     WRAP --> ROUTE{"Which view handler matched?"}
 
+    ROUTE -->|Documentation index| DOCS_INDEX["Render documentation link index"]
+    DOCS_INDEX --> DOCS_INDEX_VIEW["Render docs-index"]
+
     ROUTE -->|Feature backlog| FEATURE["Read and enrich backlog Markdown"]
     FEATURE --> FEATURE_VIEW["Render feature-backlog"]
 
@@ -12,8 +15,14 @@ flowchart TD
     ROUTE -->|Architecture decisions| DECISIONS["Read decisions.md and build ADR navigation"]
     DECISIONS --> DECISIONS_VIEW["Render decisions"]
 
-    ROUTE -->|Generated README| README["Read README_GEN.md and build section navigation"]
+    ROUTE -->|Project README| README["Read README.md and build section navigation"]
     README --> README_VIEW["Render readme"]
+
+    ROUTE -->|Git cheat sheet| GIT["Read Git guide and build section navigation"]
+    GIT --> GIT_VIEW["Render git"]
+
+    ROUTE -->|Diagram guide| GUIDE["Read documentation/DIAGRAMS.md and build section navigation"]
+    GUIDE --> GUIDE_VIEW["Render diagrams-index"]
 
     ROUTE -->|Diagrams| DIAGRAMS["Read component Mermaid files in parallel"]
     DIAGRAMS --> DIAGRAMS_VIEW["Render diagrams"]

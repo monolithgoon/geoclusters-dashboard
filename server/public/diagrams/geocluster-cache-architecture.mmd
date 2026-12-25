@@ -1,0 +1,53 @@
+flowchart LR
+   %% Legend: gray = current code, teal = target, amber = current and target
+   %% File: server/workers/cache-geoclusters-api-data.js
+
+   subgraph Backend["Current Express backend"]
+      direction TB
+      Startup["server.js<br/>connect DB then start listener"]
+      Express["express.js<br/>mount route modules"]
+      ViewRoutes["view-routes.js<br/>page request wiring"]
+      GeoRoutes["geojson-routes.js<br/>local data endpoints"]
+      WebhookRoutes["webhook-routes.js<br/>cache refresh endpoint"]
+      ViewController["view-controller.js<br/>render page data"]
+      DataController["data-controller.js<br/>read files and aggregate"]
+      WebhookController["webhook-controller.js<br/>invoke cache worker"]
+      Worker["cache-geoclusters-api-data.js<br/>fetch normalize and write"]
+   end
+
+   subgraph Data["Current cache ownership"]
+      direction TB
+      Upstream["External geoclusters API"]
+      Files[("server/localdata JSON files")]
+      Locals[("Express application locals")]
+      Pug["Landing and dashboard Pug"]
+      GeoJSON["GeoJSON JSON responses"]
+   end
+
+   Startup --> Worker
+   Startup --> Express
+   Express --> ViewRoutes
+   Express --> GeoRoutes
+   Express --> WebhookRoutes
+   ViewRoutes --> DataController
+   ViewRoutes --> ViewController
+   GeoRoutes --> DataController
+   WebhookRoutes --> WebhookController --> Worker
+   Worker --> Upstream
+   Worker --> Files
+   DataController --> Files
+   DataController --> Locals
+   ViewController --> Locals
+   ViewController --> Pug
+   DataController --> GeoJSON
+
+   classDef current fill:#EFEFEF,stroke:#5E5E5E,color:#2C2C2C
+   classDef target fill:#E1F5EE,stroke:#0F6E56,color:#085041
+   classDef both fill:#FAEEDA,stroke:#854F0B,color:#633806
+   classDef ext fill:#FFFFFF,stroke:#5E5E5E,color:#2C2C2C
+
+   class Startup,Express,ViewRoutes,GeoRoutes,WebhookRoutes,ViewController,DataController,WebhookController,Worker current
+   class Upstream,Files,Locals,Pug,GeoJSON ext
+
+   style Backend fill:none,stroke:#999,stroke-dasharray:4 3
+   style Data fill:none,stroke:#999,stroke-dasharray:4 3

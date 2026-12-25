@@ -151,6 +151,7 @@ The settings store is the sole runtime owner for shared persisted preferences; t
 
 - [LANDING-001 — Full-featured Mapbox landing map and page/feature boundaries](/docs/feature-backlog.html#landing-001)
 - [AVG-041 — AVG map migration to Mapbox GL JS](/docs/feature-backlog.html#avg-041)
+- [Proposed frontend ownership and data-platform diagrams](/docs/diagrams/frontend.html#frontend-target-boundaries)
 - [ADR-002 — Application settings state and persistence](#adr-002)
 - [ADR-003 — Server controller and HTTP-boundary organization](#adr-003)
 - [ADR-004 — Frontend documentation and meta-tooling boundaries](#adr-004)
@@ -206,6 +207,8 @@ flowchart TD
    SaveIdentity -->|No| SaveBrowser["Save to localStorage"]
    SaveAdapter -. "On persistence failure" .-> Error["Surface error; retain last valid in-memory settings"]
 ```
+
+Expanded settings runtime and ownership views are available in the [proposed frontend diagrams](/docs/diagrams/frontend.html#settings-store); the backend controller/service view is in [proposed backend diagrams](/docs/diagrams/backend.html#server-target-boundaries). These are companion views; this ADR remains authoritative for settings behavior and persistence precedence.
 
 ### Settings-focused directory structure
 
@@ -269,6 +272,8 @@ The goal is to make ownership and testing boundaries clearer without creating a 
 5. **Keep generic CRUD construction shared.** The handler factory is not a user-domain controller; it belongs in a clearly named shared controller-support module.
 6. **Preserve explicit route wiring.** Route modules continue to import the handlers they use. Do not add a catch-all barrel that obscures dependencies.
 7. **Treat this as a target map, not a file-creation checklist.** Create or move modules as part of scoped work; small, cohesive controllers may remain single-file modules.
+
+The proposed request and controller/service boundary is visualized in the [backend diagrams](/docs/diagrams/backend.html#server-target-boundaries); this ADR remains the authority for server ownership.
 
 ### Target directory structure
 

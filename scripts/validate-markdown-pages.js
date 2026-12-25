@@ -31,6 +31,7 @@ if (instruction) {
 }
 
 read(".github/skills/markdown-html-consistency/SKILL.md");
+read("documentation/DIAGRAMS.md");
 
 const copyUtility = read("server/public/src/__js/shared/utils/ui/markdown-code-copy.js");
 if (copyUtility) {
@@ -86,6 +87,7 @@ requireContains(
 
 const markdownViews = [
 	["server/views/readme.pug", "server/public/src/__css/entrypoints/readme.css", "server/public/src/__js/features/readme.js"],
+	["server/views/diagrams-index.pug", "server/public/src/__css/entrypoints/readme.css", "server/public/src/__js/features/readme.js"],
 	["server/views/git.pug", "server/public/src/__css/entrypoints/git-cheatsheet.css", "server/public/src/__js/features/readme.js"],
 	["server/views/decisions.pug", "server/public/src/__css/entrypoints/decisions.css", "server/public/src/__js/features/readme.js"],
 	["server/views/diagrams.pug", "server/public/src/__css/entrypoints/diagrams.css", "server/public/src/__js/features/readme.js"],
@@ -132,6 +134,19 @@ requireContains(
 );
 requireContains(
 	"server/routes/view-routes.js",
+	/\["\/docs\/diagrams",\s*"\/docs\/diagrams\.html"\]/,
+	"diagram guide route aliases are missing.",
+);
+const expressSource = read("server/express.js");
+if (expressSource) {
+	const legacyDiagramsRedirect = expressSource.indexOf('EXPRESS_SERVER.get("/diagrams"');
+	const staticMiddleware = expressSource.indexOf("EXPRESS_SERVER.use(express.static");
+	if (legacyDiagramsRedirect < 0 || staticMiddleware < 0 || legacyDiagramsRedirect > staticMiddleware) {
+		errors.push("server/express.js: legacy /diagrams redirect must run before static files.");
+	}
+}
+requireContains(
+	"server/routes/view-routes.js",
 	/router\.get\("\/readme",/,
 	"README route is missing.",
 );
@@ -149,6 +164,21 @@ requireContains(
 	"server/controllers/view-controller.js",
 	/git-cheatsheet\.md/,
 	"Git cheat sheet Markdown source is not being read.",
+);
+requireContains(
+	"server/controllers/view-controller.js",
+	/renderDiagramsIndex/,
+	"DIAGRAMS.md guide renderer is missing.",
+);
+requireContains(
+	"server/controllers/view-controller.js",
+	/DIAGRAMS\.md/,
+	"diagram guide Markdown source is not being read.",
+);
+requireContains(
+	"server/controllers/view-controller.js",
+	/path\.resolve\(__dirname,\s*"\.\.",\s*"\.\.",\s*"documentation",\s*"DIAGRAMS\.md"\)/,
+	"diagram guide Markdown source is not being read from documentation/.",
 );
 requireContains(
 	"server/controllers/view-controller.js",

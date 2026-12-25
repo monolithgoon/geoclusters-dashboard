@@ -1,0 +1,54 @@
+flowchart TD
+   %% Legend: amber = action, purple = decision, gray = work, teal = state
+   %% File: ADR-002 and ADR-003 target server boundaries
+
+   subgraph Preference["1. Proposed settings persistence request"]
+      Client(["Signed-in browser settings store"])
+      Route["Explicit settings route"]
+      Auth{"User authenticated?"}
+      Controller["Settings HTTP controller"]
+      Service["Settings persistence service"]
+      Record[("Per-user settings record")]
+      Result["Return persisted result"]
+      Failure["Forward persistence error"]
+   end
+
+   subgraph Anonymous["2. Anonymous preference handling"]
+      AnonymousClient(["Anonymous browser"])
+      LocalStorage[("Browser localStorage")]
+      NoRequest["No server request"]
+   end
+
+   subgraph Error["3. Server error boundary"]
+      GlobalError["Global error middleware"]
+      ErrorResponse["Standard error response"]
+   end
+
+   %% Authenticated request
+   Client --> Route --> Auth
+   Auth -->|yes| Controller --> Service --> Record
+   Record --> Service --> Result --> Client
+   Auth -->|no| Failure
+   Route -. "request failure" .-> Failure
+   Service -. "read or write failure" .-> Failure
+   Failure --> GlobalError --> ErrorResponse --> Client
+
+   %% Anonymous request remains local
+   AnonymousClient --> LocalStorage
+   AnonymousClient --> NoRequest
+
+   classDef work fill:#EFEFEF,stroke:#5E5E5E,color:#2C2C2C
+   classDef action fill:#FAEEDA,stroke:#854F0B,color:#633806
+   classDef decision fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+   classDef state fill:#E1F5EE,stroke:#0F6E56,color:#085041
+   classDef error fill:#FAECE7,stroke:#993C1D,color:#712B13
+
+   class Route,Controller,Service,Result,NoRequest work
+   class Client,AnonymousClient action
+   class Auth decision
+   class Record,LocalStorage state
+   class Failure,GlobalError,ErrorResponse error
+
+   style Preference fill:none,stroke:#0F6E56,stroke-dasharray:4 3
+   style Anonymous fill:none,stroke:#0F6E56,stroke-dasharray:4 3
+   style Error fill:none,stroke:#0F6E56,stroke-dasharray:4 3

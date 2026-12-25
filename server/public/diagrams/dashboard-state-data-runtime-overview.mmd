@@ -1,0 +1,64 @@
+flowchart TD
+   %% Legend: amber = action, purple = decision, gray = work, teal = state
+   %% File: server/public/src/__js/app.js and state/app-state.js
+
+   subgraph Boot["1. Dashboard startup"]
+      Ready(["DOMContentLoaded"])
+      ReadSettings["Read settings controls"]
+      SaveDefaults["Save default settings snapshot"]
+      ReadDataset["Read server-embedded clusters"]
+      CacheClusters["Cache clusters in APP_STATE"]
+      RenderClusters["Render clusters on basemap"]
+      FetchBounds["Request admin-boundary GeoJSON"]
+      CacheBounds["Cache and render boundaries"]
+      StartPolling["Start timed cluster polling"]
+   end
+
+   subgraph Settings["2. Current settings behavior"]
+      Controls["Settings controls"]
+      PollSettings["Read controls on demand"]
+      ResetSettings["Reset controls to HTML defaults"]
+      StateSettings[("Legacy settings snapshots")]
+   end
+
+   subgraph Data["3. Current client data state"]
+      StateCache[("APP_STATE collections")]
+      RenderedGeoJSON[("Rendered GeoJSON references")]
+      RemoteAPI["External geoclusters API"]
+      Merge["Attempt cacheNewClusters merge"]
+      MergeError["Undefined collectionName aborts refresh"]
+      LocalAPI["Dashboard GeoJSON API"]
+      Map["Leaflet and Mapbox renderers"]
+   end
+
+   %% Startup
+   Ready --> ReadSettings --> SaveDefaults --> StateSettings
+   Ready --> ReadDataset --> CacheClusters --> StateCache
+   CacheClusters --> RenderClusters --> Map
+   Ready --> FetchBounds --> LocalAPI
+   LocalAPI --> CacheBounds --> StateCache
+   CacheBounds --> Map
+   Ready --> StartPolling
+
+   %% Current settings reads and reset
+   Controls -. "initial values" .-> ReadSettings
+   Controls -. "read when handlers run" .-> PollSettings
+   PollSettings -. "settings values" .-> Map
+   ResetSettings -. "restore defaultChecked/defaultValue" .-> Controls
+
+   %% Client-side caches
+   CacheClusters -. "save rendered data" .-> RenderedGeoJSON
+   StartPolling -. "metadata and cluster requests" .-> RemoteAPI
+   RemoteAPI -. "new cluster data" .-> Merge --> MergeError
+   StateCache -. "read cached collections" .-> Map
+
+   classDef work fill:#EFEFEF,stroke:#5E5E5E,color:#2C2C2C
+   classDef action fill:#FAEEDA,stroke:#854F0B,color:#633806
+   classDef decision fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+   classDef state fill:#E1F5EE,stroke:#0F6E56,color:#085041
+   classDef error fill:#FAECE7,stroke:#993C1D,color:#712B13
+
+   class ReadSettings,SaveDefaults,ReadDataset,CacheClusters,RenderClusters,FetchBounds,CacheBounds,StartPolling,PollSettings,ResetSettings,RemoteAPI,Merge,LocalAPI,Map work
+   class Ready action
+   class Controls,StateSettings,StateCache,RenderedGeoJSON state
+   class MergeError error

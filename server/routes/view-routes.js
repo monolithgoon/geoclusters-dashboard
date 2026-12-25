@@ -28,6 +28,10 @@ router.get(["/docs/git", "/docs/git.html"], viewsController.renderGitCheatSheet)
 router.get("/readme", viewsController.renderReadme);
 router.get(["/docs/decisions", "/docs/decisions.html"], viewsController.renderDecisions);
 router.get(
+	["/docs/diagrams", "/docs/diagrams.html"],
+	viewsController.renderDiagramsIndex
+);
+router.get(
 	[
 		"/docs/diagrams/:diagramGroup(frontend|backend)",
 		"/docs/diagrams/:diagramGroup(frontend|backend).html",
@@ -65,10 +69,6 @@ router.get(
 router.get(
 	["/decisions", "/docs/decisions", "/docs/decisions.html"],
 	(_req, res) => res.redirect(301, "/docs/decisions")
-);
-router.get(
-	["/diagrams", "/docs/diagrams", "/docs/diagrams.html"],
-	(_req, res) => res.redirect(302, "/docs/diagrams/frontend.html")
 );
 	
 	// affixes the currently logged-in user to res.locals

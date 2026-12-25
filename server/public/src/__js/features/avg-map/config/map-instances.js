@@ -161,9 +161,9 @@ CLUSTER_PLOTS_MAP.addControl(
             {
                key: "satellite",
                label: "Satellite",
-               styleURL: "mapbox://styles/mapbox/standard-satellite",
+               // styleURL: "mapbox://styles/mapbox/standard-satellite",
                // styleURL: "mapbox://styles/monolithgoon/cqqvacxqaxkytxxlop1hyoue4",
-               // styleURL: "mapbox://styles/mapbox/navigation-satellite",
+               styleURL: "mapbox://styles/mapbox/navigation-satellite",
                showRoadsAndTransit: true,
             },
             {

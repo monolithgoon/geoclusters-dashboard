@@ -1,0 +1,74 @@
+flowchart TD
+   %% Legend: amber = action, purple = decision, gray = work, teal = state
+   %% File: server/server.js and server/controllers/data-controller.js
+
+   subgraph Startup["1. Startup refresh"]
+      Start(["Start server"])
+      Connect["Connect to MongoDB"]
+      Listen["Start Express listener"]
+      CacheWorker["Run external-data cache worker"]
+      Fetch["Fetch geocluster API collections"]
+      Normalize["Flatten and validate GeoJSON"]
+      Persist["Write normalized JSON files"]
+      Disk[("server/localdata")]
+   end
+
+   subgraph PageRequest["2. Landing and dashboard requests"]
+      Request(["GET / or /dashboard"])
+      Route["Run route middleware"]
+      ReadCache["Read configured cached files"]
+      Calculate["Calculate counts and regional summary"]
+      Locals[("req.app.locals and res.locals")]
+      Page["Render Pug page"]
+      Embedded["Embed dashboard cluster dataset"]
+   end
+
+   subgraph GeoJSONRequest["3. GeoJSON requests"]
+      Browser(["Browser requests /api/v1/geojson"])
+      GeoRoute["Select GeoJSON controller"]
+      ReadLocal["Read local files or directory"]
+      Json["Return success JSON"]
+   end
+
+   subgraph RefreshRequest["4. Webhook refresh"]
+      Post(["POST /api/v1/webhook"])
+      Webhook["Invoke cacheNewData"]
+      WorkerAgain["Run cache worker"]
+   end
+
+   subgraph Sources["External source"]
+      Api["Geoclusters API"]
+   end
+
+   %% Startup refresh path
+   Start --> Connect --> Listen
+   Listen --> CacheWorker --> Fetch --> Api
+   Fetch --> Normalize --> Persist --> Disk
+
+   %% Page delivery path
+   Request --> Route --> ReadCache
+   ReadCache --> Disk
+   ReadCache --> Calculate --> Locals --> Page
+   Page --> Embedded
+
+   %% On-demand static GeoJSON path
+   Browser --> GeoRoute --> ReadLocal --> Disk
+   ReadLocal --> Json
+
+   %% Webhook refresh path
+   Post --> Webhook --> WorkerAgain --> Fetch
+
+   classDef work fill:#EFEFEF,stroke:#5E5E5E,color:#2C2C2C
+   classDef action fill:#FAEEDA,stroke:#854F0B,color:#633806
+   classDef decision fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+   classDef state fill:#E1F5EE,stroke:#0F6E56,color:#085041
+   classDef error fill:#FAECE7,stroke:#993C1D,color:#712B13
+
+   class Connect,Listen,CacheWorker,Fetch,Normalize,Persist,Route,ReadCache,Calculate,Page,Embedded,GeoRoute,ReadLocal,Json,Webhook,WorkerAgain,Api work
+   class Start,Request,Browser,Post action
+   class Disk,Locals state
+
+   style Startup fill:none,stroke:#999,stroke-dasharray:4 3
+   style PageRequest fill:none,stroke:#999,stroke-dasharray:4 3
+   style GeoJSONRequest fill:none,stroke:#999,stroke-dasharray:4 3
+   style RefreshRequest fill:none,stroke:#999,stroke-dasharray:4 3

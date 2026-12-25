@@ -1,0 +1,65 @@
+flowchart LR
+   %% Legend: gray = current code, teal = target, amber = current and target
+   %% File: server/public/src/__js/state/app-state.js
+
+   subgraph Browser["Current browser application"]
+      direction TB
+
+      subgraph Entry["Dashboard entry"]
+         App["app.js<br/>startup and data orchestration"]
+         Settings["settings-controller.js<br/>poll and reset controls"]
+         Defaults["default-app-settings.js<br/>immutable defaults"]
+         Dom["Dashboard settings controls"]
+      end
+
+      subgraph State["Current shared state"]
+         AppState["app-state.js<br/>legacy settings snapshots and caches"]
+         Collections["Cached API collections<br/>GeoJSON and cluster payloads"]
+         Rendered["Rendered GeoJSON history<br/>and latest reference"]
+      end
+
+      subgraph Feature["AVG feature"]
+         Poller["parcelized-clusters-controller.js<br/>poll metadata and fetch gaps"]
+         Maps["map-controller.js<br/>render map data"]
+         DomController["dom-controller.js<br/>read settings and update UI"]
+      end
+   end
+
+   subgraph Sources["Current external and server sources"]
+      direction TB
+      PageData["Server-rendered cluster dataset"]
+      Api["External geoclusters API"]
+      GeoJSONApi["This app's GeoJSON API"]
+   end
+
+   App --> Settings
+   App --> AppState
+   App --> Poller
+   App --> Maps
+   App --> PageData
+   App --> GeoJSONApi
+   Settings --> Dom
+   Settings -. "read live values" .-> DomController
+   Defaults -. "default values" .-> Dom
+   Poller --> Api
+   Poller -. "attempt cache updates" .-> AppState
+   GeoJSONApi --> AppState
+   PageData --> AppState
+   AppState --> Collections
+   AppState --> Rendered
+   Collections -. "consumed data" .-> Maps
+   DomController -. "settings read at interaction time" .-> Settings
+
+   classDef current fill:#EFEFEF,stroke:#5E5E5E,color:#2C2C2C
+   classDef target fill:#E1F5EE,stroke:#0F6E56,color:#085041
+   classDef both fill:#FAEEDA,stroke:#854F0B,color:#633806
+   classDef ext fill:#FFFFFF,stroke:#5E5E5E,color:#2C2C2C
+
+   class App,Settings,Defaults,Dom,AppState,Collections,Rendered,Poller,Maps,DomController current
+   class PageData,Api,GeoJSONApi ext
+
+   style Browser fill:none,stroke:#999,stroke-dasharray:4 3
+   style Entry fill:none,stroke:#bbb,stroke-dasharray:2 3
+   style State fill:none,stroke:#bbb,stroke-dasharray:2 3
+   style Feature fill:none,stroke:#bbb,stroke-dasharray:2 3
+   style Sources fill:none,stroke:#999,stroke-dasharray:4 3

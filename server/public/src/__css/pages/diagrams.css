@@ -62,12 +62,80 @@
 	color: #59636f;
 }
 
+.diagrams-status-group {
+	scroll-margin-top: 5rem;
+}
+
+.diagrams-status-group + .diagrams-status-group {
+	margin-top: 2.5rem;
+	padding-top: 1.5rem;
+	border-top: 2px solid #d5dbe2;
+}
+
+.diagrams-status-description {
+	max-width: 72ch;
+	margin: 0 0 1.25rem;
+	color: #59636f;
+	font-size: 0.88rem;
+	line-height: 1.55;
+}
+
 .diagrams-component {
 	scroll-margin-top: 5rem;
 }
 
 .diagrams-component + .diagrams-component {
 	margin-top: 2rem;
+}
+
+.diagrams-component-heading {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.55rem;
+}
+
+.diagrams-component-heading h3 {
+	margin: 0;
+}
+
+.diagrams-status-badge {
+	padding: 0.15rem 0.45rem;
+	border: 1px solid #aeb8c2;
+	border-radius: 999px;
+	color: #48525d;
+	font-size: 0.68rem;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.diagrams-status-badge.is-proposed {
+	border-color: #0f6e56;
+	background: #e1f5ee;
+	color: #085041;
+}
+
+.diagrams-nav-group {
+	font-weight: 700;
+}
+
+.diagrams-nav-component {
+	padding-left: 1.25rem !important;
+	font-size: 0.82rem;
+}
+
+.diagrams-authority {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem 0.7rem;
+	margin: 0 0 0.8rem;
+	color: #59636f;
+	font-size: 0.78rem;
+}
+
+.diagrams-authority a {
+	color: #155c9c;
+	text-decoration: underline;
 }
 
 .diagrams-source-breadcrumb {
@@ -97,10 +165,12 @@
 	content: none;
 }
 
-.diagrams-source-breadcrumb li + li::before {
+.diagrams-content .diagrams-source-breadcrumb ol > li + li::before {
+	position: static;
 	content: "/";
 	margin-right: 0.25rem;
-	color: #9aa3ad;
+	color: #65707d;
+	font-variant: normal;
 }
 
 .diagrams-source-breadcrumb a {
@@ -110,11 +180,15 @@
 
 .diagrams-source-breadcrumb code {
 	padding: 0.1rem 0.25rem;
-	border-radius: 3px;
-	background: #f1f3f5;
-	color: inherit;
+	border-radius: 4px;
+	background: #d1d8e3;
+	color: #365f91;
 	font-family: "Roboto Mono", Consolas, monospace;
 	font-size: inherit;
+}
+
+.diagrams-source-breadcrumb .diagrams-source-file {
+	font-weight: 700;
 }
 
 .diagrams-section-description {
@@ -167,7 +241,7 @@
 	resize: none;
 }
 
-.diagrams-panel h3 {
+.diagrams-panel h4 {
 	margin: 0 0 0.45rem;
 	font-size: 1rem;
 }
