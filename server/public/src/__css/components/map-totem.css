@@ -1,0 +1,150 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&display=swap");
+
+.map-totem {
+	width: 0;
+	height: 0;
+	pointer-events: none;
+	user-select: none;
+}
+
+.totem-visual {
+	position: relative;
+	width: 0;
+	height: 0;
+	transform: scale(var(--totem-scale, 1));
+	font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+.totem-base {
+	position: absolute;
+	top: 0;
+	left: 0;
+	overflow: visible;
+}
+
+.totem-shadow { fill: rgba(0, 0, 0, 0.18); }
+.totem-side-light { fill: #0b6b4f; }
+.totem-side-dark { fill: #043527; }
+.totem-top { fill: #10946b; stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+.totem-inset { fill: #f2b21b; }
+
+.totem-mast {
+	position: absolute;
+	left: -2px;
+	width: 4px;
+	background: linear-gradient(90deg, #52635d 50%, #0f231d 50%);
+}
+
+.totem-flag {
+	position: absolute;
+	top: 38px;
+	left: 4px;
+	filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.3));
+}
+
+.totem-cloth {
+	width: max-content;
+	padding: 8px 30px 8px 12px;
+	background: #064e3b;
+	border-bottom: 4px solid #f2b21b;
+	color: #fff;
+	clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 50%, 100% 100%, 0 100%);
+}
+
+.totem-name {
+	font-size: 34px;
+	font-weight: 800;
+	line-height: 0.95;
+	text-transform: uppercase;
+}
+
+.totem-stats {
+	display: flex;
+	gap: 12px;
+	margin-top: 6px;
+}
+
+.totem-stat strong {
+	display: block;
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 1;
+}
+
+.totem-stat span,
+.totem-crop {
+	font-size: 11px;
+	font-weight: 500;
+	color: #b7d9cc;
+}
+
+.totem-crop {
+	margin-top: 4px;
+	color: #f2b21b;
+}
+
+.totem-arrow { fill: #fff; stroke: #0f231d; stroke-width: 1.2; stroke-linejoin: round; }
+.totem-arrow.totem-north { fill: #f2b21b; }
+
+.totem-letter {
+	font-size: 12px;
+	font-weight: 800;
+	text-anchor: middle;
+	dominant-baseline: central;
+	fill: #0f231d;
+	stroke: #fff;
+	stroke-width: 3;
+	paint-order: stroke;
+}
+
+/* Paper: white flag, dark type, gold hoist edge */
+[data-variant="paper"] .totem-cloth { background: #fff; color: #0f231d; border: 0; border-left: 6px solid #f2b21b; clip-path: none; padding-right: 14px; }
+[data-variant="paper"] .totem-stat span { color: #52635d; }
+[data-variant="paper"] .totem-crop { color: #064e3b; }
+
+/* Name: the state only */
+[data-variant="name"] .totem-stats,
+[data-variant="name"] .totem-crop { display: none; }
+[data-variant="name"] .totem-cloth { padding: 8px 32px 7px 12px; }
+
+/* Outline: framed white flag with a solid name bar */
+[data-variant="outline"] .totem-cloth { padding: 0 0 6px; background: #fff; color: #0f231d; border: 2px solid #0f231d; clip-path: none; }
+[data-variant="outline"] .totem-name { padding: 4px 10px; background: #0f231d; color: #fff; font-size: 28px; }
+[data-variant="outline"] .totem-stats,
+[data-variant="outline"] .totem-crop { padding: 0 10px; }
+[data-variant="outline"] .totem-stat span { color: #52635d; }
+[data-variant="outline"] .totem-crop { color: #064e3b; }
+
+/* Pennant: long triangle, name only */
+[data-variant="pennant"] .totem-stats,
+[data-variant="pennant"] .totem-crop { display: none; }
+[data-variant="pennant"] .totem-cloth { display: flex; align-items: center; width: 160px; height: 76px; box-sizing: border-box; padding: 0 0 0 10px; border: 0; background: #f2b21b; color: #0f231d; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+[data-variant="pennant"] .totem-name { font-size: 30px; }
+
+/* Hanging: banner centred under a crossbar */
+[data-variant="hanging"] .totem-flag { left: 2px; transform: translateX(-50%); }
+[data-variant="hanging"] .totem-cloth { width: 108px; padding: 8px 0 22px; border: 0; border-top: 5px solid #f2b21b; text-align: center; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 16px), 0 100%); }
+[data-variant="hanging"] .totem-stats { flex-direction: column; gap: 4px; }
+
+/* Figure: one large number leads */
+[data-variant="figure"] .totem-cloth { display: flex; flex-direction: column; border: 0; background: #0f231d; clip-path: none; padding: 6px 14px 8px; }
+[data-variant="figure"] .totem-name { order: 2; font-size: 17px; color: #f2b21b; }
+[data-variant="figure"] .totem-stats { margin: 0; }
+[data-variant="figure"] .totem-stat:not(:first-child),
+[data-variant="figure"] .totem-crop { display: none; }
+[data-variant="figure"] .totem-stat strong { font-size: 46px; font-weight: 800; }
+[data-variant="figure"] .totem-stat span { font-size: 13px; }
+
+/* Bare: no cloth, type hangs straight off the pole */
+[data-variant="bare"] .totem-flag { filter: none; }
+[data-variant="bare"] .totem-cloth { padding: 0 8px; border: 0; background: none; color: #0f231d; clip-path: none; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+[data-variant="bare"] .totem-name { font-size: 40px; padding-bottom: 3px; border-bottom: 5px solid #0f231d; }
+[data-variant="bare"] .totem-stat span,
+[data-variant="bare"] .totem-crop { color: #064e3b; }
+
+/* Figure, compact: number and label share one line */
+[data-variant="figure"] .totem-cloth { padding: 3px 10px 5px; }
+[data-variant="figure"] .totem-stat { display: flex; align-items: baseline; gap: 4px; }
+[data-variant="figure"] .totem-stat strong { font-size: 30px; }
+[data-variant="figure"] .totem-stat span { font-size: 11px; }
+[data-variant="figure"] .totem-name { font-size: 13px; line-height: 1; }

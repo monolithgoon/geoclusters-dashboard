@@ -91,6 +91,7 @@ CLUSTER_PLOTS_MAP.addControl(
    },
    "top-right",
 );
+
 CLUSTER_PLOTS_MAP.addControl(
    new mapboxgl.ScaleControl({ maxWidth: 120, unit: "metric" }),
    "bottom-right",
@@ -162,8 +163,9 @@ CLUSTER_PLOTS_MAP.addControl(
                key: "satellite",
                label: "Satellite",
                // styleURL: "mapbox://styles/mapbox/standard-satellite",
-               // styleURL: "mapbox://styles/monolithgoon/cqqvacxqaxkytxxlop1hyoue4",
-               styleURL: "mapbox://styles/mapbox/navigation-satellite",
+               // styleURL: "mapbox://styles/mapbox/navigation-satellite",
+               // styleURL: "mapbox://styles/monolithgoon/cqqvacxqaxkytxxlop1hyoue4", // custom satellite style
+               styleURL: "mapbox://styles/monolithgoon/c2zgmogk90ob9v7nfjdigu76d", // custom monochrome style with roads and waterways
                showRoadsAndTransit: true,
             },
             {

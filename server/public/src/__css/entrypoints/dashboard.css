@@ -8,6 +8,7 @@
 @import url("../layout/dashboard-header/dashboard-header.css");
 @import url("../layout/dashboard-right-pane/dashboard-right-pane.css");
 @import url("../components/map-overlays.css");
+@import url("../components/map-totem.css");
 @import url("../components/range-input.css");
 @import url("../layout/dashboard-settings/dashboard-settings.css");
 @import url("../layout/dashboard-grid/dashboard-grid.css");
