@@ -4,12 +4,14 @@
 
 section.left-pane-container {
    grid-area: left-pane;
+   align-self: stretch;
    box-sizing: border-box;
+   display: flex;
+   flex-direction: column;
+   overflow: hidden;
    min-width: 0;
    margin: 0;
    margin-right: 10px;
-
-   max-height: 95vh;
 
    border: 1px solid grey;
 
@@ -31,18 +33,17 @@ section.left-pane-container a:hover {
 
 .left-pane-content {
    box-sizing: border-box;
+   flex: 1;
    width: 100%;
    min-width: 0;
-   height: 100%;
+   min-height: 0;
    display: grid;
    grid-template-columns: minmax(0, 1fr);
-   grid-template-rows: auto calc(100vh - 75px);
-   grid-template-rows: 35px calc(100vh - 75px);
+   grid-template-rows: 35px minmax(0, 1fr);
    grid-template-areas:
       'left-pane-s1'
       'left-pane-s2';
    font-size: var(--font-size-small);
-   max-height: 100%;
 }
 
 .left-pane-content .search-wrapper {
@@ -101,6 +102,7 @@ section.left-pane-container a:hover {
    box-sizing: border-box;
    width: 100%;
    min-width: 0;
+   min-height: 0;
    grid-area: left-pane-s2;
    display: grid;
    grid-template-columns: minmax(0, 1fr);
@@ -112,6 +114,7 @@ section.left-pane-container a:hover {
 .cluster-results-body {
    position: relative;
    min-width: 0;
+   min-height: 0;
 }
 
 .cluster-filter-overlay {

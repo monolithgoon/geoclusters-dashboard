@@ -29,6 +29,7 @@ section.right-pane-container {
    grid-template-rows: 1fr;
    font-size: 0.6rem;
    height: 100%;
+   min-height: 0;
    z-index: var(--z-index-500);
 }
 

@@ -6,7 +6,7 @@ This is a work register, not the canonical home for architecture decisions. See 
 
 Use [the issue backlog](/docs/issue-backlog.html) for broken behavior and implementation defects, and the [frontend diagrams](/docs/diagrams/frontend.html) when tracing dashboard UI or mapping behavior.
 
-**Last reviewed:** 2026-12-18
+**Last reviewed:** 2026-12-26
 
 **Estimated Tech Debt:** 120 Days
 
@@ -61,7 +61,7 @@ Use [the issue backlog](/docs/issue-backlog.html) for broken behavior and implem
 | [AVG-046](#avg-046) | High | Incorporate live and attributable crop market pricing on crop cards | Open |
 | [AVG-047](#avg-047) | High | Add Bing/Azure satellite and hybrid raster tiles to Mapbox | Open |
 | [AVG-048](#avg-048) | High | Build a ward-level AGC source intersection choropleth | Open |
-| [AVG-049](#avg-049) | High | Show state-focused spatial context for selected clusters | Open |
+| [AVG-049](#avg-049) | High | Show state-focused spatial context for selected clusters | Partial |
 | [AVG-050](#avg-050) | Medium | Load nearby POIs and proximity details on demand | Open |
 | [LANDING-001](#landing-001) | Medium | Establish a full-featured Mapbox landing map and page/feature boundaries | Open |
 | [LANDING-002](#landing-002) | Medium | Persist landing-page access requests for follow-up | Partial |
@@ -1014,19 +1014,23 @@ Build a D3.js choropleth using NGA wards as the base geometry and the available 
 
 ### AVG-049 — State-focused spatial context for selected clusters
 
-**Status:** Open. **Priority:** High.
+**Status:** Partial. **Priority:** High.
 
-When a user selects a cluster, show its state and relevant ward context in the right-side detail area. The isolated state should be the focus against a white or subdued national background, with cluster-bearing wards, major roads, and waterways visible. Resolve the specific masking and boundary-continuation behavior in [DRAFT-010](#draft-010) before implementation.
+When a user selects a cluster, show its state context in the cluster-result modal's Mapbox location map. The existing Studio muted-boundary layer remains visible while the active-boundary layer isolates the selected state's outline. Resolve the state by testing the cluster center against the full NGA state GeoJSON and reading its `admin1Name` property. Ward context, roads, and waterways remain future work; resolve their masking and boundary-continuation behavior in [DRAFT-010](#draft-010) before implementation.
+
+**Implemented behavior:** [dom-controller.js](../server/public/src/__js/features/avg-map/dom-controller.js) sends the selected cluster center to [state-highlight-controller.js](../server/public/src/__js/features/avg-map/maps/mapbox/state-highlight-controller.js). The controller resolves the containing feature from the cached full NGA state GeoJSON, reads its `admin1Name`, filters only `nga-state-admin-bounds-active` on that property, leaves `nga-state-admin-bounds-muted` unchanged, and hides the active layer on reset. It fits the modal camera to that same full state geometry with padding and a minimum zoom of 6; when a complete fit would require zooming out farther, it keeps zoom 6 and allows the state bounds to extend beyond the viewport. The camera eases to pitch 0 while preserving its bearing. If the GeoJSON is still loading, the controller waits for the cache-load event instead of using partial Mapbox tile geometry. The active layer stays above the muted layer across style loads. Focused controller tests run with `npm run test:state-highlighting`.
 
 **Acceptance criteria:**
 
-- [ ] Resolve the selected cluster's state and render its NGA state boundary in the detail map.
+- [x] Resolve the selected cluster's state and render its NGA state boundary in the modal location map.
+- [x] Fit the selected state's bounds with padding, never zoom below 6, and allow viewport overflow when required.
+- [x] Keep all other state boundaries visible through the muted Studio layer while the active state is highlighted.
+- [x] Update the highlight when another cluster is selected and hide it when selection is cleared.
 - [ ] Show ward boundaries and identify wards containing clusters in the selected data context.
-- [ ] De-emphasize or omit the rest of Nigeria so the selected state is visually prominent and spatially locatable.
+- [ ] De-emphasize or omit other Nigerian geography beyond the state-boundary layers.
 - [ ] Overlay the applicable major-road and waterway features, including the agreed treatment of features crossing the state boundary.
-- [ ] Update the detail map when the selected cluster changes and clear or reset it when selection is removed.
 - [ ] Keep map interactions usable and provide a clear loading, unavailable-data, and error state.
-- [ ] Verify state/ward alignment, boundary-crossing infrastructure, selection changes, and responsive sidebar behavior.
+- [ ] Verify state-code alignment, missing/ambiguous center matches, and the selection lifecycle in a browser.
 
 <a id="avg-050"></a>
 

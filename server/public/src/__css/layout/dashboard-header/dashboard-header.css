@@ -12,5 +12,5 @@ header.header-wrapper {
 	z-index: var(--z-index-502);
 
 	font-family: "Roboto", sans-serif;
-	height: 45px;
+	height: var(--dashboard-header-height, 45px);
 }

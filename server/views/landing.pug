@@ -143,8 +143,6 @@ block landing-page
     import MAPS_API_TOKENS from "/src/__js/shared/constants/maps-api-tokens.js";
     import ATTRIBUTION from "/src/__js/shared/constants/attribution.js"
     import _openFullScreen from "/src/__js/shared/utils/open-full-screen.js"
-    import { createOyoStateTotem } from "/src/__js/features/avg-map/maps/mapbox/label-controller.js";
-
     (function() {
 
 
@@ -177,7 +175,6 @@ block landing-page
         //- zoom: 11.88,
         //- zoom: 12.4,
       });
-      createOyoStateTotem(LANDING_PAGE_MAP);
       const welcomePaneHeader = document.querySelector(`.welcome-pane-header`);
       if (welcomePaneHeader && !window.matchMedia(`(prefers-reduced-motion: reduce)`).matches) {
         let targetContourShiftX = 0;

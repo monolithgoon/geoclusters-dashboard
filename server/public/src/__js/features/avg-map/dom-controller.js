@@ -46,6 +46,12 @@ import {
 } from "../../shared/utils/helpers.js";
 import { _ProcessGeoJSON } from "../../shared/utils/helpers.js";
 import { _RenderEngine } from "./maps/map-controller.js";
+import { createClusterLocationMap } from "./config/map-instances.js";
+import { createTotemLabel } from "./maps/mapbox/label-controller.js";
+import {
+	setActiveState,
+	setActiveStateForCluster,
+} from "./maps/mapbox/state-highlight-controller.js";
 import {
 	_PollAppSettings,
 	_pollAVGSettingsValues,
@@ -81,6 +87,7 @@ clusterResultsController.setRegionMappings(
 let clusterResultRows = [];
 let clusterResultPage = null;
 let activeClusterResult = null;
+let clusterLocationMap = null;
 // Feature-list state is reset whenever a new cluster is selected or selection is cleared.
 let featurePage = 1;
 let featurePageSize = Number.POSITIVE_INFINITY;
@@ -731,6 +738,9 @@ function resetSelectedCluster() {
 	const selectedCluster = APP_STATE.getRenderedGeoJSON();
 	const dom = GET_DOM_ELEMENTS();
 	activeClusterResult = null;
+	if (clusterLocationMap) setActiveState(clusterLocationMap, null);
+	clusterLocationMap?.remove();
+	clusterLocationMap = null;
 	const featureDetailModal = document.getElementById("featureDetailModal");
 	if (featureDetailModal?.classList.contains("show")) {
 		$("#featureDetailModal").modal("hide");
@@ -1064,6 +1074,9 @@ export const _PopulateDOM = ((dom) => {
 		// open modal for clicked cluster
 		clusterDetailsModal: (modalDiv, featureCollection, selectedResult) => {
 			cleanupCropCarousel?.();
+			if (clusterLocationMap) setActiveState(clusterLocationMap, null);
+			clusterLocationMap?.remove();
+			clusterLocationMap = null;
 			modalDiv.innerHTML = ``;
 
 			const clusterProps = featureCollection.properties;
@@ -1072,6 +1085,39 @@ export const _PopulateDOM = ((dom) => {
 			_ManipulateDOM.blockElement(modalDiv);
 			initializeCropCarousel(modalDiv);
 			updateCropPillAreaUnits();
+
+			const photoGrid = modalDiv.querySelector(".result-item-modal-gallery");
+			const photoCarousel = modalDiv.querySelector(".result-item-modal-carousel");
+			const aboutPanel = modalDiv.querySelector('[data-cluster-panel="about"]');
+			if (photoGrid && photoCarousel && aboutPanel) {
+				aboutPanel.append(photoGrid, photoCarousel);
+			}
+
+			const locationMapContainer = modalDiv.querySelector("[data-cluster-location-map]");
+			const clusterCenter = _TurfHelpers.centerOfMass(featureCollection)?.geometry?.coordinates;
+			if (
+				locationMapContainer instanceof HTMLElement &&
+				Array.isArray(clusterCenter) &&
+				clusterCenter.length >= 2 &&
+				clusterCenter.slice(0, 2).every(Number.isFinite)
+			) {
+				clusterLocationMap = createClusterLocationMap(locationMapContainer, clusterCenter);
+				setActiveStateForCluster(clusterLocationMap, clusterCenter);
+				createTotemLabel(clusterLocationMap, clusterCenter, {
+					name: String(clusterProps.clusterLocation || clusterProps.clusterName || "Cluster"),
+					clusters: "1",
+					farmers: String(clusterProps.clusterFeatsNum ?? "—"),
+					area: String(clusterProps.clusterArea ?? "—"),
+					crop: String(clusterProps.clusterCommodities || "—").split(/[,;|]/)[0].trim() || "—",
+				});
+				requestAnimationFrame(() => clusterLocationMap?.resize());
+			} else {
+				console.error(`Unable to locate cluster center for "${clusterProps.clusterName}".`);
+				if (locationMapContainer) {
+					locationMapContainer.textContent = "Cluster location is unavailable.";
+					locationMapContainer.classList.add("is-unavailable");
+				}
+			}
 
 			const navigationItems = clusterResultsController.getPage().filteredItems;
 			const selectedIndex = navigationItems.findIndex(
@@ -1127,8 +1173,6 @@ export const _PopulateDOM = ((dom) => {
 				});
 			}
 
-			const photoGrid = modalDiv.querySelector(".result-item-modal-gallery");
-			const photoCarousel = modalDiv.querySelector(".result-item-modal-carousel");
 			const carouselImage = modalDiv.querySelector(".result-item-modal-carousel-image");
 			const carouselCaption = modalDiv.querySelector(".result-item-modal-carousel-caption");
 			const photoButtons = [...modalDiv.querySelectorAll(".result-item-modal-photo")];

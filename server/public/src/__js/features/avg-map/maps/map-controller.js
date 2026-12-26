@@ -25,7 +25,6 @@ import {
 	DEFAULT_BASE_MAP_VIEW,
 	ZOOM_VISIBILITY_THRESHOLDS,
 } from "../config/map-config.js";
-import { createOyoStateTotem } from "./mapbox/label-controller.js";
 import {
 	_TurfHelpers,
 	_getBufferedPolygon,
@@ -37,8 +36,6 @@ import {
 	_delayExecution,
 	formatAreaValue,
 } from "../../../shared/utils/helpers.js";
-
-createOyoStateTotem(CLUSTER_PLOTS_MAP);
 
 /**
  * Calculates a preferred camera pitch and bearing for a GeoJSON cluster.

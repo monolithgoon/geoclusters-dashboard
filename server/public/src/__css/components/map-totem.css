@@ -127,13 +127,13 @@
 [data-variant="hanging"] .totem-stats { flex-direction: column; gap: 4px; }
 
 /* Figure: one large number leads */
-[data-variant="figure"] .totem-cloth { display: flex; flex-direction: column; border: 0; background: #0f231d; clip-path: none; padding: 6px 14px 8px; }
-[data-variant="figure"] .totem-name { order: 2; font-size: 17px; color: #f2b21b; }
-[data-variant="figure"] .totem-stats { margin: 0; }
-[data-variant="figure"] .totem-stat:not(:first-child),
-[data-variant="figure"] .totem-crop { display: none; }
-[data-variant="figure"] .totem-stat strong { font-size: 46px; font-weight: 800; }
-[data-variant="figure"] .totem-stat span { font-size: 13px; }
+[data-variant^="figure"] .totem-cloth { display: flex; flex-direction: column; border: 0; background: #0f231d; clip-path: none; padding: 6px 14px 8px; }
+[data-variant^="figure"] .totem-name { order: 2; font-size: 17px; color: #f2b21b; }
+[data-variant^="figure"] .totem-stats { margin: 0; }
+[data-variant^="figure"] .totem-stat:not(:first-child),
+[data-variant^="figure"] .totem-crop { display: none; }
+[data-variant^="figure"] .totem-stat strong { font-size: 46px; font-weight: 800; }
+[data-variant^="figure"] .totem-stat span { font-size: 13px; }
 
 /* Bare: no cloth, type hangs straight off the pole */
 [data-variant="bare"] .totem-flag { filter: none; }
@@ -143,8 +143,53 @@
 [data-variant="bare"] .totem-crop { color: #064e3b; }
 
 /* Figure, compact: number and label share one line */
-[data-variant="figure"] .totem-cloth { padding: 3px 10px 5px; }
-[data-variant="figure"] .totem-stat { display: flex; align-items: baseline; gap: 4px; }
-[data-variant="figure"] .totem-stat strong { font-size: 30px; }
-[data-variant="figure"] .totem-stat span { font-size: 11px; }
-[data-variant="figure"] .totem-name { font-size: 13px; line-height: 1; }
+[data-variant^="figure"] .totem-cloth { padding: 3px 10px 5px; }
+[data-variant^="figure"] .totem-stat { display: flex; align-items: baseline; gap: 4px; }
+[data-variant^="figure"] .totem-stat strong { font-size: 30px; }
+[data-variant^="figure"] .totem-stat span { font-size: 11px; }
+[data-variant^="figure"] .totem-name { font-size: 13px; line-height: 1; }
+
+.totem-ring { fill: rgba(16, 148, 107, 0.18); stroke: #064e3b; stroke-width: 1.5; }
+
+/* Flag shapes for the figure layout ("figure" alone is the plain rectangle) */
+[data-variant="figure-swallow"] .totem-cloth { padding-right: 30px; clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 50%, 100% 100%, 0 100%); }
+[data-variant="figure-pennant"] .totem-cloth { padding-right: 56px; clip-path: polygon(0 0, 100% 36%, 100% 64%, 0 100%); }
+[data-variant="figure-wave"] .totem-cloth { padding: 9px 14px 11px 10px; clip-path: polygon(0 8%, 25% 0, 50% 7%, 75% 14%, 100% 6%, 100% 90%, 75% 100%, 50% 92%, 25% 85%, 0 94%); }
+[data-variant="figure-tab"] .totem-cloth { border-radius: 0 28px 28px 0; padding-right: 22px; }
+[data-variant="figure-light"] .totem-cloth { background: #fff; color: #064e3b; border-bottom: 4px solid #f2b21b; }
+[data-variant="figure-light"] .totem-stat span { color: #52635d; }
+[data-variant="figure-light"] .totem-name { color: #0f231d; }
+
+.totem-pulse {
+	fill: rgba(242, 178, 27, 0.28);
+	stroke: #f2b21b;
+	stroke-width: 2;
+	vector-effect: non-scaling-stroke;
+	transform-origin: 0 0; /* the geographic point */
+	animation: totem-pulse 2.4s ease-out infinite;
+}
+
+@keyframes totem-pulse {
+	from { transform: scale(0.25); opacity: 1; }
+	to { transform: scale(1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.totem-pulse { animation: none; transform: scale(0.6); opacity: 0.7; }
+}
+
+/* Cloth treatments */
+[data-variant="figure-flutter"] .totem-cloth { padding: 9px 20px 11px 10px; animation: totem-flutter 1.6s ease-in-out infinite alternate; }
+@keyframes totem-flutter {
+	from { clip-path: polygon(0 0, 33% 10%, 66% 0, 100% 9%, 100% 91%, 66% 82%, 33% 100%, 0 90%); }
+	to { clip-path: polygon(0 0, 33% 0, 66% 12%, 100% 2%, 100% 84%, 66% 100%, 33% 85%, 0 90%); }
+}
+@media (prefers-reduced-motion: reduce) { [data-variant="figure-flutter"] .totem-cloth { animation: none; } }
+[data-variant="figure-folds"] .totem-cloth { padding-right: 24px; background: linear-gradient(100deg, #064e3b 0 28%, #0a654d 28% 46%, #064e3b 46% 66%, #043527 66% 82%, #064e3b 82%); }
+[data-variant="figure-stripes"] .totem-cloth { padding-left: 22px; background: linear-gradient(90deg, #f2b21b 0 6px, #fff 6px 10px, #064e3b 10px); }
+[data-variant="figure-double"] .totem-cloth { padding-right: 34px; background: #064e3b; clip-path: polygon(0 0, 100% 0, 84% 25%, 100% 50%, 84% 75%, 100% 100%, 0 100%); }
+[data-variant="figure-scallop"] .totem-cloth { padding-bottom: 12px; background: #064e3b; clip-path: polygon(0 0, 100% 0, 100% 84%, 87% 100%, 75% 84%, 62% 100%, 50% 84%, 37% 100%, 25% 84%, 12% 100%, 0 84%); }
+[data-variant="figure-split"] .totem-cloth { padding: 3px 0 0; background: #fff; color: #064e3b; }
+[data-variant="figure-split"] .totem-stats { padding: 0 10px 3px; }
+[data-variant="figure-split"] .totem-stat span { color: #52635d; }
+[data-variant="figure-split"] .totem-name { padding: 4px 10px; background: #064e3b; color: #fff; }

@@ -459,6 +459,21 @@
    margin: 0 0 12px;
 }
 
+.result-item-modal-location-map {
+   width: calc(100% + 32px);
+   height: 230px;
+   margin: 0 -16px 12px;
+   overflow: hidden;
+   background: #e8ece7;
+}
+
+.result-item-modal-location-map.is-unavailable {
+   display: grid;
+   place-items: center;
+   color: #5f6368;
+   font-size: 0.75rem;
+}
+
 .result-item-modal-gallery {
    --photo-tile-height: 120px;
    display: grid;

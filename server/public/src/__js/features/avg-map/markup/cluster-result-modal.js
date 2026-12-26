@@ -153,6 +153,7 @@ export function createClusterResultModalMarkup(properties) {
 					</div>
 				</div>
 				<p class="result-item-modal-verification">Verification details unavailable</p>
+				<div class="result-item-modal-location-map" data-cluster-location-map role="region" aria-label="Map showing the location of ${escapeHTML(properties.clusterName)}"></div>
 				<div class="result-item-modal-gallery" aria-label="Cluster photos">
 					<button class="result-item-modal-photo" type="button" data-photo-description="Plot owner AGCPLA001038" aria-label="Open photo: Plot owner AGCPLA001038">
 						<img src="/src/assets/images/plot-owners/AGCPLA001038.jpg" alt="Plot owner AGCPLA001038">

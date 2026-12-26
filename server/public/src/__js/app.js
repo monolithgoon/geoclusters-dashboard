@@ -191,6 +191,9 @@ const InitDashboardApp = (() => {
 				if (adminBoundsResource && adminBoundsResource.data) {
 					// Save the resource data to the APP_STATE cache database collection
 					APP_STATE.cacheDBCollection(resourceName, adminBoundsResource.data);
+					if (resourceName === "nga-admin-bounds-lvl1") {
+						window.dispatchEvent(new CustomEvent("avg:admin-state-bounds-loaded"));
+					}
 
 					// Render administrative boundaries before notifying filter consumers.
 					renderGeoPolRegions(resourceName, adminBoundsResource.data);
@@ -202,6 +205,8 @@ const InitDashboardApp = (() => {
 							})
 						);
 					}
+				} else if (resourceName === "nga-admin-bounds-lvl1") {
+					window.dispatchEvent(new CustomEvent("avg:admin-state-bounds-unavailable"));
 				}
 			}
 		},
@@ -352,7 +357,7 @@ const InitDashboardApp = (() => {
 
 // Run dashboard app startup functions
 (() => {
-	window.addEventListener(`DOMContentLoaded`, async (windowObj) => {
+	window.addEventListener(`DOMContentLoaded`, async () => {
 
 		// save the default UI settings into the APP_STATE object
 		APP_STATE.saveDefaultSettings(_pollAVGSettingsValues());
@@ -366,13 +371,13 @@ const InitDashboardApp = (() => {
 		// TODO > split the caching and rendering ops.
 		// await InitDashboardApp.cacheAdminBounds(windowObj);
 		
-		await InitDashboardApp.renderCachedAdminBounds(windowObj);
+		await InitDashboardApp.renderCachedAdminBounds(window);
 
 		// cache other (markets, roadways, waterways, city centers) geojson assets
 
 		// render other geojson assets
 
-		await InitDashboardApp.fireAutoUpdateWorker(windowObj);
+		await InitDashboardApp.fireAutoUpdateWorker(window);
 	});
 })();
 

@@ -417,6 +417,15 @@ export const _TurfHelpers = (() => {
 			}
 		},
 
+		booleanPointInPolygon: (coordinates, polygon) => {
+			try {
+				return turf.booleanPointInPolygon(turf.point(coordinates), polygon);
+			} catch (pointInPolygonErr) {
+				console.error(`pointInPolygonErr: ${pointInPolygonErr.message}`);
+				return false;
+			}
+		},
+
 		unkinkPolygon: (gjPolygon) => {
 			try {
 				return turf.unkinkPolygon(gjPolygon);
