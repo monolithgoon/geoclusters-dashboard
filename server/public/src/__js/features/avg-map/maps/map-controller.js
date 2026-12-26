@@ -383,16 +383,16 @@ const LeafletMapsSetup = ((baseMap, featDetailMap) => {
 		osmStd,
 	} = baseMapTiles;
 	const baseMapStyles = {
-		osm: osmStd,
-		google: googleStreets,
-		esri: esriTerrain,
-		mapbox: mapboxStreets,
+		"osm-standard": osmStd,
+		"google-streets": googleStreets,
+		"esri-terrain": esriTerrain,
+		"mapbox-streets": mapboxStreets,
 		"mapbox-satellite": mapboxSatellite,
 		"mapbox-outdoors": baseMapTiles.mapboxTerrain,
-		bing: baseMapTiles.bingMapsArial,
-		opentopo: baseMapTiles.openTopoMap,
+		"bing-aerial": baseMapTiles.bingMapsArial,
+		"opentopomap-topographic": baseMapTiles.openTopoMap,
 	};
-	let activeBaseMapStyle = "opentopo";
+	let activeBaseMapStyle = "opentopomap-topographic";
 	let automaticBaseMapTileSwitching = true;
 	baseMap.addLayer(baseMapStyles[activeBaseMapStyle]);
 
@@ -435,20 +435,19 @@ const LeafletMapsSetup = ((baseMap, featDetailMap) => {
 		switch (true) {
 			case currMapZoom < 7.5:
 				// styleKey = "mapbox-satellite";
-				styleKey = "opentopo";
+				styleKey = "opentopomap-topographic";
 				break;
 			case currMapZoom >= 7.5 && currMapZoom <= 10.5:
-				styleKey = "opentopo";
+				styleKey = "opentopomap-topographic";
 				break;
 			case currMapZoom > 10.5 && currMapZoom < 14.9:
-				styleKey = "opentopo";
+				styleKey = "opentopomap-topographic";
 				break;
 			case currMapZoom >= 14.9:
-				styleKey = "bing";
+				styleKey = "bing-aerial";
 				break;
 			default:
-				// styleKey = "osm";
-				styleKey = "google";
+				styleKey = "google-streets";
 				break;
 		}
 
