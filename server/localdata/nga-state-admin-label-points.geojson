@@ -1,0 +1,893 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Abia",
+        "admin1Pcod": "NG001",
+        "admin1RefN": "Abia",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 4.695135,
+        "Shape_Area": 0.396543
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.56396510600004,
+          5.431977045000025
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Adamawa",
+        "admin1Pcod": "NG002",
+        "admin1RefN": "Adamawa",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 11.525443,
+        "Shape_Area": 3.113007
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.51687303600005,
+          9.164063656000025
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Akwa Ibom",
+        "admin1Pcod": "NG003",
+        "admin1RefN": "Akwa Ibom",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 5.26383,
+        "Shape_Area": 0.549476
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.903772000500055,
+          4.9920988055000635
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Anambra",
+        "admin1Pcod": "NG004",
+        "admin1RefN": "Anambra",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 3.59596,
+        "Shape_Area": 0.392661
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.982605535500028,
+          6.249127573500061
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Bauchi",
+        "admin1Pcod": "NG005",
+        "admin1RefN": "Bauchi",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 13.952005,
+        "Shape_Area": 4.011018
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.87403204800006,
+          10.997348596000052
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Bayelsa",
+        "admin1Pcod": "NG006",
+        "admin1RefN": "Bayelsa",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 5.046708,
+        "Shape_Area": 0.776768
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.991575448500043,
+          4.826786779500054
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Benue",
+        "admin1Pcod": "NG007",
+        "admin1RefN": "Benue",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 9.40808,
+        "Shape_Area": 2.578363
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.72794412600004,
+          7.300806205000072
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Borno",
+        "admin1Pcod": "NG008",
+        "admin1RefN": "Borno",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 13.714364,
+        "Shape_Area": 5.987849
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.106105509500054,
+          11.869330881500048
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Cross River",
+        "admin1Pcod": "NG009",
+        "admin1RefN": "Cross River",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 8.779796,
+        "Shape_Area": 1.711218
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.657643128000046,
+          5.792895300000055
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Delta",
+        "admin1Pcod": "NG010",
+        "admin1RefN": "Delta",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 7.372526,
+        "Shape_Area": 1.394082
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.876630572500062,
+          5.756505298000036
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Ebonyi",
+        "admin1Pcod": "NG011",
+        "admin1RefN": "Ebonyi",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 4.489355,
+        "Shape_Area": 0.51805
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.97720134450006,
+          6.242462629000045
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Edo",
+        "admin1Pcod": "NG012",
+        "admin1RefN": "Edo",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 7.889425,
+        "Shape_Area": 1.595809
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.864332966500029,
+          6.668901957000031
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Ekiti",
+        "admin1Pcod": "NG013",
+        "admin1RefN": "Ekiti",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 3.395633,
+        "Shape_Area": 0.471634
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.327738459000045,
+          7.697216515000065
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Enugu",
+        "admin1Pcod": "NG014",
+        "admin1RefN": "Enugu",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 4.319893,
+        "Shape_Area": 0.624323
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.41753182350007,
+          6.5214207420000605
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Federal Capital Territory",
+        "admin1Pcod": "NG015",
+        "admin1RefN": "Federal Capital Territory",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 3.498412,
+        "Shape_Area": 0.607222
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.254198046000056,
+          8.942528921500042
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Gombe",
+        "admin1Pcod": "NG016",
+        "admin1RefN": "Gombe",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 5.955286,
+        "Shape_Area": 1.438747
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.16827088100004,
+          10.428500161000045
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Imo",
+        "admin1Pcod": "NG017",
+        "admin1RefN": "Imo",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 2.878088,
+        "Shape_Area": 0.414097
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.035682975500038,
+          5.5667414415000565
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Jigawa",
+        "admin1Pcod": "NG018",
+        "admin1RefN": "Jigawa",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 11.771497,
+        "Shape_Area": 1.928873
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.370871436000044,
+          11.981749007000047
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Kaduna",
+        "admin1Pcod": "NG019",
+        "admin1RefN": "Kaduna",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 12.613678,
+        "Shape_Area": 3.645639
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.455026454500057,
+          10.258086368500045
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Kano",
+        "admin1Pcod": "NG020",
+        "admin1RefN": "Kano",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 8.244195,
+        "Shape_Area": 1.685607
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.525536405500048,
+          11.57448554100003
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Katsina",
+        "admin1Pcod": "NG021",
+        "admin1RefN": "Katsina",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 9.105637,
+        "Shape_Area": 1.991947
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.869508247000056,
+          12.24824220000005
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Kebbi",
+        "admin1Pcod": "NG022",
+        "admin1RefN": "Kebbi",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 14.968981,
+        "Shape_Area": 3.035227
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.826160689000062,
+          11.691475241500058
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Kogi",
+        "admin1Pcod": "NG023",
+        "admin1RefN": "Kogi",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 10.476383,
+        "Shape_Area": 2.368882
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.578670482500058,
+          7.635573909500067
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Kwara",
+        "admin1Pcod": "NG024",
+        "admin1RefN": "Kwara",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 12.046963,
+        "Shape_Area": 2.766244
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.469090033000043,
+          9.093135258000046
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Lagos",
+        "admin1Pcod": "NG025",
+        "admin1RefN": "Lagos",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 4.28777,
+        "Shape_Area": 0.300166
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.5264988210000467,
+          6.534595685000056
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Nasarawa",
+        "admin1Pcod": "NG026",
+        "admin1RefN": "Nasarawa",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 9.537188,
+        "Shape_Area": 2.197927
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.279658309000041,
+          8.585640778000055
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Niger",
+        "admin1Pcod": "NG027",
+        "admin1RefN": "Niger",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 18.921559,
+        "Shape_Area": 5.930956
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.48676817300003,
+          9.778151098500047
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Ogun",
+        "admin1Pcod": "NG028",
+        "admin1RefN": "Ogun",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 9.649774,
+        "Shape_Area": 1.364021
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.6514347000000384,
+          7.128045771500041
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Ondo",
+        "admin1Pcod": "NG029",
+        "admin1RefN": "Ondo",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 7.751109,
+        "Shape_Area": 1.233546
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.192574976500055,
+          6.82436290800004
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Osun",
+        "admin1Pcod": "NG030",
+        "admin1RefN": "Osun",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 4.66014,
+        "Shape_Area": 0.704549
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.541180897000032,
+          7.538118814000029
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Oyo",
+        "admin1Pcod": "NG031",
+        "admin1RefN": "Oyo",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 8.624586,
+        "Shape_Area": 2.264918
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.6187659370000347,
+          8.134205984500056
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Plateau",
+        "admin1Pcod": "NG032",
+        "admin1RefN": "Plateau",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 8.575527,
+        "Shape_Area": 2.180996
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.596843290500061,
+          9.38120608050005
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Rivers",
+        "admin1Pcod": "NG033",
+        "admin1RefN": "Rivers",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 5.814545,
+        "Shape_Area": 0.830196
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.997896184500036,
+          5.020349401000061
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Sokoto",
+        "admin1Pcod": "NG034",
+        "admin1RefN": "Sokoto",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 10.503159,
+        "Shape_Area": 2.679547
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.4602975310000375,
+          12.738079655500059
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Taraba",
+        "admin1Pcod": "NG035",
+        "admin1RefN": "Taraba",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 13.696255,
+        "Shape_Area": 4.802474
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.50957497400006,
+          8.060340290000056
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Yobe",
+        "admin1Pcod": "NG036",
+        "admin1RefN": "Yobe",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 11.096937,
+        "Shape_Area": 3.726688
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.076118720500034,
+          11.97129916350005
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "admin1Name": "Zamfara",
+        "admin1Pcod": "NG037",
+        "admin1RefN": "Zamfara",
+        "admin1AltN": null,
+        "admin1Al_1": null,
+        "admin0Name": "Nigeria",
+        "admin0Pcod": "NG",
+        "date": "2016/11/29",
+        "validOn": "2016/12/15",
+        "validTo": null,
+        "Shape_Leng": 9.466144,
+        "Shape_Area": 2.782855
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.08049926800004,
+          12.012222166500067
+        ]
+      }
+    }
+  ]
+}

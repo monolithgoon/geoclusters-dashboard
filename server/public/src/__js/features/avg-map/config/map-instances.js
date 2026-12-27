@@ -105,7 +105,7 @@ function createMapStyleControl() {
          const label = document.createElement("label");
          label.className = "cluster-map-style-label";
          label.htmlFor = "cluster_plots_map_style";
-         label.textContent = "Map style";
+         // label.textContent = "Map style";
 
          const select = document.createElement("select");
          select.id = "cluster_plots_map_style";

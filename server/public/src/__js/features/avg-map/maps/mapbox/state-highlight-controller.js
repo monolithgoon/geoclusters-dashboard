@@ -6,7 +6,8 @@ import { APP_STATE } from "../../../../state/app-state.js";
  * @description
  * Coordinates state highlighting and camera fitting on cluster-location maps. The muted
  * state-boundary layer remains visible at all times, while the active layer is hidden or
- * filtered to the selected state's `admin1Name`.
+ * filtered to the selected state's `admin1Name`. A separate GeoJSON fill layer provides a
+ * subtle selected-state fill without changing the Studio boundary layers.
  *
  * This module is intentionally stateful per Mapbox map. Weak collections keep selections,
  * registration status, and async selection revisions isolated from every map instance and
@@ -17,12 +18,24 @@ import { APP_STATE } from "../../../../state/app-state.js";
 const MUTED_STATE_LAYER_ID = "nga-state-admin-bounds-muted";
 /** @constant {string} Filtered state-boundary layer ID. */
 const ACTIVE_STATE_LAYER_ID = "nga-state-admin-bounds-active";
+/** @constant {string} GeoJSON source used for the surrounding-state fill. */
+const ACTIVE_STATE_FILL_SOURCE_ID = "cluster-active-state-fill-source";
+/** @constant {string} App-owned fill layer for states outside the selection. */
+const ACTIVE_STATE_FILL_LAYER_ID = "cluster-active-state-fill";
+/** @constant {string} Very light green fill color. */
+const ACTIVE_STATE_FILL_COLOR = "#f1f8e9";
+/** @constant {number} Opacity of the surrounding-state fill. */
+const INACTIVE_NGA_STATE_FILL_OPACITY = 0.30;
 /** @constant {number} Minimum zoom for state-boundary camera fits. */
 const MIN_STATE_FIT_ZOOM = 6;
 /** @constant {number} Duration of state-boundary camera transitions, in milliseconds. */
 const STATE_FIT_DURATION = 700;
+/** @constant {number} Duration of each pitch pulse transition, in milliseconds. */
+const STATE_FIT_PITCH_DURATION = 1750;
 /** @type {WeakMap<object, string|null>} Active state name held for each map. */
 const activeStateNames = new WeakMap();
+/** @type {WeakMap<object, number>} Initial modal pitch to restore after the pitch pulse. */
+const defaultPitches = new WeakMap();
 /** @type {WeakSet<object>} Maps that have already been registered. */
 const registeredMaps = new WeakSet();
 /** @type {WeakMap<object, number>} Monotonic revision used to discard stale selection work. */
@@ -84,6 +97,65 @@ function keepActiveLayerAboveMuted(map, activeLayer, mutedLayer) {
 	map.moveLayer(activeLayer.id, followingLayer?.id);
 }
 
+function updateActiveStateFill(map, activeStateName) {
+	const source = map.getSource(ACTIVE_STATE_FILL_SOURCE_ID);
+	if (!activeStateName && !source) return;
+
+	const cachedStateFeatures = activeStateName ? getCachedStateFeatures() : [];
+	if (activeStateName && cachedStateFeatures === null) {
+		console.error("Cannot load surrounding-state fill before NGA state boundaries load.");
+		if (!source) return;
+	}
+	const surroundingStateFeatures =
+		cachedStateFeatures?.filter((feature) => {
+			const admin1Name = normalizeStateName(feature.properties?.admin1Name);
+			const geometryType = feature.geometry?.type;
+			return (
+				admin1Name &&
+				!statesMatch(admin1Name, activeStateName) &&
+				(geometryType === "Polygon" || geometryType === "MultiPolygon")
+			);
+		}) || [];
+
+	const data = {
+		type: "FeatureCollection",
+		features: surroundingStateFeatures,
+	};
+	if (source) {
+		source.setData(data);
+	} else if (activeStateName) {
+		map.addSource(ACTIVE_STATE_FILL_SOURCE_ID, {
+			type: "geojson",
+			data,
+		});
+	}
+
+	const fillLayer = map.getLayer(ACTIVE_STATE_FILL_LAYER_ID);
+	if (!activeStateName) {
+		if (fillLayer) {
+			map.setLayoutProperty(ACTIVE_STATE_FILL_LAYER_ID, "visibility", "none");
+		}
+		return;
+	}
+
+	if (!fillLayer) {
+		map.addLayer(
+			{
+				id: ACTIVE_STATE_FILL_LAYER_ID,
+				type: "fill",
+				source: ACTIVE_STATE_FILL_SOURCE_ID,
+				paint: {
+					"fill-color": ACTIVE_STATE_FILL_COLOR,
+					"fill-opacity": INACTIVE_NGA_STATE_FILL_OPACITY,
+				},
+			},
+			ACTIVE_STATE_LAYER_ID,
+		);
+	} else {
+		map.setLayoutProperty(ACTIVE_STATE_FILL_LAYER_ID, "visibility", "visible");
+	}
+}
+
 /**
  * Applies the current state selection to the active Mapbox layer.
  * This function only operates after the style is loaded. A null state hides the active layer;
@@ -115,8 +187,20 @@ function applyActiveState(map, stateName) {
 	}
 
 	if (!stateName) {
+		updateActiveStateFill(map, null);
 		map.setLayoutProperty(ACTIVE_STATE_LAYER_ID, "visibility", "none");
 		return true;
+	}
+
+	const cachedStateFeatures = getCachedStateFeatures();
+	const stateFeature = cachedStateFeatures?.find((feature) =>
+		statesMatch(feature.properties?.admin1Name, stateName),
+	);
+	if (!stateFeature) {
+		updateActiveStateFill(map, null);
+		console.error(`Could not resolve full geometry for state "${stateName}" to fill.`);
+	} else {
+		updateActiveStateFill(map, stateName);
 	}
 
 	map.setFilter(ACTIVE_STATE_LAYER_ID, [
@@ -216,28 +300,44 @@ function waitForStateBounds(map, revision, onLoaded) {
 	map.once("remove", cleanup);
 }
 
-function fitStateBounds(map, stateFeature) {
+function fitStateBounds(map, stateFeature, selectionRevision) {
 	const bounds = getGeometryBounds([stateFeature]);
 	if (!bounds) {
 		console.error(`Could not resolve full bounds for state "${stateFeature.properties.admin1Name}".`);
 		return;
 	}
 
+	const defaultPitch = defaultPitches.get(map);
 	const padding = { top: 38, right: 28, bottom: 28, left: 28 };
 	const camera = map.cameraForBounds(bounds, {
 		padding,
 		bearing: map.getBearing(),
-		pitch: 0,
+		pitch: defaultPitch,
 	});
 	if (!camera || !Number.isFinite(camera.zoom)) {
 		console.error(`Could not calculate a camera fit for state "${stateFeature.properties.admin1Name}".`);
 		return;
 	}
 
+	map.once("moveend", () => {
+		if (stateRevisions.get(map) !== selectionRevision) return;
+
+		map.once("moveend", () => {
+			if (stateRevisions.get(map) !== selectionRevision) return;
+			map.easeTo({
+				pitch: defaultPitch,
+				duration: STATE_FIT_PITCH_DURATION,
+			});
+		});
+		map.easeTo({
+			pitch: 0,
+			duration: STATE_FIT_PITCH_DURATION,
+		});
+	});
 	map.easeTo({
 		...camera,
 		zoom: Math.max(MIN_STATE_FIT_ZOOM, camera.zoom),
-		pitch: 0,
+		pitch: defaultPitch,
 		duration: STATE_FIT_DURATION,
 	});
 }
@@ -256,6 +356,7 @@ export function registerStateHighlighting(map) {
 
 	registeredMaps.add(map);
 	activeStateNames.set(map, null);
+	defaultPitches.set(map, map.getPitch());
 	stateRevisions.set(map, 0);
 
 	const onStyleLoad = () => {
@@ -365,7 +466,7 @@ export function setActiveStateForCluster(map, coordinates) {
 		const stateName = normalizeStateName(stateFeature.properties.admin1Name);
 		console.log(`Cluster center is located in NGA state "${stateName}".`);
 		if (setActiveState(map, stateName)) {
-			fitStateBounds(map, stateFeature);
+			fitStateBounds(map, stateFeature, stateRevisions.get(map));
 		}
 	};
 

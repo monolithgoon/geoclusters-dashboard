@@ -72,6 +72,8 @@ class FakeMap {
 		this.cameraZoom = 7;
 		this.cameraForBoundsCall = null;
 		this.easeToCall = null;
+		this.easeToCalls = [];
+		this.sources = new Map();
 		this.filterLayerId = null;
 		this.layers = [
 			{ id: "nga-state-admin-bounds-active", source: "states", layout: {} },
@@ -110,6 +112,31 @@ class FakeMap {
 
 	easeTo(options) {
 		this.easeToCall = options;
+		this.easeToCalls.push(options);
+	}
+
+	getSource(id) {
+		return this.sources.get(id);
+	}
+
+	addSource(id, source) {
+		this.sources.set(id, {
+			...source,
+			setData(data) {
+				this.data = data;
+			},
+		});
+	}
+
+	addLayer(layer, beforeId) {
+		const beforeIndex = beforeId
+			? this.layers.findIndex((candidate) => candidate.id === beforeId)
+			: -1;
+		this.layers.splice(
+			beforeIndex < 0 ? this.layers.length : beforeIndex,
+			0,
+			{ ...layer, layout: layer.layout || {} },
+		);
 	}
 
 	getStyle() {
@@ -181,6 +208,13 @@ const LAGOS_POLYGON = [
 	[10, 14],
 	[10, 10],
 ];
+const OGUN_POLYGON = [
+	[20, 20],
+	[24, 20],
+	[24, 24],
+	[20, 24],
+	[20, 20],
+];
 
 test("the active state layer starts hidden while muted boundaries stay visible", () => {
 	const map = new FakeMap();
@@ -193,23 +227,54 @@ test("the active state layer starts hidden while muted boundaries stay visible",
 
 test("state selection filters admin1Name and keeps the active layer above muted boundaries", () => {
 	const map = new FakeMap([polygonFeature("Rivers", RIVERS_POLYGON)]);
-	withCachedAdminBounds([polygonFeature("Rivers", RIVERS_POLYGON)], () => {
-		registerStateHighlighting(map);
-		setActiveStateForCluster(map, [6, 6]);
-		map.fire("idle");
-	});
+	withCachedAdminBounds(
+		[
+			polygonFeature("Rivers", RIVERS_POLYGON),
+			polygonFeature("Lagos", LAGOS_POLYGON),
+			polygonFeature("Ogun", OGUN_POLYGON),
+		],
+		() => {
+			registerStateHighlighting(map);
+			setActiveStateForCluster(map, [6, 6]);
+			map.fire("idle");
+		},
+	);
 
 	assert.deepEqual(map.filter, ["==", ["get", "admin1Name"], "Rivers"]);
 	assert.equal(map.filterLayerId, "nga-state-admin-bounds-active");
 	assert.equal(map.getLayer("nga-state-admin-bounds-active").layout.visibility, "visible");
 	assert.equal(map.getLayer("nga-state-admin-bounds-muted").layout.visibility, "visible");
+	const stateFillLayer = map.getLayer("cluster-active-state-fill");
+	assert.equal(stateFillLayer.type, "fill");
+	assert.equal(stateFillLayer.paint["fill-color"], "#f1f8e9");
+	assert.deepEqual(
+		map.getSource("cluster-active-state-fill-source").data.features,
+		[
+			polygonFeature("Lagos", LAGOS_POLYGON),
+			polygonFeature("Ogun", OGUN_POLYGON),
+		],
+	);
+	assert.ok(
+		map.layers.findIndex((layer) => layer.id === "nga-state-admin-bounds-muted") <
+			map.layers.findIndex((layer) => layer.id === "cluster-active-state-fill"),
+	);
+	assert.ok(
+		map.layers.findIndex((layer) => layer.id === "cluster-active-state-fill") <
+			map.layers.findIndex((layer) => layer.id === "nga-state-admin-bounds-active"),
+	);
 	assert.deepEqual(map.cameraForBoundsCall.bounds, [[4, 4], [8, 8]]);
 	assert.equal(map.cameraForBoundsCall.options.padding.top, 38);
-	assert.equal(map.cameraForBoundsCall.options.pitch, 0);
+	assert.equal(map.cameraForBoundsCall.options.pitch, 56);
 	assert.equal(map.easeToCall.zoom, 7);
-	assert.equal(map.easeToCall.pitch, 0);
+	assert.equal(map.easeToCall.pitch, 56);
 	assert.equal(map.easeToCall.bearing, map.bearing);
 	assert.equal(map.easeToCall.duration, 700);
+	map.fire("moveend");
+	assert.equal(map.easeToCall.pitch, 0);
+	assert.equal(map.easeToCall.duration, 1750);
+	map.fire("moveend");
+	assert.equal(map.easeToCall.pitch, 56);
+	assert.equal(map.easeToCall.duration, 1750);
 	assert.ok(
 		map.layers.findIndex((layer) => layer.id === "nga-state-admin-bounds-active") >
 			map.layers.findIndex((layer) => layer.id === "nga-state-admin-bounds-muted"),
@@ -245,7 +310,11 @@ test("state bounds that need a zoom below 6 keep the camera at zoom 6", () => {
 
 	assert.equal(map.easeToCall.zoom, 6);
 	assert.deepEqual(map.easeToCall.center, [6, 6]);
+	assert.equal(map.easeToCall.pitch, 56);
+	map.fire("moveend");
 	assert.equal(map.easeToCall.pitch, 0);
+	map.fire("moveend");
+	assert.equal(map.easeToCall.pitch, 56);
 });
 
 test("the cluster center resolves the matching admin1Name and fits that full state", () => {
@@ -377,21 +446,38 @@ test("a cluster center outside Nigerian state boundaries leaves the active layer
 test("clearing and style reloads preserve the active-layer visibility contract", () => {
 	const map = new FakeMap([polygonFeature("Rivers", RIVERS_POLYGON)]);
 	registerStateHighlighting(map);
-	withCachedAdminBounds([polygonFeature("Rivers", RIVERS_POLYGON)], () => {
-		setActiveStateForCluster(map, [6, 6]);
-		map.fire("idle");
-		setActiveState(map, null);
+	withCachedAdminBounds(
+		[
+			polygonFeature("Rivers", RIVERS_POLYGON),
+			polygonFeature("Lagos", LAGOS_POLYGON),
+		],
+		() => {
+			setActiveStateForCluster(map, [6, 6]);
+			map.fire("idle");
+			setActiveState(map, null);
 
-		assert.equal(map.getLayer("nga-state-admin-bounds-active").layout.visibility, "none");
-		assert.equal(map.getLayer("nga-state-admin-bounds-muted").layout.visibility, "visible");
+			assert.equal(map.getLayer("nga-state-admin-bounds-active").layout.visibility, "none");
+			assert.equal(map.getLayer("nga-state-admin-bounds-muted").layout.visibility, "visible");
+			assert.deepEqual(
+				map.getSource("cluster-active-state-fill-source").data.features,
+				[],
+			);
+			assert.equal(map.getLayer("cluster-active-state-fill").layout.visibility, "none");
 
-		map.loaded = false;
-		setActiveState(map, "Rivers");
-		map.loaded = true;
-		map.fire("style.load");
-		map.fire("idle");
-	});
+			map.loaded = false;
+			map.layers = map.layers.filter((layer) => layer.id !== "cluster-active-state-fill");
+			map.sources.delete("cluster-active-state-fill-source");
+			setActiveState(map, "Rivers");
+			map.loaded = true;
+			map.fire("style.load");
+			map.fire("idle");
+		},
+	);
 
 	assert.deepEqual(map.filter, ["==", ["get", "admin1Name"], "Rivers"]);
 	assert.equal(map.getLayer("nga-state-admin-bounds-active").layout.visibility, "visible");
+	assert.deepEqual(
+		map.getSource("cluster-active-state-fill-source").data.features,
+		[polygonFeature("Lagos", LAGOS_POLYGON)],
+	);
 });
