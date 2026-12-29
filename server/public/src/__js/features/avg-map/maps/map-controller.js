@@ -432,7 +432,8 @@ const LeafletMapsSetup = ((baseMap, featDetailMap) => {
 		switch (true) {
 			case currMapZoom < 7.5:
 				// styleKey = "mapbox-satellite";
-				styleKey = "opentopomap-topographic";
+				// styleKey = "opentopomap-topographic";
+				styleKey = "bing-aerial";
 				break;
 			case currMapZoom >= 7.5 && currMapZoom <= 10.5:
 				styleKey = "opentopomap-topographic";

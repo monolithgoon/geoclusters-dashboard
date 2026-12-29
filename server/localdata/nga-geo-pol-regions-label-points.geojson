@@ -1,0 +1,132 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "regionName": "northCentral",
+        "admin1Names": [
+          "Benue",
+          "Federal Capital Territory",
+          "Kogi",
+          "Kwara",
+          "Nasarawa",
+          "Niger",
+          "Plateau"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.684840442000052,
+          8.908370233500051
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "regionName": "northEast",
+        "admin1Names": [
+          "Adamawa",
+          "Bauchi",
+          "Borno",
+          "Gombe",
+          "Taraba",
+          "Yobe"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.703942854000047,
+          10.108135163000043
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "regionName": "northWest",
+        "admin1Names": [
+          "Kaduna",
+          "Katsina",
+          "Kano",
+          "Kebbi",
+          "Sokoto",
+          "Jigawa",
+          "Zamfara"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.048307083000054,
+          11.447529934000045
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "regionName": "southEast",
+        "admin1Names": [
+          "Abia",
+          "Anambra",
+          "Ebonyi",
+          "Enugu",
+          "Imo"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.541486874000043,
+          5.970002930500044
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "regionName": "south",
+        "admin1Names": [
+          "Akwa Ibom",
+          "Bayelsa",
+          "Cross River",
+          "Delta",
+          "Edo",
+          "Rivers"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.755329970000048,
+          6.120709925000028
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "regionName": "southWest",
+        "admin1Names": [
+          "Ekiti",
+          "Lagos",
+          "Osun",
+          "Ondo",
+          "Ogun",
+          "Oyo"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.338781692500049,
+          7.543395390500052
+        ]
+      }
+    }
+  ]
+}

@@ -135,6 +135,19 @@ block landing-page
 
   //- CONTAINER FOR THE LANDING PAGE MAPBOX MAP
   #landing_page_map_container
+  aside#landing_map_diagnostics.landing-map-diagnostics(aria-label="Map camera diagnostics")
+    h2.landing-map-diagnostics-title Map camera
+    dl
+      dt Lat
+      dd#landing_map_latitude 0.00000
+      dt Lng
+      dd#landing_map_longitude 0.00000
+      dt Bearing
+      dd#landing_map_bearing 0.00°
+      dt Pitch
+      dd#landing_map_pitch 0.00°
+      dt Zoom
+      dd#landing_map_zoom 0.00
 
   script(type='module').
 
@@ -159,22 +172,41 @@ block landing-page
       const LANDING_PAGE_MAP = new mapboxgl.Map({
         attribution: ATTRIBUTION.APP_DEVELOPER_NAME,
         container: `landing_page_map_container`,
-        style: `mapbox://styles/monolithgoon/ckqat05ss033418qmildmyau2`,
+        //- style: `mapbox://styles/monolithgoon/ckqat05ss033418qmildmyau2`,
+        style: `mapbox://styles/monolithgoon/caimrcfxrc7me5yrtyglcrp79`,
         accessToken: MAPS_API_TOKENS.LANDING_PAGE.MAPBOX,
-        center: [3.947, 8.134],
-        pitch: 59,
-        bearing: -2,
-        zoom: 6.5,
+        //- center: [6.947, 6.134],
+        //- center: [6.67174, 7.91222],
+        //- pitch: 50,
+        //- bearing: 0,
+        //- zoom: 6.45,
+        center: [7.10477, 7.74409],
+        pitch: 48.5,
+        bearing: 0,
+        zoom: 6.45,
 
-        //- 3D ELEVATION MAP SHOWING CLUSTER IN YOLA, NIGERIA
-
-        //- center: [11.65872, 10.30595],
-        //- center: [12.63872, 10.30595],
-        //- pitch: 70,
-        //- bearing: 65,
-        //- zoom: 11.88,
-        //- zoom: 12.4,
       });
+      const mapDiagnostics = {
+        container: document.getElementById("landing_map_diagnostics"),
+        latitude: document.getElementById("landing_map_latitude"),
+        longitude: document.getElementById("landing_map_longitude"),
+        bearing: document.getElementById("landing_map_bearing"),
+        pitch: document.getElementById("landing_map_pitch"),
+        zoom: document.getElementById("landing_map_zoom"),
+      };
+      const updateMapDiagnostics = () => {
+        const center = LANDING_PAGE_MAP.getCenter();
+        mapDiagnostics.latitude.textContent = center.lat.toFixed(5);
+        mapDiagnostics.longitude.textContent = center.lng.toFixed(5);
+        mapDiagnostics.bearing.textContent = `${LANDING_PAGE_MAP.getBearing().toFixed(2)}°`;
+        mapDiagnostics.pitch.textContent = `${LANDING_PAGE_MAP.getPitch().toFixed(2)}°`;
+        mapDiagnostics.zoom.textContent = LANDING_PAGE_MAP.getZoom().toFixed(2);
+        mapDiagnostics.container.classList.add("is-ready");
+      };
+
+      updateMapDiagnostics();
+      LANDING_PAGE_MAP.on("move", updateMapDiagnostics);
+
       const welcomePaneHeader = document.querySelector(`.welcome-pane-header`);
       if (welcomePaneHeader && !window.matchMedia(`(prefers-reduced-motion: reduce)`).matches) {
         let targetContourShiftX = 0;

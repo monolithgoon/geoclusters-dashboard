@@ -34,6 +34,30 @@
    text-shadow: none;
 }
 
+.landing-map-diagnostics {
+   display: none;
+   visibility: hidden;
+}
+
+.landing-map-diagnostics dl {
+   display: grid;
+   grid-template-columns: 1fr auto;
+   gap: .3rem .8rem;
+   margin: 0;
+   font-family: 'IBM Plex Sans', sans-serif;
+   font-size: .75rem;
+}
+
+.landing-map-diagnostics dt,
+.landing-map-diagnostics dd {
+   margin: 0;
+}
+
+.landing-map-diagnostics dd {
+   font-variant-numeric: tabular-nums;
+   text-align: right;
+}
+
 .floating-pane {
    display: none;
 }
@@ -612,6 +636,35 @@ button,
 
    #landing_page_map_container {
       z-index: var(--z-index-500);
+   }
+
+   .landing-map-diagnostics {
+      position: fixed;
+      top: 72px;
+      right: 12px;
+      z-index: 502;
+      display: grid;
+      gap: .35rem;
+      min-width: 150px;
+      padding: .6rem .75rem;
+      border: 1px solid rgba(255, 255, 255, .35);
+      background: rgba(15, 23, 42, .82);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .28);
+      color: white;
+      pointer-events: none;
+   }
+
+   .landing-map-diagnostics.is-ready {
+      visibility: visible;
+   }
+
+   .landing-map-diagnostics-title {
+      margin: 0;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
    }
 
    @supports (-webkit-backdrop-filter: none) or (backdrop-filter: none) {

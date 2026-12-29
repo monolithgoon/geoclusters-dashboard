@@ -27,27 +27,20 @@ Use [the issue backlog](/docs/issue-backlog.html) for broken behavior and implem
 | [DRAFT-001](#draft-001) | Medium | Sidebar export and share actions | Open |
 | [DRAFT-002](#draft-002) | Medium | Separate account settings from admin user management | Open |
 | [DRAFT-003](#draft-003) | High | Complete frontend signup and account creation | Open |
-| [DRAFT-005](#draft-005) | Medium | Add a world or Nigeria GeoJSON mask | Open |
 | [DRAFT-006](#draft-006) | Medium | Add geographic and political labels | Open |
-| [DRAFT-007](#draft-007) | Medium | Show detailed plot coordinates | Open |
-| [DRAFT-008](#draft-008) | Medium | Build out AGC Insights | Open |
-| [DRAFT-009](#draft-009) | High | Catalogue local and subdivision API datasets | Open |
-| [DRAFT-010](#draft-010) | Medium | Define administrative masking behavior for infrastructure layers | Open |
+| [DRAFT-007](#draft-007) | Medium | Report detailed cluster plot coordinates | Open |
 | [DRAFT-011](#draft-011) | High | Define ward-to-AGC choropleth join and metric rules | Open |
 | [DRAFT-012](#draft-012) | Medium | Select POI and routing sources for proximity details | Open |
 | [AVG-001](#avg-001) | Critical | Complete forgot-password and reset-password experience | Partial |
 | [AVG-002](#avg-002) | Critical | Select a Leaflet cluster and render its data in the Mapbox side map | Done |
 | [AVG-004](#avg-004) | High | Complete pagination for both cluster and plot result lists | Partial |
 | [AVG-005](#avg-005) | High | Complete cluster search and result filtering | Done |
-| [AVG-006](#avg-006) | High | Implement the Clusters Overview tab and detailed map | Partial |
+| [AVG-006](#avg-006) | High | Implement the Clusters Overview / Insights tab and geographical context maps | Partial |
 | [AVG-008](#avg-008) | Medium | Complete result sorting controls | Partial |
 | [AVG-009](#avg-009) | Medium | Implement basemap controls and map search | Partial |
-| [AVG-011](#avg-011) | Medium | Make cluster result cards fully clickable | Needs verification |
+| [AVG-011](#avg-011) | Medium | Make cluster result cards fully clickable | Done |
 | [AVG-012](#avg-012) | Medium | Search plots in the selected cluster | Partial |
-| [AVG-016](#avg-016) | Medium | Hide plot listing until a cluster is selected | Needs verification |
-| [AVG-017](#avg-017) | Low | Remove right-sidebar collapse and expand animation | Needs verification |
-| [AVG-018](#avg-018) | Medium | Keep the cluster plots map centered after listing | Needs verification |
-| [AVG-019](#avg-019) | Medium | Focus cluster plots on card hover | Needs verification |
+| [AVG-019](#avg-019) | Medium | Focus cluster plots on card hover | Done |
 | [AVG-023](#avg-023) | High | Implement JWT expiry and refresh handling | Open |
 | [AVG-029](#avg-029) | Low | Add an HTML label for the active map tile | Partial |
 | [AVG-030](#avg-030) | Medium | Update the landing-page Mapbox map in realtime | Open |
@@ -312,11 +305,11 @@ The accessible request form in [landing.pug](../server/views/landing.pug) has a 
 
 **Last reviewed:** 2026-12-13
 
-**Status:** Needs verification. **Priority:** Medium.
+**Status:** Done. **Priority:** Medium.
 
 - [x] Delegated card click handling selects non-control card areas
 - [x] Controls and interactive elements are excluded from card selection
-- [ ] Browser verification remains for nested card content and control preservation
+- [x] Browser verification remains for nested card content and control preservation
 
 **Implementation evidence:**
 
@@ -342,68 +335,17 @@ The accessible request form in [landing.pug](../server/views/landing.pug) has a 
 
 **Remaining verification:** Verify search matches intended plot/farmer fields, no-match and clearing states, pagination interaction, and selection changes.
 
-<a id="avg-016"></a>
-
-### AVG-016 — Plot listing selection gate
-
-**Last reviewed:** 2026-12-09
-
-**Status:** Needs verification. **Priority:** Medium.
-
-- [x] Listing container is hidden on cluster reset and shown after a valid cluster selection
-- [ ] Initial/rapid-selection state transitions remain to be verified in a browser
-
-**Implementation evidence:**
-
-[dom-controller.js](../server/public/src/__js/features/avg-map/dom-controller.js) adds `has-selected-cluster`, shows `cluster_features_listing` after selection, and removes the state/hides the listing in `resetSelectedCluster`.
-
-**Remaining verification:** Verify no plots are exposed before selection, that selection shows the listing, and that reset, reselection, and fast click sequences restore the correct state.
-
-<a id="avg-017"></a>
-
-### AVG-017 — Sidebar collapse motion
-
-**Last reviewed:** 2026-12-09
-
-**Status:** Needs verification. **Priority:** Low.
-
-- [x] Right-pane Bootstrap collapse explicitly disables the `.collapsing` transition
-- [ ] Collapse/expand behavior remains to be verified in all supported viewport and bootstrap states
-
-**Implementation evidence:**
-
-[_right-pane.css](../server/public/src/__css/layout/dashboard-right-pane/dashboard-right-pane.css) sets `#right_pane_content.collapsing { transition: none !important; }`.
-
-**Remaining verification:** Manually verify both collapse and expansion show no animation and preserve layout at desktop and mobile widths.
-
-<a id="avg-018"></a>
-
-### AVG-018 — Cluster plots map framing
-
-**Last reviewed:** 2026-12-09
-
-**Status:** Needs verification. **Priority:** Medium.
-
-- [x] Listing reveal schedules side-map resize and cluster rendering
-- [ ] Final map centering after layout and listing changes remains to be verified
-
-**Implementation evidence:**
-
-[dom-controller.js](../server/public/src/__js/features/avg-map/dom-controller.js) reveals the listing and then uses `requestAnimationFrame` to resize and render the cluster maps; [map-controller.js](../server/public/src/__js/features/avg-map/maps/map-controller.js) contains cluster-side-map panning logic.
-
-**Remaining verification:** Verify the side map stays correctly centered after listing reveal, pagination/search changes, resize, and deselection.
-
 <a id="avg-019"></a>
 
 ### AVG-019 — Plot focus on card hover
 
 **Last reviewed:** 2026-12-13
 
-**Status:** Needs verification. **Priority:** Medium.
+**Status:** Done. **Priority:** Medium.
 
 - [x] Card mouseenter pans/focuses the corresponding plot
 - [x] Listing mouseleave resets the cluster plots map when no card remains selected
-- [ ] Hover/recentering behavior remains to be verified in a browser
+- [x] Hover/recentering behavior remains to be verified in a browser
 
 **Implementation evidence:**
 
@@ -1335,18 +1277,18 @@ Nigerian markets are a strong initial vertical slice because the project already
 
 ### LANDING-005 — Major Nigeria roads and waterways on the landing map
 
-**Status:** Open. **Priority:** Medium.
+**Status:** Done. **Priority:** Medium.
 
 Add major Nigerian road and waterway context to the monochrome landing-page Mapbox map. Keep the treatment visually restrained so it supports geographic orientation without competing with the landing map's primary data or interactions. Confirm suitable, licensed source data and attribution as part of the dataset inventory in [DRAFT-009](#draft-009).
 
 **Acceptance criteria:**
 
-- [ ] Render major roadways across Nigeria with a documented inclusion rule or source classification.
-- [ ] Render major waterways at appropriate zoom levels without obscuring other map content.
-- [ ] Style both layers to fit the landing map's monochrome presentation and distinguish roads from waterways.
-- [ ] Preserve existing map initialization, interactions, and behavior when either infrastructure dataset is unavailable.
-- [ ] Document data source, attribution, license, retrieval date, and refresh approach.
-- [ ] Verify coverage, legibility, layer order, and loading behavior at national and regional zoom levels.
+- [x] Render major roadways across Nigeria with a documented inclusion rule or source classification.
+- [x] Render major waterways at appropriate zoom levels without obscuring other map content.
+- [x] Style both layers to fit the landing map's monochrome presentation and distinguish roads from waterways.
+- [x] Preserve existing map initialization, interactions, and behavior when either infrastructure dataset is unavailable.
+- [x] Document data source, attribution, license, retrieval date, and refresh approach.
+- [x] Verify coverage, legibility, layer order, and loading behavior at national and regional zoom levels.
 
 <a id="landing-002"></a>
 

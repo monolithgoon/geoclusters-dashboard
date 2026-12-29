@@ -223,7 +223,7 @@ The active [server/views/](../server/views/) templates already reference reorgan
 
 **Acceptance criteria:** The left-pane shell remains in `layout/dashboard-left-pane/dashboard-left-pane.css`, while independently cohesive result-card, result-control, modal, and crop-pill styles live in named files under `layout/dashboard-left-pane/components/`. Shared component variables are declared close to their consumers in `components/variables.css`; component-specific variables stay with their component. Existing selectors and rendered behavior remain unchanged.
 
-**Implementation evidence:** The [dashboard-left-pane layout subdirectory](../server/public/src/__css/layout/dashboard-left-pane/) contains the pane shell plus `result-item-card.css`, `result-item-controls.css`, `crop-pills.css`, `result-item-modal.css`, and shared `variables.css`. The former top-level `dashboard-left-pane-detail.css` and `dashboard-left-pane.css` paths have been removed or de-referenced.
+**Implementation evidence:** The [dashboard-left-pane layout subdirectory](../server/public/src/__css/layout/dashboard-left-pane/) contains the pane shell plus `result-item-card.css`, `result-item-controls.css`, `modal-crop-pills.css`, `result-item-modal.css`, and shared `variables.css`. The former top-level `dashboard-left-pane-detail.css` and `dashboard-left-pane.css` paths have been removed or de-referenced.
 
 **Remaining verification:** Audit `dashboard-left-pane.css` and `result-item-modal.css` for remaining unrelated responsibilities, then browser-check search, filters, pagination, result cards, selection controls, crop pills, modal tabs, gallery, and carousel behavior.
 

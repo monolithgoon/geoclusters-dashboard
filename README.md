@@ -9,7 +9,7 @@
 ## Key Features
 
 - [x] **Field coverage at a glance.** Replaces scattered spreadsheets with a unified Leaflet/Mapbox view, surfacing active farm clusters and coverage gaps immediately.
-- [x] **Seven geographic layers, one view.** Overlays farm data on national, regional, state, LGA, ward, market, and waterway layers to support decisions at any scale.
+- [x] **Seven geographic layers, one view.** Overlays farm data on national, regional, state, LGA, ward, market, and waterway layers to support decisions at any scale. Cluster-result state highlighting and full-boundary camera fitting are implemented and covered by `server/public/src/__js/features/avg-map/maps/mapbox/state-highlight-controller.test.js` (`the cluster center resolves the matching admin1Name and fits that full state`); verify the rendered highlight and camera transition in a browser.
 - [ ] **Live cluster updates — Needs verification.** The dashboard starts a recursive polling worker and checks for newly available parcelized clusters (`server/public/src/__js/app.js`, `server/public/src/__js/features/avg-map/controllers/parcelized-clusters-controller.js`), but its cache merge references an undefined `collectionName` and `renderNewClusters` is empty. Verify in a browser that a new cluster reaches the map and sidebar without a reload; the separate server cache worker runs at startup (`server/server.js`, `server/workers/cache-geoclusters-api-data.js`).
 - [x] **Offline-resilient.** Local caching of cluster summaries and GeoJSON keeps maps rendering when upstream sources or field connectivity drop.
 - [x] **Swappable basemaps.** Isolated provider modules make switching basemaps a configuration change, not a rewrite.
@@ -559,7 +559,7 @@ https://cdn.jsdelivr.net/npm/uikit@3.6.21/dist/js/uikit.min.js
 https://cdn.jsdelivr.net/npm/uikit@3.6.21/dist/js/uikit-icons.min.js
 ```
 - Generated diagram watchers are available through the `diagram:watch:*` npm scripts.
-- The repository has focused dependency-resolution tests in `scripts/resolve-js-dependencies.test.js` (`resolves static, re-exported, dynamic, and CommonJS local dependencies recursively`; `reports unresolved relative imports instead of silently omitting dependencies`), but no application-level test suite or lint script.
+- The repository has focused dependency-resolution tests in `scripts/resolve-js-dependencies.test.js` (`resolves static, re-exported, dynamic, and CommonJS local dependencies recursively`; `reports unresolved relative imports instead of silently omitting dependencies`) and targeted application-module tests in `server/public/src/__js/features/avg-map/maps/mapbox/state-highlight-controller.test.js` (`the cluster center resolves the matching admin1Name and fits that full state`) and `server/public/src/__js/features/avg-map/markup/cluster-result-modal/crop-pills.test.js` (`crop pills render area, harvest, calendar, and multiple price sources`; `price rotation supports manual and timed changes and cleans up`). There is no unified application test suite or lint script.
 
 ## Deployment
 
@@ -592,4 +592,4 @@ The repository currently includes no Docker or Docker Compose configuration. Dep
 4. Verify the affected routes and browser behavior.
 5. Document configuration or route changes in this README.
 
-Last reviewed: 2026-12-25
+Last reviewed: 2026-12-29

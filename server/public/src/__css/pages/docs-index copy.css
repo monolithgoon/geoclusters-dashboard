@@ -1,0 +1,488 @@
+
+.docs-index-page {
+	grid-template-columns: minmax(0, 1fr);
+	height: 100vh;
+	height: 100dvh;
+	overflow: hidden;
+	background: #fff;
+	color: #222;
+	font-family: "Roboto", sans-serif;
+}
+
+.docs-main {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr);
+	height: 100%;
+	min-height: 0;
+	overflow: hidden;
+	background: #fff;
+}
+
+.docs-header {
+	min-height: 3rem;
+	padding: 0.6rem clamp(1rem, 3vw, 2.5rem);
+	border-color: #bcbcbc;
+	background: #fff;
+	color: #555;
+}
+
+.docs-header a {
+	color: #222;
+}
+
+.docs-content {
+	display: grid;
+	grid-template-rows: auto auto auto;
+	align-content: start;
+	gap: clamp(0.75rem, 2vh, 1.25rem);
+	width: 100%;
+	max-width: 1280px;
+	height: 100%;
+	min-height: 0;
+	margin: 0 auto;
+	padding: clamp(0.75rem, 2vh, 1.5rem) clamp(1rem, 3vw, 2.5rem);
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+
+/* =========================================
+   HERO
+   ========================================= */
+
+.docs-hero {
+	position: relative;
+	display: flex;
+	min-height: 9.5rem;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem;
+	overflow: hidden;
+	margin: 0;
+	padding: 1.25rem clamp(1.25rem, 3vw, 2.25rem);
+	border: 1px solid #176b3a;
+	background:
+		linear-gradient(135deg, rgb(255 255 255 / 98%) 0 62%, rgb(235 245 237 / 95%) 100%),
+		#fff;
+}
+
+.docs-hero::after {
+	position: absolute;
+	top: -7rem;
+	right: 2rem;
+	width: 18rem;
+	height: 18rem;
+	border: 1px solid rgb(23 107 58 / 20%);
+	border-radius: 50%;
+	box-shadow: 0 0 0 2rem rgb(23 107 58 / 4%), 0 0 0 4rem rgb(23 107 58 / 3%);
+	content: "";
+	pointer-events: none;
+}
+
+.docs-hero-copy {
+	position: relative;
+	z-index: 1;
+	max-width: 42rem;
+	margin: 0;
+}
+
+.docs-eyebrow {
+	margin: 0 0 0.35rem;
+	color: #176b3a;
+	font-size: 0.62rem;
+	font-weight: 700;
+	letter-spacing: 0.13em;
+}
+
+.docs-hero h1 {
+	margin: 0;
+	color: #1c2821;
+	font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+	font-weight: 650;
+	letter-spacing: -0.05em;
+	line-height: 1.05;
+}
+
+.docs-hero-copy > p:last-child {
+	margin: 0.55rem 0 0;
+	color: #4f5c53;
+	font-size: 0.86rem;
+	line-height: 1.45;
+}
+
+.docs-content .docs-hero-link {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 0.65rem;
+	padding: 0.65rem 0.8rem;
+	border: 1px solid #176b3a;
+	background: #176b3a;
+	color: #fff;
+	font-size: 0.78rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.docs-content .docs-hero-link:hover {
+	background: #125b30;
+	color: #fff;
+}
+
+.docs-content .docs-hero-link:focus-visible,
+.docs-wire-link:focus-visible,
+.docs-header a:focus-visible {
+	outline: 2px solid #176b3a;
+	outline-offset: 3px;
+}
+
+.docs-chevron {
+	width: 1.2rem;
+	height: 1.2rem;
+	flex: 0 0 auto;
+	fill: none;
+	stroke: currentColor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 1.5;
+}
+
+.docs-hero-link .docs-chevron {
+	width: 1rem;
+	height: 1rem;
+}
+
+/* =========================================
+   DOCUMENTATION NAVIGATION
+   ========================================= */
+
+.docs-index-grid {
+	display: grid;
+	grid-template-columns: 1fr 1.25fr 1fr;
+	align-items: start;
+	gap: clamp(0.55rem, 1.3vw, 1rem);
+	min-height: 0;
+}
+
+.docs-section {
+	display: flex;
+	min-width: 0;
+	flex-direction: column;
+	margin: 0;
+	padding: 0.75rem;
+	border: 1px solid #737373;
+}
+
+.docs-section-heading {
+	margin: 0 0 0.65rem;
+}
+
+.docs-link-number {
+	color: #666;
+	font-family: "Roboto Mono", Consolas, monospace;
+	font-size: 0.85rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.docs-section-heading h2 {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	color: #222;
+	font-size: 0.95rem;
+	font-weight: 600;
+}
+
+.docs-link-list {
+	display: grid;
+	align-content: start;
+	gap: 0.4rem;
+}
+
+.docs-content .docs-wire-link {
+	display: grid;
+	grid-template-columns: 1.5rem minmax(0, 1fr) 1rem;
+	align-items: center;
+	gap: 0.4rem;
+	min-height: 2.75rem;
+	padding: 0.45rem 0.55rem;
+	border: 1px solid #bcbcbc;
+	color: #222;
+	font-size: 0.85rem;
+	line-height: 1.3;
+	text-decoration: none;
+}
+
+.docs-content .docs-wire-link:hover {
+	border-style: dashed;
+	border-color: #333;
+	background: #fafafa;
+	color: #111;
+}
+
+/* =========================================
+   UPDATES TIMELINE
+   ========================================= */
+
+.docs-timeline {
+	position: relative;
+	padding: 1rem;
+	border: 1px solid #737373;
+	background:
+		linear-gradient(90deg, #fafafa 1px, transparent 1px),
+		linear-gradient(#fafafa 1px, transparent 1px),
+		#fff;
+	background-size: 18px 18px;
+	max-width: 50rem;
+}
+
+.docs-timeline-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 0.9rem;
+	/* padding-bottom: 0.75rem; */
+	/* border-bottom: 1px solid #bcbcbc; */
+}
+
+.docs-timeline-heading h2 {
+	margin: 0;
+	color: #222;
+	font-size: 0.95rem;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+}
+
+.docs-timeline-heading-meta {
+	color: #777;
+	font-family: "Roboto Mono", Consolas, monospace;
+	font-size: 0.62rem;
+	letter-spacing: 0.08em;
+}
+
+.docs-timeline-list {
+	position: relative;
+	display: grid;
+	gap: 0.65rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Vertical dotted connector */
+.docs-timeline-list::before {
+	position: absolute;
+	top: 1.25rem;
+	bottom: 1.25rem;
+	left: 0.77rem;
+	border-left: 1.5px dotted #999;
+	content: "";
+}
+
+/* Individual timeline entry */
+.docs-content .docs-timeline-list > .docs-timeline-day {
+	position: relative;
+	display: grid;
+	grid-template-columns: 1.6rem minmax(0, 1fr);
+	align-items: stretch;
+	gap: 0.65rem;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	list-style: none;
+}
+
+/* Numbered timeline node */
+.docs-content .docs-timeline-list > .docs-timeline-day::before {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	width: 1.55rem;
+	height: 1.55rem;
+	align-items: center;
+	justify-content: center;
+	align-self: start;
+	margin-top: 0.65rem;
+	border: 1px solid #888;
+	border-radius: 50%;
+	background: #fff;
+	color: #555;
+	font-family: "Roboto Mono", Consolas, monospace;
+	font-size: 0.7rem;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	content: attr(data-index);
+}
+
+/* Entry metadata */
+.docs-timeline-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.45rem 0.7rem;
+	grid-column: 2;
+	margin: 0;
+	padding: 0.7rem 0.75rem 0;
+	border: 1px solid #bcbcbc;
+	border-bottom: 0;
+	background: #fff;
+}
+
+.docs-timeline-age {
+	color: #176b3a;
+	/* font-family: "Roboto Mono", Consolas, monospace; */
+	font-size: 0.850rem;
+	font-weight: 700;
+	/* letter-spacing: 0.055em; */
+}
+
+.docs-timeline-meta time {
+	margin-left: auto;
+	color: #777;
+	font-family: "Roboto Mono", Consolas, monospace;
+	font-size: 0.80rem;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Entry description */
+.docs-content .docs-timeline-copy {
+	grid-column: 2;
+	margin: 0;
+	padding: 0.4rem 0.75rem 0.8rem;
+	border: 1px solid #bcbcbc;
+	border-top: 0;
+	background: #fff;
+	color: #4f5c53;
+	font-size: 0.88rem;
+	line-height: 1.55;
+}
+
+/* Latest update */
+.docs-content .docs-timeline-list > .docs-timeline-day.is-latest::before {
+	border-color: #176b3a;
+	background: #176b3a;
+	color: #fff;
+}
+
+.docs-content .docs-timeline-list > .docs-timeline-day.is-latest .docs-timeline-meta,
+.docs-content .docs-timeline-list > .docs-timeline-day.is-latest .docs-timeline-copy {
+	border-color: #176b3a;
+}
+
+/* Subtle hover */
+.docs-content .docs-timeline-list > .docs-timeline-day:hover .docs-timeline-meta,
+.docs-content .docs-timeline-list > .docs-timeline-day:hover .docs-timeline-copy {
+	border-color: #737373;
+	background-color: #fafafa;
+}
+
+/* =========================================
+   RESPONSIVE — TABLET
+   ========================================= */
+
+@media screen and (max-width: 760px) {
+	.docs-index-page {
+		overflow: auto;
+	}
+
+	.docs-main {
+		min-height: 100%;
+		height: auto;
+		overflow: visible;
+	}
+
+	.docs-content {
+		grid-template-rows: auto auto auto;
+		height: auto;
+		overflow: visible;
+		padding-block: 0.75rem;
+	}
+
+	.docs-hero {
+		min-height: 0;
+		align-items: flex-start;
+	}
+
+	.docs-hero::after {
+		right: -9rem;
+	}
+
+	.docs-index-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* =========================================
+   RESPONSIVE — MOBILE
+   ========================================= */
+
+@media screen and (max-width: 520px) {
+	.docs-hero {
+		flex-direction: column;
+		gap: 0.9rem;
+		padding: 1rem;
+	}
+
+	.docs-index-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.docs-section {
+		padding: 0.65rem;
+	}
+
+	.docs-timeline {
+		padding: 0.65rem;
+	}
+
+	.docs-timeline-heading-meta {
+		font-size: 0.57rem;
+	}
+
+	.docs-timeline-meta {
+		gap: 0.3rem;
+	}
+
+	.docs-timeline-meta time {
+		font-size: 0.58rem;
+	}
+
+	.docs-content .docs-timeline-copy {
+		font-size: 0.75rem;
+	}
+}
+
+/* =========================================
+   RESPONSIVE — SHORT DESKTOP VIEWPORTS
+   ========================================= */
+
+@media screen and (max-height: 650px) and (min-width: 761px) {
+	.docs-content {
+		gap: 0.6rem;
+		padding-block: 0.6rem;
+	}
+
+	.docs-hero {
+		min-height: 7rem;
+		padding-block: 0.8rem;
+	}
+
+	.docs-section {
+		padding: 0.55rem;
+	}
+
+	.docs-wire-link {
+		min-height: 2.35rem;
+	}
+
+	.docs-timeline {
+		padding: 0.7rem;
+	}
+
+	.docs-timeline-list {
+		gap: 0.45rem;
+	}
+}

@@ -25,7 +25,7 @@ const ACTIVE_STATE_FILL_LAYER_ID = "cluster-active-state-fill";
 /** @constant {string} Very light green fill color. */
 const ACTIVE_STATE_FILL_COLOR = "#f1f8e9";
 /** @constant {number} Opacity of the surrounding-state fill. */
-const INACTIVE_NGA_STATE_FILL_OPACITY = 0.30;
+const INACTIVE_NGA_STATE_FILL_OPACITY = 0.40;
 /** @constant {number} Minimum zoom for state-boundary camera fits. */
 const MIN_STATE_FIT_ZOOM = 6;
 /** @constant {number} Duration of state-boundary camera transitions, in milliseconds. */

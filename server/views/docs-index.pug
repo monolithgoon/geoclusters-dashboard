@@ -1,3 +1,4 @@
+
 extends dashboard-index
 
 mixin rightChevron
@@ -15,20 +16,30 @@ block dashboard
         span /
         span Documentation
 
-      article.readme-content.docs-content
+      article.docs-content
+        //- =====================================
+        //- HERO
+        //- =====================================
+
         section.docs-hero#start-here
           .docs-hero-copy
             p.docs-eyebrow ACTIVE FARM CLUSTER MAP
             h1 Documentation
             p Guides to the AVG Dashboard, its geospatial workflows, technical architecture, and project planning.
+
           a.docs-hero-link(href='/readme')
             span Project overview
             +rightChevron
+
+        //- =====================================
+        //- DOCUMENTATION NAVIGATION
+        //- =====================================
 
         .docs-index-grid
           section.docs-section#product-guides
             .docs-section-heading
               h2 Product guides
+
             nav.docs-link-list(aria-label='Product guides')
               a.docs-wire-link(href='/readme')
                 span.docs-link-number 01
@@ -38,19 +49,23 @@ block dashboard
           section.docs-section#technical-reference
             .docs-section-heading
               h2 Technical reference
+
             nav.docs-link-list(aria-label='Technical reference')
               a.docs-wire-link(href='/docs/diagrams')
                 span.docs-link-number 01
                 span Runtime and architecture diagrams
                 +rightChevron
+
               a.docs-wire-link(href='/docs/diagrams/frontend.html')
                 span.docs-link-number 02
                 span Frontend diagrams
                 +rightChevron
+
               a.docs-wire-link(href='/docs/diagrams/backend.html')
                 span.docs-link-number 03
                 span Backend diagrams
                 +rightChevron
+
               a.docs-wire-link(href='/docs/git')
                 span.docs-link-number 04
                 span Git cheat sheet
@@ -59,16 +74,55 @@ block dashboard
           section.docs-section#planning
             .docs-section-heading
               h2 Planning
+
             nav.docs-link-list(aria-label='Project planning')
               a.docs-wire-link(href='/docs/feature-backlog')
                 span.docs-link-number 01
                 span Feature backlog
                 +rightChevron
+
               a.docs-wire-link(href='/docs/issue-backlog')
                 span.docs-link-number 02
                 span Issue backlog
                 +rightChevron
+
               a.docs-wire-link(href='/docs/decisions.html')
                 span.docs-link-number 03
                 span Architecture decisions
                 +rightChevron
+
+        //- =====================================
+        //- UPDATES TIMELINE
+        //- =====================================
+
+        section.docs-timeline#updates(aria-labelledby='updates-heading')
+
+          .docs-timeline-heading
+            h2#updates-heading Updates timeline
+            span.docs-timeline-heading-meta DECEMBER 2026 / 03 ENTRIES
+
+          ol.docs-timeline-list
+
+            li.docs-timeline-day.is-latest(data-index='03')
+              .docs-timeline-meta
+                span.docs-timeline-age Latest update
+                time(datetime='2026-12-27') DEC 27, 2026
+
+              p.docs-timeline-copy
+                | On cluster selection, the map now fills other Nigerian states subtly, preserves the selected-state boundary, and fits the camera without zooming below 6.
+
+            li.docs-timeline-day(data-index='02')
+              .docs-timeline-meta
+                span.docs-timeline-age 1 day ago
+                time(datetime='2026-12-26') DEC 26, 2026
+
+              p.docs-timeline-copy
+                | Added selected-state boundary highlighting and automatic camera fitting based on the selected cluster's center.
+
+            li.docs-timeline-day(data-index='01')
+              .docs-timeline-meta
+                span.docs-timeline-age 2 days ago
+                time(datetime='2026-12-25') DEC 25, 2026
+
+              p.docs-timeline-copy
+                | Added the documentation landing page with navigation to project guides, technical references, and planning resources.

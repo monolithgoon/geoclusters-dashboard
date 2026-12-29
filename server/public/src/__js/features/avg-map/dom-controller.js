@@ -66,6 +66,7 @@ import {
 	createClusterResultElement,
 } from "./markup/cluster-result.js";
 import { createClusterResultModalMarkup } from "./markup/cluster-result-modal.js";
+import { startCropPriceRotation } from "./markup/cluster-result-modal/crop-pills.js";
 import { createClusterFeatureCard } from "./markup/cluster-feature-card.js";
 import { _clientSideRouter, _navigateTo } from "../../router.js";
 import { GET_DASHBOARD_DOM_ELEMENTS as GET_DOM_ELEMENTS } from "../../shared/utils/ui/get-dashboard-dom-elements.js";
@@ -607,6 +608,7 @@ function initializeClusterResultsControls() {
 		filterToggle.addEventListener("click", () => {
 			const resultModal = GET_DOM_ELEMENTS().resultModalDiv;
 			if (resultModal && getComputedStyle(resultModal).display !== "none") {
+				stopCropPriceRotation();
 				_ManipulateDOM.hideElement(resultModal);
 			}
 
@@ -735,6 +737,7 @@ function initializeClusterResultsControls() {
  * document their return behavior where it is not self-evident.
  */
 function resetSelectedCluster() {
+	stopCropPriceRotation();
 	const selectedCluster = APP_STATE.getRenderedGeoJSON();
 	const dom = GET_DOM_ELEMENTS();
 	activeClusterResult = null;
@@ -975,6 +978,12 @@ document.addEventListener("cluster-plot-map-click", (event) => {
  * because the markup generator may perform asynchronous work.
  */
 let cleanupCropCarousel = null;
+let cleanupCropPriceRotation = null;
+
+function stopCropPriceRotation() {
+	cleanupCropPriceRotation?.();
+	cleanupCropPriceRotation = null;
+}
 
 function initializeCropCarousel(modalDiv) {
 	const cropPills = modalDiv.querySelector(".result-item-modal-crop-pills");
@@ -1074,6 +1083,7 @@ export const _PopulateDOM = ((dom) => {
 		// open modal for clicked cluster
 		clusterDetailsModal: (modalDiv, featureCollection, selectedResult) => {
 			cleanupCropCarousel?.();
+			stopCropPriceRotation();
 			if (clusterLocationMap) setActiveState(clusterLocationMap, null);
 			clusterLocationMap?.remove();
 			clusterLocationMap = null;
@@ -1081,6 +1091,7 @@ export const _PopulateDOM = ((dom) => {
 
 			const clusterProps = featureCollection.properties;
 			modalDiv.innerHTML = createClusterResultModalMarkup(clusterProps);
+			cleanupCropPriceRotation = startCropPriceRotation(modalDiv);
 
 			_ManipulateDOM.blockElement(modalDiv);
 			initializeCropCarousel(modalDiv);
@@ -1146,6 +1157,7 @@ export const _PopulateDOM = ((dom) => {
 			const closeButton = modalDiv.querySelector("#result_item_modal_close_btn");
 			if (closeButton) closeButton.addEventListener(`click`, () => {
 				cleanupCropCarousel?.();
+				stopCropPriceRotation();
 				_ManipulateDOM.hideElement(GET_DOM_ELEMENTS().resultModalDiv);
 				resetSelectedCluster();
 			});
@@ -1673,6 +1685,7 @@ const DelegatePreloadedDOMElementsEvents = ((dom) => {
 					dom.resultModalDiv &&
 					getComputedStyle(dom.resultModalDiv).display !== "none"
 				) {
+					stopCropPriceRotation();
 					_ManipulateDOM.hideElement(dom.resultModalDiv);
 				}
 			};
