@@ -53,9 +53,9 @@ block dashboard
 
       .d-flex.align-items-start
 
-        #v_pills_tab.nav.flex-column.nav-pills.me-3(role='tablist' aria-orientation='vertical')
+        #v-pills-tab.nav.flex-column.nav-pills.me-3(role='tablist' aria-orientation='vertical')
 
-          button#app_sidebar_expand_button.btn.btn-outline(type='button' title='Expand App Sidebar' aria-label='expand app sidebar' aria-controls='' aria-selected='false')
+          button#app-sidebar-expand-button.btn.btn-outline(type='button' title='Expand App Sidebar' aria-label='expand app sidebar' aria-controls='' aria-selected='false')
             span
               img(src='https://img.icons8.com/metro/26/000000/chevron-right.png' alt='Sidebar Toggle Button' srcset='')
               
@@ -63,12 +63,12 @@ block dashboard
             span
               img(src="https://img.icons8.com/windows/28/ffffff/compass.png" alt='Home' srcset='')
               
-          button#v_pills_avg_map_tab.nav-link.active(title='AVG Map' data-bs-toggle='pill' data-bs-target='#v_pills_avg_map_tab_content' type='button' role='tab' aria-controls='v_pills_avg_map_tab_content' aria-selected='true')
+          button#v-pills-avg-map-tab.nav-link.active(title='AVG Map' data-bs-toggle='pill' data-bs-target='#v-pills-avg-map-tab-content' type='button' role='tab' aria-controls='v-pills-avg-map-tab-content' aria-selected='true')
             span
               //- img(src="https://img.icons8.com/wired/24/ffffff/layers.png" alt='AVG Map' srcset='')
               img(src="https://img.icons8.com/ios/28/ffffff/alaska.png" alt='AVG Map' srcset='')
               
-          button#v_pills_manage_clusters_tab.nav-link(title='Manage Clusters' data-bs-toggle='pill' data-bs-target='#v_pills_manage_clusters_tab_content' type='button' role='tab' aria-controls='v_pills_manage_clusters_tab_content' aria-selected='true')
+          button#v-pills-manage-clusters-tab.nav-link(title='Manage Clusters' data-bs-toggle='pill' data-bs-target='#v-pills-manage-clusters-tab-content' type='button' role='tab' aria-controls='v-pills-manage-clusters-tab-content' aria-selected='true')
             span
               img(src="https://img.icons8.com/dotty/28/ffffff/add-database.png" alt='Manage Clusters' srcset='')
               //- span.spinner-grow.spinner-grow-sm.text-primary.notification-badge.red-badge.tiny-badge
@@ -84,13 +84,13 @@ block dashboard
             span
               img(src="https://img.icons8.com/wired/24/ffffff/settings.png")
 
-        #v-pills-tabContent.tab-content
+        #v-pills-tab-content.tab-content
 
           #v-pills-home.tab-pane.fade(role='tabpanel' aria-labelledby='v-pills-home-tab')
             div Home
             a(href="/docs") Documentation
 
-          #v_pills_avg_map_tab_content.tab-pane.show.active(role='tabpanel' aria-labelledby='v_pills_avg_map_tab')
+          #v-pills-avg-map-tab-content.tab-pane.show.active(role='tabpanel' aria-labelledby='v-pills-avg-map-tab')
 
             //- AVG MAP CSS MAIN GRID CONTAINER
             .base-app-grid-container
@@ -1184,7 +1184,7 @@ block dashboard
                 .settings-sidebar-footer
                   button#settings_default_reset_btn.btn.btn-danger RESET TO DEFAULTS
 
-          #v_pills_manage_clusters_tab_content.tab-pane(role='tabpanel' aria-labelledby='v_pills_manage_clusters_tab') Legacy Cluster Import
+          #v-pills-manage-clusters-tab-content.tab-pane(role='tabpanel' aria-labelledby='v-pills-manage-clusters-tab') Legacy Cluster Import
           #v-pills-profile.tab-pane.fade(role='tabpanel' aria-labelledby='v-pills-profile-tab') Profile
           #v-pills-user.tab-pane.fade(role='tabpanel' aria-labelledby='v-pills-users-tab') Manage Users
           #v-pills-settings.tab-pane.fade(role='tabpanel' aria-labelledby='v-pills-settings-tab') Dashboard Settings

@@ -14,7 +14,7 @@ input[type=checkbox] {
 	transition: min-width ease-out .1s;
 }
 
-#v_pills_tab.expanded {
+#v-pills-tab.expanded {
 	min-width: 100px;
 }
 

@@ -10,8 +10,8 @@ export function GET_DASHBOARD_DOM_ELEMENTS() {
    const buttons = document.getElementsByTagName("button");
    const logoutBtn = document.querySelector(".nav__el--logout");
 
-   const appSidebar = document.getElementById(`v_pills_tab`);
-   const sidebarExpandBtn = document.getElementById(`app_sidebar_expand_button`);
+   const appSidebar = document.getElementById(`v-pills-tab`);
+   const sidebarExpandBtn = document.getElementById(`app-sidebar-expand-button`);
    const settingsSidebarToggleBtn = document.getElementById(`avg_settings_sidebar_toggle_btn`);
 
    // HEADER ELEMENTS
