@@ -1,0 +1,464 @@
+.cluster-import-pane {
+	box-sizing: border-box;
+	width: min(100%, 1120px);
+	min-height: 100%;
+	margin-inline: auto;
+	padding: clamp(1rem, 3vw, 2.25rem);
+	overflow-y: auto;
+	color: #23313d;
+	background: #f5f7f8;
+}
+
+.cluster-import-header {
+	margin-bottom: 1.25rem;
+}
+
+.cluster-import-header h1 {
+	margin: 0.15rem 0 0.4rem;
+	font-size: clamp(1.5rem, 2.5vw, 2rem);
+	font-weight: 700;
+}
+
+.cluster-import-header > p:last-child {
+	margin-bottom: 0;
+	color: #5b6872;
+}
+
+.cluster-import-eyebrow {
+	margin: 0;
+	color: #547064;
+	font-size: 0.68rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+}
+
+.cluster-import-api-notice {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.7rem;
+	margin-bottom: 1.25rem;
+	padding: 0.85rem 1rem;
+	border: 1px solid #d5e4dc;
+	border-radius: 0.55rem;
+	color: #355747;
+	background: #edf6f1;
+}
+
+.cluster-import-api-notice i {
+	margin-top: 0.2rem;
+}
+
+.cluster-import-api-notice p {
+	margin: 0;
+	font-size: 0.9rem;
+	line-height: 1.5;
+}
+
+.cluster-import-steps {
+	display: flex;
+	gap: clamp(0.75rem, 3vw, 2.5rem);
+	margin: 0 0 1.25rem;
+	padding: 0;
+	list-style: none;
+}
+
+.cluster-import-step {
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	color: #78838b;
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+
+.cluster-import-step-number {
+	display: grid;
+	width: 1.8rem;
+	height: 1.8rem;
+	place-items: center;
+	border: 1px solid #d4dce0;
+	border-radius: 50%;
+	color: #66737b;
+	background: #fff;
+	font-size: 0.75rem;
+}
+
+.cluster-import-step.is-current {
+	color: #17643b;
+}
+
+.cluster-import-step.is-current .cluster-import-step-number {
+	border-color: #218449;
+	color: #fff;
+	background: #218449;
+}
+
+.cluster-import-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+	align-items: start;
+	gap: 1rem;
+}
+
+.cluster-import-card {
+	min-width: 0;
+	padding: clamp(1rem, 2vw, 1.5rem);
+	border: 1px solid #e0e5e8;
+	border-radius: 0.7rem;
+	background: #fff;
+	box-shadow: 0 4px 16px rgb(26 39 48 / 5%);
+}
+
+.cluster-import-card-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 0.75rem;
+	margin-bottom: 0.75rem;
+}
+
+.cluster-import-card-header h2 {
+	margin: 0.2rem 0 0;
+	font-size: 1.15rem;
+	font-weight: 700;
+}
+
+.cluster-import-card-description {
+	margin-bottom: 1rem;
+	color: #5b6872;
+	font-size: 0.9rem;
+	line-height: 1.5;
+}
+
+.cluster-import-status-badge {
+	flex: 0 0 auto;
+	padding: 0.35rem 0.55rem;
+	border-radius: 999px;
+	color: #21613d;
+	background: #e8f4ec;
+	font-size: 0.68rem;
+	font-weight: 700;
+}
+
+.cluster-import-status-badge-pending {
+	color: #67737b;
+	background: #eef1f3;
+}
+
+.cluster-import-dropzone {
+	display: flex;
+	min-height: 210px;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 1.25rem;
+	border: 2px dashed #b8c8bf;
+	border-radius: 0.65rem;
+	background: #fbfdfb;
+	text-align: center;
+	transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.cluster-import-dropzone.is-dragging,
+.cluster-import-dropzone:focus-within {
+	border-color: #218449;
+	background: #f0f8f3;
+}
+
+.cluster-import-upload-icon {
+	margin-bottom: 0.7rem;
+	color: #38835a;
+	font-size: 1.8rem;
+}
+
+.cluster-import-dropzone-title {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 700;
+}
+
+.cluster-import-dropzone-description {
+	margin: 0.2rem 0 0.65rem;
+	color: #77828a;
+	font-size: 0.8rem;
+}
+
+.cluster-import-button {
+	display: inline-flex;
+	min-height: 2.55rem;
+	align-items: center;
+	justify-content: center;
+	padding: 0.55rem 1rem;
+	border: 1px solid transparent;
+	border-radius: 0.4rem;
+	font: inherit;
+	font-size: 0.85rem;
+	font-weight: 700;
+	line-height: 1.2;
+	cursor: pointer;
+	transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+}
+
+.cluster-import-button:focus-visible,
+.cluster-import-remove-button:focus-visible {
+	outline: 3px solid rgb(33 132 73 / 35%);
+	outline-offset: 2px;
+}
+
+.cluster-import-button:disabled {
+	cursor: not-allowed;
+	opacity: 0.55;
+}
+
+.cluster-import-button-primary {
+	border-color: #218449;
+	color: #fff;
+	background: #218449;
+}
+
+.cluster-import-button-primary:not(:disabled):hover {
+	border-color: #176b38;
+	background: #176b38;
+}
+
+.cluster-import-button-secondary {
+	border-color: #d3dcda;
+	color: #34443b;
+	background: #fff;
+}
+
+.cluster-import-button-secondary:not(:disabled):hover {
+	border-color: #9eafa5;
+	background: #f5f8f6;
+}
+
+.cluster-import-format-list {
+	margin: 0.85rem 0 0;
+	color: #748078;
+	font-family: "Roboto Mono", monospace;
+	font-size: 0.72rem;
+}
+
+.cluster-import-selected-file {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin-top: 0.85rem;
+	padding: 0.75rem;
+	border: 1px solid #dce7df;
+	border-radius: 0.5rem;
+	color: #2e6946;
+	background: #f5faf6;
+}
+
+.cluster-import-file-details {
+	display: grid;
+	min-width: 0;
+	flex: 1;
+	gap: 0.15rem;
+}
+
+.cluster-import-file-name {
+	overflow: hidden;
+	color: #26332c;
+	font-size: 0.85rem;
+	font-weight: 700;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.cluster-import-file-size {
+	color: #6f7a73;
+	font-size: 0.73rem;
+}
+
+.cluster-import-remove-button {
+	display: grid;
+	width: 2rem;
+	height: 2rem;
+	flex: 0 0 auto;
+	place-items: center;
+	border: 0;
+	border-radius: 50%;
+	color: #66736b;
+	background: transparent;
+	cursor: pointer;
+}
+
+.cluster-import-remove-button:hover {
+	color: #9a3028;
+	background: #f8e9e7;
+}
+
+.cluster-import-action-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.65rem;
+	margin-top: 1rem;
+}
+
+.cluster-import-help-text {
+	flex: 1 1 190px;
+	margin: 0;
+	color: #77828a;
+	font-size: 0.75rem;
+	line-height: 1.4;
+}
+
+.cluster-import-error,
+.cluster-import-success {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.55rem;
+	margin-top: 0.85rem;
+	padding: 0.7rem 0.8rem;
+	border-radius: 0.45rem;
+	font-size: 0.85rem;
+	line-height: 1.45;
+}
+
+.cluster-import-error {
+	border: 1px solid #f0d0cd;
+	color: #8e3028;
+	background: #fff5f4;
+}
+
+.cluster-import-progress {
+	margin: 1rem 0;
+}
+
+.cluster-import-progress p {
+	margin-bottom: 0.45rem;
+	color: #58665e;
+	font-size: 0.85rem;
+}
+
+.cluster-import-progress progress {
+	width: 100%;
+	height: 0.55rem;
+	accent-color: #218449;
+}
+
+.cluster-import-preview-empty {
+	display: grid;
+	min-height: 210px;
+	align-content: center;
+	justify-items: center;
+	padding: 1.25rem;
+	border: 1px solid #e7ebed;
+	border-radius: 0.55rem;
+	color: #75818a;
+	background: #fafbfc;
+	text-align: center;
+}
+
+.cluster-import-preview-empty i {
+	margin-bottom: 0.7rem;
+	color: #9aa8a0;
+	font-size: 1.6rem;
+}
+
+.cluster-import-preview-empty h3 {
+	margin: 0 0 0.4rem;
+	color: #4a575f;
+	font-size: 0.95rem;
+	font-weight: 700;
+}
+
+.cluster-import-preview-empty p {
+	max-width: 320px;
+	margin: 0;
+	font-size: 0.8rem;
+	line-height: 1.5;
+}
+
+.cluster-import-summary {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.75rem;
+	margin: 1rem 0;
+}
+
+.cluster-import-summary > div {
+	padding: 0.8rem;
+	border: 1px solid #e5e9e7;
+	border-radius: 0.5rem;
+	background: #fafcfb;
+}
+
+.cluster-import-summary dt {
+	color: #68756e;
+	font-size: 0.75rem;
+}
+
+.cluster-import-summary dd {
+	margin: 0.25rem 0 0;
+	color: #26332c;
+	font-size: 1.15rem;
+	font-weight: 700;
+}
+
+.cluster-import-preview-content {
+	max-height: 260px;
+	overflow: auto;
+}
+
+.cluster-import-review-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.55rem;
+	margin-top: 1rem;
+}
+
+.cluster-import-success {
+	border: 1px solid #d2e7d8;
+	color: #21613d;
+	background: #f0f8f2;
+}
+
+.cluster-import-visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+@media (max-width: 760px) {
+	.cluster-import-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.cluster-import-steps {
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 0.5rem;
+	}
+
+	.cluster-import-step {
+		align-items: flex-start;
+		flex: 1;
+		font-size: 0.72rem;
+	}
+
+	.cluster-import-step-number {
+		width: 1.55rem;
+		height: 1.55rem;
+		flex: 0 0 auto;
+	}
+}
+
+@media (max-width: 420px) {
+	.cluster-import-step {
+		flex-direction: column;
+	}
+
+	.cluster-import-card-header {
+		flex-direction: column;
+	}
+}

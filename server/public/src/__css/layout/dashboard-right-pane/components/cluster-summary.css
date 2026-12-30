@@ -1,29 +1,6 @@
-.parcelization-map,
-.cluster-summary,
-.cluster-features-listing,
-.plot-detail-map {
+.cluster-summary {
    overflow: hidden;
    height: 100%;
-}
-
-.parcelization-map,
-.plot-detail-map {
-   position: relative;
-   overflow: hidden;
-}
-
-.parcelization-map .map-overlay {
-   position: absolute;
-   right: 10px;
-   top: 10px;
-   border-radius: 50px;
-   display: grid;
-   place-items: center;
-   height: 35px; width: 35px;
-   cursor: pointer;
-   background-color: white;
-   border: 1px solid #333;
-   z-index: var(--z-index-501);
 }
 
 .cluster-summary .wrapper {

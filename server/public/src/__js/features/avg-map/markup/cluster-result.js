@@ -53,7 +53,7 @@ function renderClusterResultMarkup(properties, outlinePath) {
 	const sparkGradientId = outlinePath ? createSparkGradientId() : null;
 
 	return `
-		<div class="result-item-controls flex-col-center">
+		<div class="result-item-controls">
 			<div class="btn-group">
 				<button class="btn btn-outline btn-sm dropdown-toggle result-item-menu-button" id="dropdownMenuClickableInside" type="button" title="More cluster actions" aria-label="More cluster actions" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">⋮</button>
 				<ul class="dropdown-menu" aria-labelledby="dropdownMenuClickableInside">

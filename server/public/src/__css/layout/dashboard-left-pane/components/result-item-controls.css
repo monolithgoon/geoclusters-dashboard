@@ -3,10 +3,11 @@
 }
 
 .result-item-controls {
-   display: flex;
-   flex-direction: column;
-   align-items: center;
-   justify-content: space-evenly;
+   display: grid;
+   grid-template-rows: 24px 20px;
+   align-content: center;
+   justify-items: center;
+   row-gap: 8px;
    align-self: stretch;
    min-width: 0;
 }
@@ -34,8 +35,7 @@
    position: absolute !important;
    top: 0 !important;
    right: 0 !important;
-   top: 1uto !important;
-   bottom: 0uto !important;
+   bottom: auto !important;
    left: auto !important;
    width: min(150px, 100%);
    min-width: 190px !important;

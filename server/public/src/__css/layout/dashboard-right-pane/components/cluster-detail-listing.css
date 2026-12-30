@@ -2,6 +2,8 @@
    display: grid;
    grid-template-columns: 1fr;
    grid-template-rows: auto auto minmax(0, 1fr) auto;
+   overflow: hidden;
+   height: 100%;
    background-color: #f8f8f8;
    background-color: #eef3fa;
    background-color: white;

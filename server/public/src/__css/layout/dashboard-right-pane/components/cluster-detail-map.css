@@ -1,0 +1,20 @@
+.parcelization-map,
+.plot-detail-map {
+   overflow: hidden;
+   height: 100%;
+   position: relative;
+}
+
+.parcelization-map .map-overlay {
+   position: absolute;
+   right: 10px;
+   top: 10px;
+   border-radius: 50px;
+   display: grid;
+   place-items: center;
+   height: 35px; width: 35px;
+   cursor: pointer;
+   background-color: white;
+   border: 1px solid #333;
+   z-index: var(--z-index-501);
+}

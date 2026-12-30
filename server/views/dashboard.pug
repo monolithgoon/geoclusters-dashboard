@@ -20,15 +20,18 @@ block append dashboard-head-scripts
   //- TURF JS
   script(src='/src/plugins/turf.min.js')
 
+  //- D3 JS (global for non-module helpers + module imports)
+  script(src='https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js')
+
   //- LEAFLET BING MAPS
   script(src='/src/plugins/LeafletBingLayer/bing.js')
 
   //- LEAFLET CONTROL CUSTOM
-  script(src='/src/plugins/LeafletControlCustom/Leaflet.Control.Custom.js')    
+  script(src='/src/plugins/LeafletControlCustom/Leaflet.Control.Custom.js')
   link(rel='stylesheet' href='/src/plugins/LeafletControlCustom/Leaflet.Control.Custom.css')
 
   //- LEAFLET BETTERSCALE
-  script(src='/src/plugins/Leaflet.Betterscale/L.Control.BetterScale.js')    
+  script(src='/src/plugins/Leaflet.Betterscale/L.Control.BetterScale.js')
   link(rel='stylesheet' href='/src/plugins/Leaflet.Betterscale/L.Control.BetterScale.css')
 
   // LEAFLET MARKER CLUSTERS
@@ -55,27 +58,25 @@ block dashboard
 
         #v-pills-tab.nav.flex-column.nav-pills.me-3(role='tablist' aria-orientation='vertical')
 
-          button#app-sidebar-expand-button.btn.btn-outline(type='button' title='Expand App Sidebar' aria-label='expand app sidebar' aria-controls='' aria-selected='false')
+          button#app-sidebar-expand-button.btn.btn-outline(type='button' title='Expand App Sidebar' aria-label='expand app sidebar')
             span
               img(src='https://img.icons8.com/metro/26/000000/chevron-right.png' alt='Sidebar Toggle Button' srcset='')
-              
-          button#v-pills-home-tab.nav-link(title='Home' data-bs-toggle='pill' data-bs-target='#v-pills-home' type='button' role='tab' aria-controls='v-pills-home' aria-selected='true')
+
+          button#v-pills-home-tab.nav-link(title='Home' data-bs-toggle='pill' data-bs-target='#v-pills-home' type='button' role='tab' aria-controls='v-pills-home' aria-selected='false')
             span
               img(src="https://img.icons8.com/windows/28/ffffff/compass.png" alt='Home' srcset='')
-              
+
           button#v-pills-avg-map-tab.nav-link.active(title='AVG Map' data-bs-toggle='pill' data-bs-target='#v-pills-avg-map-tab-content' type='button' role='tab' aria-controls='v-pills-avg-map-tab-content' aria-selected='true')
             span
-              //- img(src="https://img.icons8.com/wired/24/ffffff/layers.png" alt='AVG Map' srcset='')
               img(src="https://img.icons8.com/ios/28/ffffff/alaska.png" alt='AVG Map' srcset='')
-              
-          button#v-pills-manage-clusters-tab.nav-link(title='Manage Clusters' data-bs-toggle='pill' data-bs-target='#v-pills-manage-clusters-tab-content' type='button' role='tab' aria-controls='v-pills-manage-clusters-tab-content' aria-selected='true')
-            span
-              img(src="https://img.icons8.com/dotty/28/ffffff/add-database.png" alt='Manage Clusters' srcset='')
-              //- span.spinner-grow.spinner-grow-sm.text-primary.notification-badge.red-badge.tiny-badge
+
+          if loggedInUser && ['manager', 'admin'].includes(loggedInUser.user_role)
+            button#v-pills-import-clusters-tab.nav-link(title='Import Clusters' data-bs-toggle='pill' data-bs-target='#v-pills-import-clusters-tab-content' type='button' role='tab' aria-controls='v-pills-import-clusters-tab-content' aria-selected='false')
+              span
+                img(src="https://img.icons8.com/dotty/28/ffffff/add-database.png" alt='Import Clusters' srcset='')
           .flex-spacer.flex-1
           a#v-pills-profile-tab.nav-link(href="/dashboard/users" data-bs-toggle='pill' data-bs-target='#v-pills-profile' type='link' role='tab' aria-controls='v-pills-profile' aria-selected='false') &#x1F680;
-            //- span(style='font-size: 1rem') 
-            
+
           button#v-pills-users-tab.nav-link.flex-row-center-around(title="Manage Users" data-bs-toggle='pill' data-bs-target='#v-pills-user' type='button' role='tab' aria-controls='v-pills-user' aria-selected='false')
             span
               img(src="https://img.icons8.com/small/24/ffffff/user.png")
@@ -105,14 +106,9 @@ block dashboard
                     span —
                     span#features_count= `${totalNumFeatures} Farmers`
 
-                  //- button.btn.btn-outline-primary.btn-sm.pane-resize-btn(title='Show or Hide Sidebar' data-bs-toggle="collapse" data-bs-target="#left_pane_content" aria-label='Show or hide sidebar' aria-haspopup='true' tabindex='0') Resize
-
                 #left_pane_content.left-pane-content
                   .search-wrapper
                     .search-input-group
-                      //- label(for='search_input')
-                      //-   span
-                      //-     img(src='https://img.icons8.com/android/24/000000/search.png')
                       input#search_input(type='search' placeholder='Search clusters, locations, or commodities' aria-label='Search clusters, locations, or commodities')
                       .search-action
                         button#cluster_search_button.btn.btn-sm(type='button' title='Search clusters' aria-label='Search clusters')
@@ -127,49 +123,17 @@ block dashboard
 
                     .results-header
 
-                      //- SANDBOX
-                      //- RESPONSIVE NAVBAR
-                        nav.navbar.navbar-toggle.navbar-light.bg-light
-                        .container-fluid
-                          a.navbar-brand(href='#') Navbar
-                          button.navbar-toggler.btn-sm(type='button' data-bs-toggle='collapse' data-bs-target='#navbarSupportedContent' aria-controls='navbarSupportedContent' aria-expanded='false' aria-label='Toggle navigation')
-                            span.navbar-toggler-icon
-                          #navbarSupportedContent.collapse.navbar-collapse
-                            ul.navbar-nav.me-auto.mb-2.mb-lg-0
-                            li.nav-item
-                              a.nav-link.active(aria-current='page' href='#') Home
-                            li.nav-item
-                              a.nav-link(href='#') Link
-                            li.nav-item.dropdown
-                              a#navbarDropdown.nav-link.dropdown-toggle(href='#' role='button' data-bs-toggle='dropdown' aria-expanded='false')
-                                | Dropdown
-                              ul.dropdown-menu(aria-labelledby='navbarDropdown')
-                                li
-                                a.dropdown-item(href='#') Action
-                                li
-                                a.dropdown-item(href='#') Another action
-                                li
-                                hr.dropdown-divider
-                                li
-                                a.dropdown-item(href='#') Something else here
-                            form.d-flex
-                            input.form-control.me-2(type='search' placeholder='Search' aria-label='Search')
-                            button.btn.btn-outline-success(type='submit') Search
-
                       #cluster_results_actions.user-action-container.flex-row-center-end.pad-round-5px
                         .btn-group.flex-1
                           button.btn.btn-outline.btn-sm.stacked(type='button' title='Download' aria-label='Download' data-selection-mode-trigger tabindex='0')
                             span
                               img(src='https://img.icons8.com/small/16/000000/download.png')
-                            //- span download
                           button.btn.btn-outline.btn-sm.stacked(type='button' title='Print' aria-label='Print' data-selection-mode-trigger tabindex='0')
                             span
                               img(src='https://img.icons8.com/small/16/000000/print.png')
-                            //- span Print
                           button.btn.btn-outline.btn-sm.stacked(type='button' title='Email' aria-label='Email' data-selection-mode-trigger tabindex='0')
                             span
                               img(src='https://img.icons8.com/small/16/000000/send-mass-email.png')
-                            //- span Email
                           if loggedInUser && loggedInUser.user_role === 'admin'
                             button.btn.btn-outline.btn-sm.stacked(type='button' title='Manage clusters (coming soon)' aria-label='Manage clusters (coming soon)' disabled)
                               svg(aria-hidden='true' focusable='false' viewBox='0 0 24 24' width='16' height='16')
@@ -179,25 +143,6 @@ block dashboard
                               path(d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 10a3 3 0 1 1 0-6 3 3 0 0 1 0 6z')
 
                         .btn-group.btn-sm.page-view-config-container
-                          //- button#hide_fields_dd_btn.btn.btn-outline-secondary.btn-sm.dropdown-toggle(type='button' data-bs-auto-close='outside' data-bs-toggle='dropdown' title='Select Fields' aria-haspopup='true' aria-expanded='false') Hide Fields
-                          //- ul.dropdown-menu(aria-labelledby='hide_fields_dd_btn')
-                          //-   li
-                          //-     a.dropdown-item(href='#')
-                          //-       .form-check.form-switch
-                          //-         label.form-check-label(for='flexSwitchCheckDefault') Date Added
-                          //-         input#flexSwitchCheckDefault.form-check-input(type='checkbox')
-                          //-   li
-                          //-     a.dropdown-item(href='#')
-                          //-       .form-check.form-switch
-                          //-         label.form-check-label(for='flexSwitchCheckDefault') Primary Crop
-                          //-         input#flexSwitchCheckDefault.form-check-input(type='checkbox')
-                          //-   li
-                          //-     hr.dropdown-divider
-                          //-   li(style='display: flex; flex-direction: row; justify-content: space-around;')
-                          //-     span
-                          //-       button.btn.btn-outline-primary.btn-sm(type='button' title='Hide All Fields' aria-label='Hide all fields' aria-haspopup='true' tabindex='0') Hide All
-                          //-     span
-                          //-       button.btn.btn-outline-primary.btn-sm(type='button' title='Show All Fields' aria-label='Show all fields' aria-haspopup='true' tabindex='0') Show All
                           .dropdown(title='Sort Options' aria-label='Sort Options' aria-haspopup='true' tabindex='0')
                             button#results_sort_dd_menu_btn.btn.btn-outline-secondary.dropdown-toggle.btn-sm(type='button' data-bs-auto-close='outside' data-bs-toggle='dropdown' aria-expanded='false')
                               | Sort
@@ -240,72 +185,23 @@ block dashboard
                             input#select_all_results_chk.form-check-input(type='checkbox' aria-label='Select all results')
                             span Select All Results
 
-                        //- each geoCluster, clusterIdx in geoClusters
-                        //-   .result-item.flex-col-start(data-geoclusterdatastream=`${JSON.stringify(geoCluster)}`)
-                        //-     .result-item-header.flex-row-start
-                        //-       .result-item-titles.flex-col-start.flex-1
-                        //-         a.result-item-title(href='#' title=`Geo Cluster Name`)= geoCluster.properties.agc_extended_name
-                        //-         //- small.result-item-subtitle
-                        //-         //-   a(href='#')= (geoCluster.properties.agc_location)
-                        //-       .result-item-controls.flex-row-center-end
-                        //-         .btn-group
-                        //-           button#dropdownMenuClickableInside.btn.btn-outline.btn-sm.dropdown-toggle(type='button' data-bs-toggle='dropdown' data-bs-auto-close='outside' aria-expanded='false') ...
-                        //-           ul.dropdown-menu(aria-labelledby='dropdownMenuClickableInside')
-                        //-             li
-                        //-               a.dropdown-item(href='#') Copy Map Preview Link
-                        //-             li
-                        //-               a.dropdown-item(href='#') Copy Coordinates
-                        //-             li
-                        //-               a.dropdown-item(href='#') Open Cluster Map
-                        //-             li
-                        //-               a.dropdown-item(href='#') Share Cluster
-                        //-         input.form-check-input.result-item-checkbox(id=`select_result_item_chk_${clusterIdx}` type='checkbox' value=`resultItemCheckbox${clusterIdx}` aria-label='select result checkbox')
-                        //-     //- .result-item-footer
-                        //-     //-   span
-                        //-     //-     //- img(src="https://img.icons8.com/small/14/000000/place-marker.png")
-                        //-     //-     img(src="https://img.icons8.com/small/16/000000/point-objects.png")
-                        //-     //-   span
-                        //-     //-     a(href="#")= `${JSON.stringify(geoCluster.properties.agc_center_coords[0].geometry.coordinates[0].toFixed(6))}°N 6.214541°E`
-                        //-     //-   span
-                        //-     //-     //- img(src="https://img.icons8.com/material-two-tone/13/small/spinach.png")
-                        //-     //-     //- img(src="https://img.icons8.com/plumpy/16/000000/sprout.png")
-                        //-     //-     //- img(src="https://img.icons8.com/plumpy/16/000000/plant.png")
-                        //-     //-     //- img(src="https://img.icons8.com/material-two-tone/15/000000/natural-food.png")
-                        //-     //-     img(src="https://img.icons8.com/windows/16/000000/natural-food.png")
-                        //-     //-   span= `${geoCluster.properties.unused_land_area.toFixed(1)} ha. UNUSED`
-                        //-     //-   span
-                        //-     //-   span
-                        //-     //-   span
-                        //-     .result-item-body.flex-col-start
-                        //-       small.result-item-subtitle
-                        //-         a(href='#')= (geoCluster.properties.agc_location)
-                        //-       .result-item-pill
-                        //-         span= `${geoCluster.features.length} Farmers`
-                        //-         span=`•`
-                        //-         span= `${geoCluster.properties.agc_area.toFixed(0)} Hectares`
-                        //-         span=`•`
-                        //-         span Rice
-                        //-         //- span= `${geoCluster.properties.agc_area.toFixed(0)} Rice`
-                        //-       //- a.admin1-name(href='#') President • Abubara Ibrahim Ismaila
-                        //-   .h-divider-grey-100
-
                         span#geo_clusters_dataset(data-geoclusters = `${JSON.stringify(geoClusters)}`)
 
                         each geoCluster, clusterIdx in geoClusters
                           .result-item(data-geoclusterdatastream=`${JSON.stringify(geoCluster)}`)
-                            .result-item-controls.flex-col-center
-                                .btn-group
-                                  button#dropdownMenuClickableInside.btn.btn-outline.btn-sm.dropdown-toggle.result-item-menu-button(type='button' title='More cluster actions' aria-label='More cluster actions' data-bs-toggle='dropdown' data-bs-auto-close='outside' aria-expanded='false') ⋮
-                                  ul.dropdown-menu(aria-labelledby='dropdownMenuClickableInside')
-                                    li
-                                      a.dropdown-item(href='#') Copy Map Preview Link
-                                    li
-                                      a.dropdown-item(href='#') Copy Coordinates
-                                    li
-                                      a.dropdown-item(href='#') Open Cluster Map
-                                    li
-                                      a.dropdown-item(href='#') Share Cluster
-                                input.form-check-input.result-item-checkbox(id=`select_result_item_chk_${clusterIdx}` type='checkbox' value=`resultItemCheckbox${clusterIdx}` aria-label='Select result')
+                            .result-item-controls
+                              .btn-group
+                                button.btn.btn-outline.btn-sm.dropdown-toggle.result-item-menu-button(id=`cluster_menu_btn_${clusterIdx}` type='button' title='More cluster actions' aria-label='More cluster actions' data-bs-toggle='dropdown' data-bs-auto-close='outside' aria-expanded='false') ⋮
+                                ul.dropdown-menu(aria-labelledby=`cluster_menu_btn_${clusterIdx}`)
+                                  li
+                                    a.dropdown-item(href='#') Copy Map Preview Link
+                                  li
+                                    a.dropdown-item(href='#') Copy Coordinates
+                                  li
+                                    a.dropdown-item(href='#') Open Cluster Map
+                                  li
+                                    a.dropdown-item(href='#') Share Cluster
+                              input.form-check-input.result-item-checkbox(id=`select_result_item_chk_${clusterIdx}` type='checkbox' value=`resultItemCheckbox${clusterIdx}` aria-label='Select result')
                             .result-item-content.flex-col-start
                               .result-item-header.flex-col-start
                                 .result-item-titles.flex-col-start.flex-1
@@ -339,289 +235,14 @@ block dashboard
                         span#cluster_pagination_summary(aria-live='polite')
                       ul#cluster_pagination_pages.pagination.justify-content-end(aria-label='Cluster results pages')
 
-              //- HIDDEN POP-OUT FILTERS PANE
-              //- section#hidden_pane_container.hidden-pane-container
-                .pane-controls
-                  .pane-info-text.line-height-pt6 Filters
-                  button.btn.btn-outline-primary.btn-sm.pane-resize-btn(type='button' data-bs-toggle='collapse' data-bs-target='#hidden_pane_content' aria-expanded='false' aria-controls='hidden_pane_content')
-                    | EXPAND
-                  //- button.btn.btn-outline-danger.btn-sm(type='button' data-bs-toggle='collapse' data-bs-target='#collapseExample' aria-expanded='false' aria-controls='collapseExample')
-                  //-   | Close
-                  button.btn-close(type="button" aria-label="Close")
-                #hidden_pane_content.hidden-pane-content.collapse
-                  .filter-controls-wrapper
-                    ul.list-unstyled.components
-                      li
-                        a.dropdown-toggle.ripplelink(href='#farm_prog_submenu' data-toggle='collapse' aria-expanded='false') &#xF33D; Intervention Programs
-                        ul#farm_prog_submenu.list-unstyled.filters-submenu
-                          li
-                            a.dropdown-item.ripplelink(href='#')
-                              .form-check.form-switch
-                                label.form-check-label(for='all_prog_chk') All Programs
-                                input#all_prog_chk.form-check-input.results-filter-checkbox.master-checkbox(type='checkbox' checked='' disabled aria-disabled='true')
-                          li
-                            hr.dropdown-divider
-                          li
-                            a.dropdown-item.ripplelink(href='#')
-                              .form-check.form-switch
-                                label.form-check-label(for='agric_prog_1_chk') NIRSAL AGC
-                                input#agric_prog_1_chk.form-check-input.results-filter-checkbox(type='checkbox' checked='' disabled aria-disabled='true')
-                      li
-                        a.dropdown-toggle.ripplelink(href='#agc_category_submenu' data-toggle='collapse' aria-expanded='false') &#xF4A0; AGC Categories
-                        ul#agc_category_submenu.list-unstyled.filters-submenu
-                          li
-                            a.dropdown-item.ripplelink(href='#')
-                              .form-check.form-switch
-                                label.form-check-label(for='agc_all_cat_chk') All
-                                input#agc_all_cat_chk.form-check-input.results-filter-checkbox.master-checkbox(type='checkbox')
-                          li
-                            hr.dropdown-divider
-                          li
-                            a.dropdown-item.ripplelink(href='#')
-                              .form-check.form-switch
-                                label.form-check-label(for='agc_cat_1_chk') Cell
-                                input#agc_cat_1_chk.form-check-input.results-filter-checkbox(type='checkbox')
-                          li
-                            a.dropdown-item.ripplelink(href='#')
-                              .form-check.form-switch
-                                label.form-check-label(for='agc_cat_2_chk') Block
-                                input#agc_cat_2_chk.form-check-input.results-filter-checkbox(type='checkbox')
-                          li
-                            a.dropdown-item.ripplelink(href='#')
-                              .form-check.form-switch
-                                label.form-check-label(for='agc_cat_3_chk') AGC Cat. 3
-                                input#agc_cat_3_chk.form-check-input.results-filter-checkbox(type='checkbox')
-                          li
-                            a.dropdown-item.ripplelink(href='#')
-                              .form-check.form-switch
-                                label.form-check-label(for='agc_cat_4_chk') AGC Cat. 4
-                                input#agc_cat_4_chk.form-check-input.results-filter-checkbox(type='checkbox')
-                          li
-                            a.dropdown-item.ripplelink(href='#')
-                              .form-check.form-switch
-                                label.form-check-label(for='agc_cat_5_chk') AGC Cat. 5
-                                input#agc_cat_5_chk.form-check-input.results-filter-checkbox(type='checkbox')
-                      li
-                        a.dropdown-toggle.ripplelink(href='#commodity_sector_submenu' data-toggle='collapse' aria-expanded='false') &#xF4A0; Commodity Sectors
-                        ul#commodity_sector_submenu.collapse.list-unstyled.filters-submenu
-                          li
-                            a.dropdown-item.ripplelink(href='#') All
-                          li
-                            hr.dropdown-divider
-                          li
-                            a.dropdown-item.ripplelink(href='#') Consumer
-                          li
-                            a.dropdown-item.ripplelink(href='#') Industrial
-                          li
-                            a.dropdown-item.ripplelink(href='#') Export
-                      li
-                        a.dropdown-toggle.ripplelink(href='#commodity_types_submenu' data-toggle='collapse' aria-expanded='false') &#xF4A0; Commodity Types
-                        ul#commodity_types_submenu.collapse.list-unstyled.filters-submenu
-                          li
-                            a.dropdown-item.ripplelink(href='#') All
-                          li
-                            hr.dropdown-divider
-                          li
-                            a.dropdown-item.ripplelink(href='#') Row Crops
-                          li
-                            a.dropdown-item.ripplelink(href='#') Tree Crops
-                          li
-                            a.dropdown-item.ripplelink(href='#') Poultry
-                          li
-                            a.dropdown-item.ripplelink(href='#') Aquaculture
-                      li.active
-                        a.dropdown-toggle.ripplelink(href='#admin_bounds_filters_submenu' data-toggle='collapse' aria-expanded='false') &#xF310; Administrative Bounds
-                        ul#admin_bounds_filters_submenu.collapse.list-unstyled.filters-submenu.show
-                          li
-                            a.dropdown-toggle.ripplelink(href='#states_submenu' data-toggle='collapse' aria-expanded='false') States
-                            ul#states_submenu.collapse.list-unstyled
-                              li
-                                a.dropdown-item.ripplelink(href='#') All States
-                              li
-                                a.dropdown-item.ripplelink(href='#') Kano
-                              li
-                                a.dropdown-item.ripplelink(href='#') Kaduna
-                              li
-                                a.dropdown-item.ripplelink(href='#') Delta
-                              li
-                                a.dropdown-item.ripplelink(href='#') Kastina
-                              li
-                                a.dropdown-item.ripplelink(href='#') Gombe
-                              li
-                                a.dropdown-item.ripplelink(href='#') Adamawa
-                              li
-                                a.dropdown-item.ripplelink(href='#') Edo
-                              li
-                                a.dropdown-item.ripplelink(href='#') Ogun
-                          li
-                            a.dropdown-toggle.ripplelink(href='#lgas_submenu' data-toggle='collapse' aria-expanded='false') &#xF310; Local Governments
-                            ul#lgas_submenu.collapse.list-unstyled.filters-submenu
-                              li
-                                a(href='#') All LGAs
-                              // li*20>a[href=#]{LGA-$}
-                          li
-                            a.dropdown-toggle.ripplelink(href='#wards_submenu' data-toggle='collapse' aria-expanded='false') Wards
-                    #poi_overlays_accordion.accordion.accordion-flush
-                      .accordion-item
-                        #poi_overlays_heading.accordion-header
-                          button.accordion-button.collapsed.btn-sm(type='button' data-bs-toggle='collapse' data-bs-target='#poi_overlays_accordion_content' aria-expanded='false' aria-controls='poi_overlays_accordion_content')
-                            | &#xF4A2; POI Overlays
-                        #poi_overlays_accordion_content.accordion-collapse.collapse(aria-labelledby='poi_overlays_heading' data-bs-parent='#poi_overlays_accordion')
-                          .accordion-body
-                            .form-check.form-switch
-                              label.form-check-label(for='poi_active_farms') Active Farms
-                              input#poi_active_farms.form-check-input(aria-disabled='false' type='checkbox')
-                            .form-check.form-switch
-                              label.form-check-label(for='poi_pmro_offices') PMRO Offices
-                              input#poi_pmro_offices.form-check-input(aria-disabled='false' type='checkbox')
-                            .form-check.form-switch
-                              label.form-check-label(for='poi_state_extension_offices') State Extension Offices
-                              input#poi_state_extension_offices.form-check-input(aria-disabled='false' type='checkbox')
-                      .accordion-item
-                        #flush-headingOne.accordion-header
-                          button.accordion-button.collapsed.btn-sm(type='button' data-bs-toggle='collapse' data-bs-target='#flush-collapseOne' aria-expanded='false' aria-controls='flush-collapseOne')
-                            | &#xF5FE; Accordion Item #1
-                        #flush-collapseOne.accordion-collapse.collapse(aria-labelledby='flush-headingOne' data-bs-parent='#poi_overlays_accordion')
-                          .accordion-body
-                            // SANDBOX
-                            //- UIKIT ACCORDION EX.
-                            ul(uk-accordion='')
-                              li
-                                a.uk-accordion-title(href='#') Administrative Bounds
-                                .uk-accordion-content
-                                  ul(uk-accordion='')
-                                    li
-                                      a.uk-accordion-title(href='#') States
-                                      .uk-accordion-content
-                                        ul
-                                          li
-                                            a(href='#') Kano
-                                          li
-                                            a(href='#') Adamawa
-                                          li
-                                            a(href='#') Anambara
-                                          li
-                                            a(href='#') Delta
-                                          li
-                                            a(href='#') Kastina
-                                          li
-                                            a(href='#') Osun
-                                          li
-                                            a(href='#') Kastina
-                                          li
-                                            a(href='#') Gombe
-                                          li
-                                            a(href='#') Adamawa
-                                          li
-                                            a(href='#') Edo
-                                          li
-                                            a(href='#') Ogun
-                                          li
-                                            a(href='#') Niger
-                                          li
-                                            a(href='#') Sokoto
-                                          li
-                                            a(href='#') Lagos
-                                    li
-                                      a.uk-accordion-title(href='#') LGAs
-                              li
-                                a.uk-accordion-title(href='#') Farm Attributes
-                                .uk-accordion-content
-                                  p
-                                    | Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
-                                    | nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor
-                                    | reprehenderit.
-                              li
-                                a.uk-accordion-title(href='#') POI Overlays
-                                .uk-accordion-content
-                                  p
-                                    | Duis aute irure dolor in reprehenderit in voluptate velit esse
-                                    | cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-                                    | cupidatat proident.
-                  .selected-filters-wrapper
-                    .selected-filters-control.flex-row.flex-end.pad-trb-5px
-                      button.btn.btn-outline-danger.btn-sm(type='button' title='Clear All Filters' aria-label='clear all filters' aria-haspopup='true' tabindex='0') Clear All
-                    .filter-groups
-                      .filter-group
-                        //-
-                          <div class="filter-group-header">
-                          <span>Farmers' Programmes</span>
-                          <span>-</span>
-                          </div>
-                        fieldset.filter-group-pills
-                          legend.filter-group-title
-                            span Farmer Programme
-                          .filter-group-pills
-                            .filter-pill
-                              span NIRSAL AGC
-                              span
-                      .filter-group
-                        //-
-                          <div class="filter-group-header">
-                          <span>AGC Categories</span>
-                          <span>-</span>
-                          </div>
-                        fieldset.filter-group-pills
-                          legend.filter-group-title
-                            span AGC Categories
-                          .filter-group-pills
-                            .filter-pill
-                              span Block
-                              span
-                            .filter-pill
-                              span Cell
-                              span
-                            .filter-pill
-                              span AGC Cat. 3
-                              span
-                            .filter-pill
-                              span AGC Cat. 4
-                              span
-                            .filter-pill
-                              span AGC Cat. 5
-                              span
-                      .filter-group
-                        //
-                          <div class="filter-group-header">
-                          <span>States</span>
-                          <span>-</span>
-                          </div>
-                        fieldset.filter-group-pills
-                          legend.filter-group-title
-                            span States
-                          .filter-group-pills
-                            //
-                              <div class="filter-pill"><span>Lagos</span><span></span></div>
-                              <div class="filter-pill"><span>Kastina</span><span></span></div>
-                            .filter-pill
-                              span Adamawa
-                              span
-                            .filter-pill
-                              span Kogi
-                              span
-                            .filter-pill
-                              span Osun
-                              span
-                            .filter-pill
-                              span Delta
-                              span
-                      //
-                        <div class="filter-group">Commodity Sectors</div>
-                        <div class="filter-group">Commodity Types</div>
-                        <div class="filter-group">LGAs</div>
-                        <div class="filter-group">Wards</div>
-                        <div class="filter-group">POI Overlays</div>
-
               //- AVG MAP APP HEADER WRAPPER
               header.header-wrapper
 
-                //- POP-OUT ACTIVITY INDICATOR
                 .app-activity-indicator-wrapper.blur
                   .app-activity-indicator
                   .app-activity-start-indicator-text
                   .app-activity-end-indicator-text
 
-                //- AVG MAP APP HEADER
                 .navbar__container.flex-1
 
                   .hide-on-small.flex-row-center-btw
@@ -634,33 +255,22 @@ block dashboard
                   nav.navbar.navbar-expand-lg.sticky-top
 
                     a.navbar-brand.second.ripplelink(href='#') Business Logo - Mobile
-                    button.navbar-toggler(type='button' data-toggle='collapse' data-target='#navbarNav' aria-controls='navbarNav' aria-expanded='false' aria-label='toggle navigation')
+                    button.navbar-toggler(type='button' data-bs-toggle='collapse' data-bs-target='#navbarNav' aria-controls='navbarNav' aria-expanded='false' aria-label='toggle navigation')
                       span.navbar-toggler-icon
 
                     #navbarNav.collapse.navbar-collapse
 
                       ul.navbar-nav
 
-                        //- LANGUAGE SELECTOR 
-                        //- li.nav-item.active
-                        //-   a.nav-link.ripplelink(href='#') Language 
-                        //- button#avg_settings_sidebar_toggle_btn.nav-link.btn.btn-sm.text-sidebar(type='button' title='AVG Map Language') en
-
-                        //- RESET BASEMAP VIEW BUTTON
                         li.nav-item
                           button#avg_basemap_reset_btn.nav-link.btn.btn-sm.text-sidebar.pos-relative(type='button' title='Reset basemap view' aria-label='Reset basemap view')
                             svg(width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false')
                               path(d='M3 12a9 9 0 1 0 2.64-6.36L3 8.27M3 3v5.27h5.27')
 
-                        //- DASHBOARD SETTINGS BUTTON
                         li.nav-item
                           button#avg_settings_sidebar_toggle_btn.nav-link.btn.btn-sm.text-sidebar.pos-relative(type='button' title='AVG Map Settings')
                             img(src="https://img.icons8.com/wired/24/000000/settings.png")
-                            //- img(src="https://img.icons8.com/windows/28/000000/horizontal-settings-mixer--v1.png")
-                            //- span.notification-badge.red-badge.tiny-badge
-                            //- span
 
-                        //- LOGGED-IN USER DROP DOWN
                         if loggedInUser
                           li.nav-item.user-nav-item
                             .dropdown
@@ -669,7 +279,6 @@ block dashboard
                                   img.rounded-circle(src='/src/assets/images/users/img_avatar1.png' alt=`Photo of ${loggedInUser.user_first_name}` style='width: 30px; height: 30px')
                                 span
                                   span.account-user-name= `${loggedInUser.user_first_name} ${loggedInUser.user_last_name}`
-                                  //- span.account-position - Field ICT
                               ul.dropdown-menu(aria-labelledby='topbar_user_drop')
                                 li
                                   a.dropdown-item(href='javascript:void(0);')
@@ -680,66 +289,14 @@ block dashboard
                                     i.mdi.mdi-logout.me-1
                                     span Logout
 
-                //- REMOVE > DEPRECATED > UNUSED
-                //- ul.list-unstyled.topbar-menu.mb-0(role="navigation")
-
-                //-   li.dropdown.notification-list
-                //-     a#topbar_user_drop.nav-link.dropdown-toggle.nav-user.ripplelink(href="#") Business Logo
-
-                //-   li.dropdown.notification-list.topbar-dropdown.d-none.d-lg-block
-                //-     a#topbar_language_drop.nav-link.dropdown-toggle.arrow-none(data-bs-toggle='dropdown' href='#' role='button' aria-haspopup='true' aria-expanded='false')
-                //-       img.me-1(src='assets/images/flags/us.jpg' alt='user-image' height='12')
-                //-       span.align-middle English
-                //-       i.mdi.mdi-chevron-down
-                //-     .dropdown-menu.dropdown-menu-end.dropdown-menu-animated.topbar-dropdown-menu(aria-labelledby='topbar_language_drop')
-                //-       a.dropdown-item.notify-item(href='javascript:void(0);')
-                //-         img.me-1(src='assets/images/flags/germany.jpg' alt='user-image' height='12')
-                //-         span.align-middle German
-                //-       a.dropdown-item.notify-item(href='javascript:void(0);')
-                //-         img.me-1(src='assets/images/flags/italy.jpg' alt='user-image' height='12')
-                //-         span.align-middle Italian
-                //-       a.dropdown-item.notify-item(href='javascript:void(0);')
-                //-         img.me-1(src='assets/images/flags/spain.jpg' alt='user-image' height='12')
-                //-         span.align-middle Spanish
-                //-       a.dropdown-item.notify-item(href='javascript:void(0);')
-                //-         img.me-1(src='assets/images/flags/russia.jpg' alt='user-image' height='12')
-                //-         span.align-middle Russian
-
-                //-   li.dropdown.notification-list
-                //-     a#topbar_user_drop.nav-link.dropdown-toggle.nav-user.arrow-none.me-0.show(data-bs-toggle='dropdown' href='#' role='button' aria-haspopup='true' aria-expanded='true')
-                //-       span.account-user-avatar
-                //-         img.rounded-circle(src='/src/assets/images/users/img_avatar2.png' alt='user-image')
-                //-       span
-                //-         span.account-user-name Dominic Keller
-                //-         span.account-position Founder
-                //-     .dropdown-menu.dropdown-menu-end.dropdown-menu-animated.topbar-dropdown-menu.profile-dropdown.show(aria-labelledby='topbar_user_drop' style='position: absolute; inset: 0px auto auto 0px; margin: 0px; transform: translate(13px, 72px);' data-popper-placement='bottom-end')
-                //-       .dropdown-header.noti-title
-                //-         h6.text-overflow.m-0 Welcome !
-                //-       a.dropdown-item.notify-item(href='javascript:void(0);')
-                //-         i.mdi.mdi-account-circle.me-1
-                //-         span My Account
-                //-       a.dropdown-item.notify-item(href='javascript:void(0);')
-                //-         i.mdi.mdi-account-edit.me-1
-                //-         span Settings
-                //-       a.dropdown-item.notify-item(href='javascript:void(0);')
-                //-         i.mdi.mdi-lifebuoy.me-1
-                //-         span Support
-                //-       a.dropdown-item.notify-item(href='javascript:void(0);')
-                //-         i.mdi.mdi-lock-outline.me-1
-                //-         span Lock Screen
-                //-       a.dropdown-item.notify-item(href='javascript:void(0);')
-                //-         i.mdi.mdi-logout.me-1
-                //-         span Logout
-
               section.basemap-controls-container.flex-col.flex-end
-                //- .basemap-controls-placeholder.blur Map Controls
                 .basemap-controls-placeholder.blur
 
               //- RIGHT PANE / SIDEBAR -> GEOCLUSTER FEATURES
               section.right-pane-container
                 .pane-controls
                   .pane-info-text.line-height-pt6 Clusters Overview &amp; Plots Detail
-                  button.btn.btn-outline-primary.btn-sm.pane-resize-btn(type='button' data-bs-toggle='collapse' data-bs-target='#right_pane_content' aria-expanded='false' aria-controls='right_pane_content') COLLAPSE
+                  button.btn.btn-outline-primary.btn-sm.pane-resize-btn(type='button' data-bs-toggle='collapse' data-bs-target='#right_pane_content' aria-expanded='true' aria-controls='right_pane_content') COLLAPSE
 
                 #right_pane_content.right-pane-content.show
 
@@ -747,51 +304,340 @@ block dashboard
 
                     // NAV TABS
                     ul#myTab.nav.nav-tabs.nav-fill(role='tablist' style='padding: 3px 3px 0 3px')
-                      //- GEOCLUSTERS INSIGHTS PANE BUTTON
                       li.nav-item(role='presentation')
-                        button#geo_cluster_insights_tab_btn.nav-link.ripplelink(data-bs-toggle='tab' data-bs-target='#geo_cluster_insights_tab_pane' type='button' role='tab' aria-controls='geo_cluster_insights_tab_pane' aria-selected='false') Clusters Overview
-                      //- GEOCLUSTER FEATURES MINIMAP AND DETAILS BUTTON -> DEFAULT ACTIVE
+                        button#geo_cluster_insights_tab_btn.nav-link.ripplelink(data-bs-toggle='tab' data-bs-target='#geo_cluster_insights_tab_pane' type='button' role='tab' aria-controls='geo_cluster_insights_tab_pane' aria-selected='false')
+                          span Clusters Overview
+                          span.badge-pill 08
                       li.nav-item(role='presentation')
-                        button#geo_cluster_details_tab_btn.nav-link.active.ripplelink(data-bs-toggle='tab' data-bs-target='#geo_cluster_details_tab_pane' type='button' role='tab' aria-controls='geo_cluster_details_tab_pane' aria-selected='true') Cluster Plots
+                        button#geo_cluster_details_tab_btn.nav-link.active.ripplelink(data-bs-toggle='tab' data-bs-target='#geo_cluster_details_tab_pane' type='button' role='tab' aria-controls='geo_cluster_details_tab_pane' aria-selected='true')
+                          span Cluster Plots Detail
+                          span.badge-pill 142
 
                     // TAB PANES
                     .tab-content(style='padding: 3px; padding-bottom: 0;')
 
                       //- GEOCLUSTERS INSIGHTS PANE
                       #geo_cluster_insights_tab_pane.geo-cluster-insights-tab-pane.tab-pane(role='tabpanel' aria-labelledby='geo_cluster_insights_tab_btn')
-                      
-                        // BOOTSTRAP CAROUSEL
-                        #carouselExampleIndicators.carousel.slide.carousel-fade(data-bs-ride='carousel')
-                          .carousel-indicators
-                            button.active(type='button' data-bs-target='#carouselExampleIndicators' data-bs-slide-to='0' aria-current='true' aria-label='Slide 1')
-                            button(type='button' data-bs-target='#carouselExampleIndicators' data-bs-slide-to='1' aria-label='Slide 2')
-                            button(type='button' data-bs-target='#carouselExampleIndicators' data-bs-slide-to='2' aria-label='Slide 3')
-                          .carousel-inner
-                            .carousel-item.active
-                              img.d-block.w-100(src='' alt='' style='height: 20vh; background-color: limegreen;')
-                            .carousel-item
-                              img.d-block.w-100(src='' alt='' style='height: 20vh; background-color: slateblue;')
-                            .carousel-item
-                              img.d-block.w-100(src='' alt='' style='height: 20vh; background-color: whitesmoke;')
-                          button.carousel-control-prev(type='button' data-bs-target='#carouselExampleIndicators' data-bs-slide='prev')
-                            span.carousel-control-prev-icon(aria-hidden='true')
-                            span.visually-hidden Previous
-                          button.carousel-control-next(type='button' data-bs-target='#carouselExampleIndicators' data-bs-slide='next')
-                            span.carousel-control-next-icon(aria-hidden='true')
-                            span.visually-hidden Next
+
+                        // PANEL HEADER & UTILITY
+                        .wireframe-panel-header
+                          .panel-meta REGION: NORTH-WEST CLUSTERS // DATA SYNC V2.4
+                          .panel-title-row
+                            .panel-title Clusters Overview & Plots Detail
+                            .panel-actions
+                              button.btn-action(type="button" title="Expand Panel") ⛶
+                              button.btn-action(type="button" title="Collapse Panel") ✕
+
+                        // COMPACT FILTER STRIP
+                        .wireframe-filter-bar
+                          select.filter-select(aria-label="Scope Selection")
+                            option Scope: All clusters (8 active)
+                            option Scope: High-Yield Priority
+                            option Scope: Smallholder Co-ops
+                          select.filter-select(aria-label="Period Selection")
+                            option Period: This season (Q3 2026)
+                            option Period: Full Year 2025
+                            option Period: Historical Trend
+                          button.btn-refresh(type="button" title="Refresh Data") ↻
+
+                        // SCROLLABLE BODY CONTENT
+                        .panel-scroll-content
+
+                          // BOOTSTRAP CAROUSEL - GEOGRAPHIC REGION MINI-MAPS + CHOROPLETH SYNC
+                          svg(width='0' height='0' style='position: absolute' aria-hidden='true' focusable='false')
+                            defs
+                              pattern#grid(width="20" height="20" patternUnits="userSpaceOnUse")
+                                path(d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.5")
+
+                          #carouselExampleIndicators.carousel.slide.carousel-dark.mini-map-carousel-container(data-bs-ride='carousel')
+                            .choropleth-toolbar
+                              .choropleth-modes(role="tablist" aria-label="Mini-map choropleth metric")
+                                button.mode-btn.active(type="button" data-metric="allocation") Allocation
+                                button.mode-btn(type="button" data-metric="harvest") Harvest %
+                                button.mode-btn(type="button" data-metric="risk") Risk
+                              span.choropleth-scale-readout Scale: —
+
+                            .carousel-indicators
+                              button.active(type='button' data-bs-target='#carouselExampleIndicators' data-bs-slide-to='0' aria-current='true' aria-label='Slide 1')
+                              button(type='button' data-bs-target='#carouselExampleIndicators' data-bs-slide-to='1' aria-label='Slide 2')
+                              button(type='button' data-bs-target='#carouselExampleIndicators' data-bs-slide-to='2' aria-label='Slide 3')
+
+                            .carousel-inner
+                              // Slide 1: Northern Cluster Alpha
+                              .carousel-item.active
+                                .carousel-map-wrapper
+                                  svg(viewBox="0 0 320 140" width="100%" height="100%")
+                                    rect(width="100%" height="100%" fill="url(#grid)")
+                                    path.map-region-poly(data-zone-id="zone-a" d="M 20 20 L 140 15 L 260 30 L 300 110 L 180 125 L 30 110 Z")
+                                    circle.map-cluster-boundary(data-zone-id="zone-a1" cx="100" cy="55" r="32")
+                                    circle.map-cluster-boundary(data-zone-id="zone-a2" cx="190" cy="75" r="24")
+                                    circle.map-cluster-node.active-node(cx="100" cy="55" r="4")
+                                    circle.map-cluster-node(cx="90" cy="45" r="3")
+                                    circle.map-cluster-node(cx="115" cy="65" r="3")
+                                    circle.map-cluster-node(cx="190" cy="75" r="3")
+                                    circle.map-cluster-node(cx="180" cy="85" r="3")
+                                    line(x1="100" y1="55" x2="190" y2="75" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 2")
+                                  .map-overlay-card
+                                    .map-overlay-title Region 01: North Cluster Alpha
+                                    .map-overlay-sub 3 active sub-zones • 1,240 ha mapped
+                                  .map-compass-rose N ↑ [Zone A]
+
+                              // Slide 2: Central River Valley
+                              .carousel-item
+                                .carousel-map-wrapper
+                                  svg(viewBox="0 0 320 140" width="100%" height="100%")
+                                    rect(width="100%" height="100%" fill="url(#grid)")
+                                    path(d="M 10 120 Q 110 90 180 50 T 310 20" fill="none" stroke="#cbd5e1" stroke-width="6" stroke-dasharray="3 2")
+                                    path.map-region-poly(data-zone-id="zone-b" d="M 40 40 L 160 30 L 280 45 L 290 120 L 150 115 L 50 100 Z")
+                                    circle.map-cluster-boundary(data-zone-id="zone-b1" cx="140" cy="65" r="28")
+                                    circle.map-cluster-boundary(data-zone-id="zone-b2" cx="220" cy="80" r="20")
+                                    circle.map-cluster-node.active-node(cx="140" cy="65" r="4")
+                                    circle.map-cluster-node(cx="130" cy="55" r="3")
+                                    circle.map-cluster-node(cx="220" cy="80" r="3.5")
+                                  .map-overlay-card
+                                    .map-overlay-title Region 02: Central River Valley
+                                    .map-overlay-sub Riparian fertile strip • 850 ha mapped
+                                  .map-compass-rose N ↑ [Zone B]
+
+                              // Slide 3: Southern Uplands
+                              .carousel-item
+                                .carousel-map-wrapper
+                                  svg(viewBox="0 0 320 140" width="100%" height="100%")
+                                    rect(width="100%" height="100%" fill="url(#grid)")
+                                    path(d="M 30 30 C 80 20, 160 50, 260 20" fill="none" stroke="#e2e8f0" stroke-width="1")
+                                    path(d="M 20 60 C 90 45, 170 80, 270 50" fill="none" stroke="#e2e8f0" stroke-width="1")
+                                    path.map-region-poly(data-zone-id="zone-c" d="M 35 25 L 180 20 L 285 35 L 270 125 L 120 120 L 40 90 Z")
+                                    circle.map-cluster-boundary(data-zone-id="zone-c1" cx="120" cy="55" r="22")
+                                    circle.map-cluster-boundary(data-zone-id="zone-c2" cx="210" cy="60" r="30")
+                                    circle.map-cluster-node.active-node(cx="210" cy="60" r="4")
+                                    circle.map-cluster-node(cx="120" cy="55" r="3")
+                                    circle.map-cluster-node(cx="200" cy="70" r="3")
+                                  .map-overlay-card
+                                    .map-overlay-title Region 03: Southern Uplands
+                                    .map-overlay-sub Terraced plots • 1,390 ha mapped
+                                  .map-compass-rose N ↑ [Zone C]
+
+                            button.carousel-control-prev(type='button' data-bs-target='#carouselExampleIndicators' data-bs-slide='prev')
+                              span.carousel-control-prev-icon(aria-hidden='true')
+                              span.visually-hidden Previous
+                            button.carousel-control-next(type='button' data-bs-target='#carouselExampleIndicators' data-bs-slide='next')
+                              span.carousel-control-next-icon(aria-hidden='true')
+                              span.visually-hidden Next
+
+                            .phenology-strip(aria-label="Crop phenology stages")
+                              .pheno-step(data-stage="prep")
+                                span.stage-name Prep
+                                span.stage-val —
+                              .pheno-step(data-stage="veg")
+                                span.stage-name Veg
+                                span.stage-val —
+                              .pheno-step(data-stage="flowering")
+                                span.stage-name Flow
+                                span.stage-val —
+                              .pheno-step(data-stage="harvest")
+                                span.stage-name Harv
+                                span.stage-val —
+                              .pheno-step(data-stage="post")
+                                span.stage-name Post
+                                span.stage-val —
+
+                          // THREE COMPACT KPI CARDS
+                          .kpi-row
+                            .kpi-card
+                              .kpi-label Farmers
+                              .kpi-value 3,480
+                              .kpi-subtext ▲ +4.2% • 3,240 active
+                            .kpi-card
+                              .kpi-label Allocated Land
+                              .kpi-value 14,250 ha
+                              .kpi-subtext 78.4% of total cap
+                            .kpi-card
+                              .kpi-label Disbursed
+                              .kpi-value $1.82M
+                              .kpi-subtext 72.8% of $2.50M target
+
+                          // FUNDING PROGRESS CARD
+                          .wireframe-card
+                            .card-header-row
+                              .card-title Funding Progress
+                              .card-subtitle Source: Grant B-4
+                            .progress-metrics-row
+                              span.progress-disbursed Disbursed: $1.82M (72.8%)
+                              span.progress-target Target: $2.50M
+                            .progress-track
+                              .progress-fill(style="width: 72.8%;")
+                              .progress-marker-tick(style="left: 40%;" title="Phase 1 (40%)")
+                              .progress-marker-tick(style="left: 70%;" title="Phase 2 (70%)")
+                            .legend-row
+                              .legend-item
+                                .legend-box(style="background-color: #334155;")
+                                span Maize Cluster A (42%)
+                              .legend-item
+                                .legend-box(style="background-color: #64748b;")
+                                span Cassava Cluster B (35%)
+                              .legend-item
+                                .legend-box(style="background-color: #94a3b8;")
+                                span Rice Cluster C (23%)
+
+                          // CREDIT & DEFAULT RISK CARD
+                          .wireframe-card.risk-card(data-module="credit-risk" data-source-status="missing")
+                            .card-header-row
+                              .card-title Credit & Default Risk
+                              span.source-alert Ledger: Data source needed
+                            .risk-kpi-grid
+                              .risk-kpi
+                                .kpi-label PAR 30+
+                                .kpi-value.is-missing Data source needed
+                              .risk-kpi
+                                .kpi-label Default Rate
+                                .kpi-value.is-missing Data source needed
+                              .risk-kpi
+                                .kpi-label Recovery
+                                .kpi-value.is-missing Data source needed
+                            .d3-delinquency-chart(role="group" aria-label="Loan delinquency breakdown")
+                            .risk-legend-row
+                              span.legend-item
+                                span.legend-box.hatch-current
+                                | Current
+                              span.legend-item
+                                span.legend-box.hatch-30
+                                | 1–30d
+                              span.legend-item
+                                span.legend-box.hatch-90
+                                | 31–90d
+                              span.legend-item
+                                span.legend-box.hatch-default
+                                | 90+d / Default
+
+                          // DUAL COMPACT CARDS: DEMOGRAPHICS & CROP DIVERSITY
+                          .dual-col-row
+                            .wireframe-card
+                              .card-header-row
+                                .card-title Farmer Demographics
+                              .demographics-gender-summary
+                                span.summary-label Gender:
+                                span.summary-value  M: 62% | F: 38%
+                              .mini-bar-row
+                                .mini-bar-label-row
+                                  span 18–35 (Youth)
+                                  span 41%
+                                .mini-bar-track
+                                  .mini-bar-fill(style="width: 41%;")
+                              .mini-bar-row
+                                .mini-bar-label-row
+                                  span 36–55 (Mid)
+                                  span 48%
+                                .mini-bar-track
+                                  .mini-bar-fill(style="width: 48%;")
+                              .mini-bar-row
+                                .mini-bar-label-row
+                                  span 56+ (Senior)
+                                  span 11%
+                                .mini-bar-track
+                                  .mini-bar-fill(style="width: 11%;")
+
+                            .wireframe-card
+                              .card-header-row
+                                .card-title Crop Diversity
+                              .mini-bar-row
+                                .mini-bar-label-row
+                                  span Maize
+                                  span 45%
+                                .mini-bar-track
+                                  .mini-bar-fill(style="width: 45%;")
+                              .mini-bar-row
+                                .mini-bar-label-row
+                                  span Cassava
+                                  span 28%
+                                .mini-bar-track
+                                  .mini-bar-fill(style="width: 28%;")
+                              .mini-bar-row
+                                .mini-bar-label-row
+                                  span Soybeans
+                                  span 15%
+                                .mini-bar-track
+                                  .mini-bar-fill(style="width: 15%;")
+                              .mini-bar-row
+                                .mini-bar-label-row
+                                  span Rice
+                                  span 12%
+                                .mini-bar-track
+                                  .mini-bar-fill(style="width: 12%;")
+
+                          // FARM INSPECTIONS CARD
+                          .wireframe-card
+                            .card-header-row
+                              .card-title Farm Inspections
+                              .card-subtitle Q3 Cohort
+                            .inspections-metrics-bar
+                              span Completed: 218
+                              span.pending-text Pending: 42
+                              span.overdue-text Overdue: 14
+                            svg.sparkline-svg(viewBox="0 0 280 38")
+                              path.sparkline-area(d="M 10 35 L 10 32 L 40 28 L 80 30 L 120 22 L 160 25 L 200 12 L 240 18 L 270 8 L 270 35 Z")
+                              path.sparkline-line(d="M 10 32 L 40 28 L 80 30 L 120 22 L 160 25 L 200 12 L 240 18 L 270 8")
+                              circle.sparkline-dots(cx="10" cy="32" r="2")
+                              circle.sparkline-dots(cx="40" cy="28" r="2")
+                              circle.sparkline-dots(cx="80" cy="30" r="2")
+                              circle.sparkline-dots(cx="120" cy="22" r="2")
+                              circle.sparkline-dots(cx="160" cy="25" r="2")
+                              circle.sparkline-dots(cx="200" cy="12" r="2")
+                              circle.sparkline-dots(cx="240" cy="18" r="2")
+                              circle.sparkline-dots(cx="270" cy="8" r="2")
+                            .sparkline-axis-labels
+                              span Jul 01
+                              span Weekly Inspection Velocity
+                              span Sep 30
+
+                          // PROGRAM MILESTONES CARD
+                          .wireframe-card
+                            .card-header-row
+                              .card-title Program Milestones
+                              .card-subtitle Funding & Ag Timeline
+                            .milestone-list
+                              .milestone-item
+                                .milestone-bullet.checked
+                                .milestone-details
+                                  .milestone-title-row
+                                    span.milestone-name Phase 1 Disbursement
+                                    span.milestone-due Jun 15
+                                  .milestone-status Completed — 100%
+                              .milestone-item
+                                .milestone-bullet
+                                .milestone-details
+                                  .milestone-title-row
+                                    span.milestone-name Mid-Season Inspection & Tranche 2
+                                    span.milestone-due Sep 30
+                                  .milestone-status In Progress — 72%
+                              .milestone-item
+                                .milestone-bullet.checked
+                                .milestone-details
+                                  .milestone-title-row
+                                    span.milestone-name Land Clearing & Soil Prep
+                                    span.milestone-due Jul 05
+                                  .milestone-status Completed — 100%
+                              .milestone-item
+                                .milestone-bullet.pending
+                                .milestone-details
+                                  .milestone-title-row
+                                    span.milestone-name Fertilizer & Crop Protection
+                                    span.source-alert Data source needed
+                                  .milestone-status Pending registration link
+
+                          // FOOTER STATUS BAR
+                          .wireframe-footer-status
+                            span#insights_filter_status ⓘ Select a chart segment to filter cluster results
+                            span Last refreshed: Today, 11:42 AM
 
                       //- GEOCLUSTER FEATURES / SUB-PLOTS MINIMAP AND DETAILS PANE -> DEFAULT ACTIVE
                       #geo_cluster_details_tab_pane.geo-cluster-details-tab-pane.tab-pane.active(role='tabpanel' aria-labelledby='geo_cluster_details_tab_btn')
 
-                        //- GEOCLUSTER FEATURES / SUB-PLOTS MAP
                         #parcelization_map_container
                           .map-overlay
                             a(role='button' href='https://agcfarmlands.herokuapp.com/private/parcelized-agc/?AGCBEN000005' target='_blank' rel='noopener noreferrer')
                               span
-                                //- img(src='https://img.icons8.com/material-sharp/18/000000/external-link.png')
                                 img(src='https://img.icons8.com/small/18/000000/external-link.png')
 
-                        //- GEOCLUSTER SUMMARY
                         .cluster-summary.flex-col-center
                           .wrapper.flex-1
                             div.pad-tb5p
@@ -810,7 +656,6 @@ block dashboard
                               span UNUSED LAND
                               span#cluster_unused_area -
 
-                        //- GEOCLUSTER FEATURES LIST
                         #cluster_features_listing.cluster-features-listing(hidden)
 
                           .feature-search-wrapper
@@ -823,121 +668,15 @@ block dashboard
                                 button.btn.btn-outline.btn-sm.stacked(type='button' title='Download' aria-label='Download' aria-haspopup='true' tabindex='0')
                                   span
                                     img(src='https://img.icons8.com/small/16/000000/download.png')
-                                  //- span download
                                 button.btn.btn-outline.btn-sm.stacked(type='button' title='Print' aria-label='Print' aria-haspopup='true' tabindex='0')
                                   span
                                     img(src='https://img.icons8.com/small/16/000000/print.png')
-                                  //- span Print
-                                button.btn.btn-outline.btn-sm.stacked(type='button' title='Share' aria-label='Email' aria-haspopup='true' tabindex='0')
+                                button.btn.btn-outline.btn-sm.stacked(type='button' title='Share' aria-label='Share' aria-haspopup='true' tabindex='0')
                                   span
                                     img(src='https://img.icons8.com/small/16/000000/send-mass-email.png')
-                                  //- span Email
-                                  //- .btn-group.page-view-config-container.flex-row-center-end(role='group' aria-label='button group with nested dropdown' tabindex='0')
-                                  //-   .btn-group(tabindex='0')
-                                  //-     button.btn.btn-primary.btn-sm.dropdown-toggle(type='button' data-bs-toggle='dropdown' title='Sort Options' aria-expanded='false' aria-haspopup='true') Sort
-                                  //-     ul.dropdown-menu
-                                  //-       li
-                                  //-         a.dropdown-item(href='#') A-Z
-                                  //-       li
-                                  //-         a.dropdown-item(href='#') Z-A
-                                  //-   .btn-group(tabindex='0')
-                                  //-     button.btn.btn-primary.btn-sm.dropdown-toggle(type='button' data-bs-toggle='dropdown' title='View Options' aria-expanded='false' aria-haspopup='true') View Mode
-                                  //-     ul.dropdown-menu
-                                  //-       li
-                                  //-         a.dropdown-item(href='#') List
-                                  //-       li
-                                  //-         a.dropdown-item(href='#') Cards
-                                  //-       li
-                                    a.dropdown-item(href='#') Thumbnails
 
-                          //- CLUSTER PLOTS / FEATS. LISTING BODY
                           #cluster_feats_listing_body.cluster-features-listing-body.grid-1col
-                          //- #cluster_feats_listing_body.cluster-features-listing-body.grid-1col
-                            .cluster-feature-wrapper
-                              card.cluster-feature-card#test_feat_card
-                                .card-content-wrapper
-                                  .card-media-wrapper
-                                    .feat-admin-avatar
-                                      img(src='/src/assets/images/plot-owners/AGCABU000585.jpg' alt='Feature Admin Avatar')
-                                  .card-text-wrapper
-                                    .card-text-top
-                                      .main-card-text
-                                        span Bello Jubril Jubrin
-                                        span 4.40435&deg;E 12.034462&deg;N
-                                    .card-text-bottom
-                                      div.flex-row-center
-                                        span.flex-row-center VASTID
-                                        span.flex-row-center AGCBEN000_20QW
-                                  .card-pills
-                                    span Plot 20
-                                    span.cluster-feature-area(data-area-value='56.9') 56.9 ha.
-                              .cluster-feature-card-drawer
-                                section.feat-card-bio-section
-                                  section.section-1
-                                    div 
-                                      span PHONE
-                                      span 08022242549
-                                    div
-                                      span AGE
-                                      span 56
-                                  section.section-2
-                                    div 
-                                      span ID TYPE
-                                      span National Voters Card
-                                    div 
-                                      span ID No.
-                                      span 2339887898877
-                                  section.section-3
-                                    div 
-                                      span ORIGIN
-                                      span Oshimili South, Delta State
-                                    div 
-                                      span HOUSE ADDRESS
-                                      span 466 Tudun Wada, Wawa, Niger State
-                                section.feat-card-funding-section
-                                  section.funding-section-1 
-                                    div
-                                      span FUNDING
-                                      span Legacy Funding
-                            .cluster-feature-wrapper
-                              card.cluster-feature-card.orange-border-1px.rounded-left-borders-10px
-                                .card-content-wrapper
-                                  .card-media-wrapper
-                                    .feat-admin-avatar
-                                      img.orange-border-1px(src='/src/assets/images/plot-owners/AGCABI000712.jpg' alt='Feature Admin Avatar')
-                                      span.notification-badge.orange-badge.small-badge
-                                  .card-text-wrapper
-                                    .card-text-top
-                                      .main-card-text
-                                        span.flex-center.justify-start Friday Rajak Suleman
-                                        span 4.40435&deg;E 12.034462&deg;N
-                                    .card-text-bottom
-                                      div.flex-row-center
-                                        span.flex-row-center VASTID
-                                        span.flex-row-center AGCBEN000_20QW
-                                  .card-pills
-                                    span Plot 19
-                                    span.cluster-feature-area(data-area-value='56.9') 56.9 ha.
-                            .cluster-feature-wrapper
-                              card.cluster-feature-card
-                                .card-content-wrapper
-                                  .card-media-wrapper
-                                    .feat-admin-avatar
-                                      img(src='/src/assets/images/plot-owners/AGCNIG000851.jpg' alt='Feature Admin Avatar')
-                                  .card-text-wrapper
-                                    .card-text-top
-                                      .main-card-text
-                                        span Hajia Mustapha Diya
-                                        span 4.40435&deg;E 12.034462&deg;N
-                                    .card-text-bottom
-                                      div.flex-row-center
-                                        span.flex-row-center VASTID
-                                        span.flex-row-center AGCBEN000_20QW
-                                  .card-pills
-                                    span Plot 21
-                                    span.cluster-feature-area(data-area-value='56.9') 56.9 ha.
 
-                          //- RIGHT SIDEBAR FOOTER
                           .tab-pane-footer.pagination-footer
                             .pagination-options-row
                               select#feature_page_mode.form-select-sm(data-results-page-mode='features' aria-label='Feature results display mode')
@@ -953,8 +692,6 @@ block dashboard
 
             #avg_base_map_container.leaflet-container.leaflet-touch.leaflet-fade-anim.leaflet-grab.leaflet-touch-drag.leaflet-touch-zoom(tabindex='0')
 
-
-              //- #featureDetailModal.modal.fade.modal-dialog.modal-dialog-centered.modal-lg(tabindex='-1' aria-labelledby='featureDetailModalLabel' aria-hidden='true')
               #featureDetailModal.modal.fade(tabindex='-1' aria-labelledby='featureDetailModalLabel' aria-hidden='true')
                 .modal-dialog
                   .modal-content
@@ -1184,16 +921,107 @@ block dashboard
                 .settings-sidebar-footer
                   button#settings_default_reset_btn.btn.btn-danger RESET TO DEFAULTS
 
-          #v-pills-manage-clusters-tab-content.tab-pane(role='tabpanel' aria-labelledby='v-pills-manage-clusters-tab') Legacy Cluster Import
+          if loggedInUser && ['manager', 'admin'].includes(loggedInUser.user_role)
+            #v-pills-import-clusters-tab-content.tab-pane(role='tabpanel' aria-labelledby='v-pills-import-clusters-tab')
+              section.cluster-import-pane(aria-labelledby='cluster-import-heading' data-cluster-import)
+                header.cluster-import-header
+                  p.cluster-import-eyebrow DATA INGESTION
+                  h1#cluster-import-heading Import clusters
+                  p Upload a cluster data file for preprocessing and review before it is imported.
+
+                .cluster-import-api-notice(role='note')
+                  i.fas.fa-info-circle(aria-hidden='true')
+                  p File selection is available. Upload and preprocessing will be enabled when the legacy clusters API is connected. Selected files are not sent or stored.
+
+                ol.cluster-import-steps(aria-label='Import workflow')
+                  li.cluster-import-step.is-current
+                    span.cluster-import-step-number 1
+                    span Select a file
+                  li.cluster-import-step
+                    span.cluster-import-step-number 2
+                    span Preprocess
+                  li.cluster-import-step
+                    span.cluster-import-step-number 3
+                    span Review and import
+
+                .cluster-import-layout
+                  section.cluster-import-card(aria-labelledby='cluster-import-upload-heading')
+                    header.cluster-import-card-header
+                      div
+                        p.cluster-import-eyebrow STEP 1
+                        h2#cluster-import-upload-heading Choose a dataset
+                      span.cluster-import-status-badge File selection ready
+
+                    p.cluster-import-card-description Choose one file to import. Supported formats: GeoJSON, CSV, and GPX.
+
+                    #cluster-import-dropzone.cluster-import-dropzone(data-cluster-import-dropzone)
+                      i.fas.fa-cloud-upload-alt.cluster-import-upload-icon(aria-hidden='true')
+                      p.cluster-import-dropzone-title Drop a file here
+                      p.cluster-import-dropzone-description or
+                      button#cluster-import-browse.cluster-import-button.cluster-import-button-secondary(type='button') Browse files
+                      input#cluster-import-file(type='file' accept='.geojson,.csv,.gpx' aria-label='Choose a GeoJSON, CSV, or GPX file' hidden)
+                      p.cluster-import-format-list
+                        span .geojson
+                        span(aria-hidden='true')  ·
+                        span .csv
+                        span(aria-hidden='true')  ·
+                        span .gpx
+
+                    #cluster-import-selected-file.cluster-import-selected-file(hidden)
+                      i.fas.fa-file-alt(aria-hidden='true')
+                      div.cluster-import-file-details
+                        span#cluster-import-file-name.cluster-import-file-name
+                        span#cluster-import-file-size.cluster-import-file-size
+                      button#cluster-import-remove-file.cluster-import-remove-button(type='button' aria-label='Remove selected file' title='Remove selected file')
+                        i.fas.fa-times(aria-hidden='true')
+
+                    #cluster-import-selection-status.cluster-import-visually-hidden(role='status' aria-live='polite' aria-atomic='true') Choose a GeoJSON, CSV, or GPX file.
+                    #cluster-import-error.cluster-import-error(role='alert' hidden)
+
+                    .cluster-import-action-row
+                      button#cluster-import-process.cluster-import-button.cluster-import-button-primary(type='button' disabled aria-describedby='cluster-import-api-help') Preprocess file
+                      p#cluster-import-api-help.cluster-import-help-text Preprocessing is unavailable until the API connection is configured.
+
+                  section.cluster-import-card.cluster-import-review(aria-labelledby='cluster-import-review-heading')
+                    header.cluster-import-card-header
+                      div
+                        p.cluster-import-eyebrow STEPS 2 AND 3
+                        h2#cluster-import-review-heading Review processed data
+                      span.cluster-import-status-badge.cluster-import-status-badge-pending Waiting for file
+
+                    #cluster-import-progress.cluster-import-progress(role='status' aria-live='polite' hidden)
+                      p#cluster-import-progress-label Preparing your file…
+                      progress#cluster-import-progress-bar(max='100' value='0' aria-label='File preprocessing progress')
+
+                    #cluster-import-preview-empty.cluster-import-preview-empty
+                      i.fas.fa-layer-group(aria-hidden='true')
+                      h3 Your preview will appear here
+                      p After preprocessing is connected, you can review the returned clusters before confirming the import.
+
+                    #cluster-import-preview.cluster-import-preview(hidden)
+                      dl.cluster-import-summary
+                        div
+                          dt Clusters
+                          dd#cluster-import-cluster-count —
+                        div
+                          dt Features
+                          dd#cluster-import-feature-count —
+                      div#cluster-import-preview-content.cluster-import-preview-content
+
+                    .cluster-import-review-actions
+                      button#cluster-import-confirm.cluster-import-button.cluster-import-button-primary(type='button' disabled) Confirm import
+                      button#cluster-import-cancel.cluster-import-button.cluster-import-button-secondary(type='button' disabled) Cancel
+
+                    #cluster-import-success.cluster-import-success(role='status' aria-live='polite' hidden)
+                      i.fas.fa-check-circle(aria-hidden='true')
+                      span Import completed.
           #v-pills-profile.tab-pane.fade(role='tabpanel' aria-labelledby='v-pills-profile-tab') Profile
           #v-pills-user.tab-pane.fade(role='tabpanel' aria-labelledby='v-pills-users-tab') Manage Users
           #v-pills-settings.tab-pane.fade(role='tabpanel' aria-labelledby='v-pills-settings-tab') Dashboard Settings
 
-
           script(type='text/javascript').
-
             (function() {
-
+              console.log({loggedInUser})
               document.querySelectorAll(".settings-range-input").forEach((rangeInput) => {
                 const rangeOutput = document.getElementById(`${rangeInput.id}_output`);
                 const updateOutput = () => {
@@ -1207,8 +1035,6 @@ block dashboard
               });
             })();
 
-            //- For the JavaScript .remove() method to work in older browsers
-            //- This will let you use the .remove() function later on
             if (!('remove' in Element.prototype)) {
               Element.prototype.remove = function() {
                 if (this.parentNode) {
@@ -1217,16 +1043,10 @@ block dashboard
               };
             };
 
-
           //- PLUGINS
           script(src='/src/plugins/lodash.js')
 
           //- MAIN MODULE SCRIPT(S) - UN-SECURED
           script(src='/src/__js/app.js' type='module')
-
-          //- MAIN MODULE SCRIPT(S) - SECURED
-          //- script(src='/dist/jquery-2.3.1.slim.min.js' type='module')
-
-          // WEBPACK 5.59.0 DOES NOT SEEM TO PROPERLY REFERENCE THE LOCAL FONTS IN index.css IF THIS BUNDLED SCRIPT IS INCLUDED HERE
-          // THE SCRIPT HAS BEEN MOVED TO THE BOTTOM OF dashboard-index.pug
-          // THIS IS HAPPENING PERHAPS BECAUSE index.css IS INCLUDED THERE??
+          script(src='/src/__js/features/avg-map/geo-cluster-insights.js' type='module')
+          script(src='/src/__js/features/cluster-import/import-pane-controller.js' type='module')

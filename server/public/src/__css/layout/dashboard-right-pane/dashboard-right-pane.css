@@ -1,6 +1,8 @@
 @import url("./components/feature-tabs.css");
-@import url("./components/maps-and-summary.css");
-@import url("./components/cluster-feature-listing.css");
+@import url("./components/cluster-detail-map.css");
+@import url("./components/cluster-summary.css");
+@import url("./components/cluster-detail-listing.css");
+@import url("./components/geo-cluster-insights.css");
 
 section.right-pane-container {
    grid-area: right-pane;

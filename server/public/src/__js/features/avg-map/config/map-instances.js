@@ -4,7 +4,8 @@ import ATTRIBUTION from "../../../shared/constants/attribution.js";
 import { registerStateHighlighting } from "../maps/mapbox/state-highlight-controller.js";
 
 /** Map style used by the primary cluster plots map. */
-const CLUSTER_MAP_STYLE = "mapbox://styles/mapbox/outdoors-v12";
+// const CLUSTER_MAP_STYLE = "mapbox://styles/mapbox/outdoors-v12";
+const CLUSTER_MAP_STYLE = "mapbox://styles/monolithgoon/cqqvacxqaxkytxxlop1hyoue4";
 /** Custom monochrome style used by cluster-location maps. */
 const CLUSTER_LOCATION_MAP_STYLE =
    "mapbox://styles/monolithgoon/c2zgmogk90ob9v7nfjdigu76d";
