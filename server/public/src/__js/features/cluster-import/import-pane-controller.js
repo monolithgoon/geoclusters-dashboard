@@ -10,6 +10,7 @@ const removeFileButton = document.getElementById("cluster-import-remove-file");
 const selectionStatus = document.getElementById("cluster-import-selection-status");
 const errorPanel = document.getElementById("cluster-import-error");
 const processButton = document.getElementById("cluster-import-process");
+let selectedFile = null;
 
 if (
 	fileInput &&
@@ -29,6 +30,7 @@ if (
 	};
 
 	const clearSelection = () => {
+		selectedFile = null;
 		fileInput.value = "";
 		selectedFilePanel.hidden = true;
 		selectedFileName.textContent = "";
@@ -63,6 +65,12 @@ if (
 			return;
 		}
 
+		if (file.size === 0) {
+			showError("This file is empty. Choose a file that contains data.");
+			return;
+		}
+
+		selectedFile = file;
 		selectedFileName.textContent = file.name;
 		selectedFileSize.textContent = formatFileSize(file.size);
 		selectedFilePanel.hidden = false;
