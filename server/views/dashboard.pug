@@ -927,16 +927,16 @@ block dashboard
                 header.cluster-import-header
                   p.cluster-import-eyebrow DATA INGESTION
                   h1#cluster-import-heading Import clusters
-                  p Upload a cluster data file for preprocessing and review before it is imported.
+                  p Queue multiple cluster files, review duplicate copies, and prepare the batch for preprocessing.
 
-                .cluster-import-api-notice(role='note')
-                  i.fas.fa-info-circle(aria-hidden='true')
-                  p File selection is available. Upload and preprocessing will be enabled when the legacy clusters API is connected. The selected file stays in this page; it is not uploaded or committed.
+                //- .cluster-import-api-notice(role='note')
+                //-   i.fas.fa-info-circle(aria-hidden='true')
+                //-   p File selection is available. Upload and preprocessing will be enabled when the legacy clusters API is connected. The selected file stays in this page; it is not uploaded or committed.
 
                 ol.cluster-import-steps(aria-label='Import workflow')
                   li.cluster-import-step.is-current
                     span.cluster-import-step-number 1
-                    span Select a file
+                    span Select files
                   li.cluster-import-step
                     span.cluster-import-step-number 2
                     span Preprocess
@@ -949,17 +949,17 @@ block dashboard
                     header.cluster-import-card-header
                       div
                         p.cluster-import-eyebrow STEP 1
-                        h2#cluster-import-upload-heading Choose a dataset
-                      span.cluster-import-status-badge File selection ready
+                        h2#cluster-import-upload-heading Choose files
+                      span.cluster-import-status-badge Batch queue ready
 
-                    p.cluster-import-card-description Choose one file to import. Supported formats: GeoJSON, CSV, and GPX.
+                    p.cluster-import-card-description Add multiple files in one format per batch. Supported formats: GeoJSON, CSV, and GPX.
 
                     #cluster-import-dropzone.cluster-import-dropzone(data-cluster-import-dropzone)
                       i.fas.fa-cloud-upload-alt.cluster-import-upload-icon(aria-hidden='true')
-                      p.cluster-import-dropzone-title Drop a file here
+                      p.cluster-import-dropzone-title Drop files here
                       p.cluster-import-dropzone-description or
                       button#cluster-import-browse.cluster-import-button.cluster-import-button-secondary(type='button') Browse files
-                      input#cluster-import-file(type='file' accept='.geojson,.csv,.gpx' aria-label='Choose a GeoJSON, CSV, or GPX file' hidden)
+                      input#cluster-import-file(type='file' accept='.geojson,.csv,.gpx' aria-label='Choose one or more GeoJSON, CSV, or GPX files' multiple hidden)
                       p.cluster-import-format-list
                         span .geojson
                         span(aria-hidden='true')  ·
@@ -967,36 +967,173 @@ block dashboard
                         span(aria-hidden='true')  ·
                         span .gpx
 
-                    #cluster-import-selected-file.cluster-import-selected-file(hidden)
-                      i.fas.fa-file-alt(aria-hidden='true')
-                      div.cluster-import-file-details
-                        span#cluster-import-file-name.cluster-import-file-name
-                        span#cluster-import-file-size.cluster-import-file-size
-                      button#cluster-import-remove-file.cluster-import-remove-button(type='button' aria-label='Remove selected file' title='Remove selected file')
-                        i.fas.fa-times(aria-hidden='true')
+                    #cluster-import-file-queue.cluster-import-file-queue(hidden)
+                      header.cluster-import-queue-header
+                        strong#cluster-import-queue-summary
+                        button#cluster-import-clear-queue.cluster-import-button.cluster-import-button-secondary(type='button') Clear batch
+                      ul#cluster-import-file-list.cluster-import-file-list(aria-label='Files in this batch' aria-live='polite' aria-relevant='additions removals')
+                      p.cluster-import-duplicate-note Same-format exact copies in this batch are flagged and skipped. Existing-cluster matches can only be identified by the backend.
+                      section.cluster-import-history(aria-labelledby='cluster-import-history-heading')
+                        div
+                          h3#cluster-import-history-heading Previous upload attempts
+                          p#cluster-import-history-summary(role='status' aria-live='polite') History has not been checked. Prior uploads and failed attempts cannot be identified until the backend lookup is connected.
+                        button#cluster-import-check-history.cluster-import-button.cluster-import-button-secondary(type='button' disabled aria-describedby='cluster-import-history-help') Check previous attempts
+                      p#cluster-import-history-help.cluster-import-help-text.cluster-import-history-help When connected, the lookup will show whether each unique file has no history, was uploaded, failed, or is still processing. Results are unavailable until the backend lookup is connected.
 
-                    #cluster-import-selection-status.cluster-import-visually-hidden(role='status' aria-live='polite' aria-atomic='true') Choose a GeoJSON, CSV, or GPX file.
+                    details.cluster-import-batch-rules
+                      summary Batch rules
+                      ul
+                        li Use one file format per batch. Clear the queue before switching formats.
+                        li Every file must pass validation before the batch can be imported.
+                        li When the backend finds an existing cluster, it will be skipped rather than replaced.
+                        li File and batch size limits must be supplied by the backend before upload is enabled.
+
+                    #cluster-import-selection-status.cluster-import-visually-hidden(role='status' aria-live='polite' aria-atomic='true') Choose one or more GeoJSON, CSV, or GPX files.
                     #cluster-import-error.cluster-import-error(role='alert' hidden)
 
                     .cluster-import-action-row
-                      button#cluster-import-process.cluster-import-button.cluster-import-button-primary(type='button' disabled aria-describedby='cluster-import-api-help') Preprocess file
-                      p#cluster-import-api-help.cluster-import-help-text Preprocessing is unavailable until the API connection is configured.
+                      button#cluster-import-process.cluster-import-button.cluster-import-button-primary(type='button' disabled aria-describedby='cluster-import-api-help') Preprocess batch
+                      p#cluster-import-api-help.cluster-import-help-text Batch processing is unavailable until the API connection is configured.
+
+                    details.cluster-import-requirements
+                      summary Minimum expected cluster shape
+                      p The dashboard normalizer consumes cluster FeatureCollections. These examples show a recommended shape for each accepted file type; the legacy API may require different upload fields or mappings.
+
+                      .cluster-import-format-tabs
+                        .cluster-import-format-tablist(role='tablist' aria-label='File format requirements')
+                          button#cluster-import-format-tab-geojson.cluster-import-format-tab.is-active(type='button' role='tab' aria-selected='true' aria-controls='cluster-import-format-panel-geojson' tabindex='0' data-cluster-import-format-tab='geojson') GeoJSON
+                          button#cluster-import-format-tab-csv.cluster-import-format-tab(type='button' role='tab' aria-selected='false' aria-controls='cluster-import-format-panel-csv' tabindex='-1' data-cluster-import-format-tab='csv') CSV
+                          button#cluster-import-format-tab-gpx.cluster-import-format-tab(type='button' role='tab' aria-selected='false' aria-controls='cluster-import-format-panel-gpx' tabindex='-1' data-cluster-import-format-tab='gpx') GPX
+
+                        section#cluster-import-format-panel-geojson.cluster-import-format-panel(role='tabpanel' aria-labelledby='cluster-import-format-tab-geojson' tabindex='0' data-cluster-import-format-panel='geojson')
+                          dl.cluster-import-field-list
+                            div
+                              dt Cluster ID
+                              dd
+                                span.cluster-import-required Required for reliable registration.
+                                code agc_id, geo_cluster_id, legacy_agc_id, or farm_program_id
+                            div
+                              dt Cluster name
+                              dd
+                                span.cluster-import-required Required for a useful dashboard listing.
+                                code agc_extended_name, geo_cluster_name, legacy_agc_name, or farm_program_title
+                            div
+                              dt Cluster features
+                              dd A features array with at least one valid GeoJSON Feature. Each feature needs a geometry and a properties object.
+                            div
+                              dt Feature ID
+                              dd Recommended: chunk_id or plot_id. Optional area aliases include chunk_size, plot_owner_allocation_size, plot_size, or farmer_farm_details.land_size.
+
+                          pre.cluster-import-code
+                            code.
+                              {
+                                "type": "FeatureCollection",
+                                "properties": {
+                                  "legacy_agc_id": "cluster-001",
+                                  "legacy_agc_name": "Example cluster"
+                                },
+                                "features": [{
+                                  "type": "Feature",
+                                  "geometry": {
+                                    "type": "Polygon",
+                                    "coordinates": [[[3, 6], [3.01, 6], [3.01, 6.01], [3, 6.01], [3, 6]]]
+                                  },
+                                  "properties": { "plot_id": "plot-001" }
+                                }]
+                              }
+
+                          p.cluster-import-format-note Use valid GeoJSON coordinates in longitude, latitude order. Avoid personal or government-ID fields unless preprocessing explicitly requires them.
+
+                        section#cluster-import-format-panel-csv.cluster-import-format-panel(role='tabpanel' aria-labelledby='cluster-import-format-tab-csv' tabindex='0' data-cluster-import-format-panel='csv' hidden)
+                          p Each row represents one location. Repeat the cluster ID and name for every location in that cluster.
+                          .cluster-import-csv-table-wrap
+                            table.cluster-import-csv-table
+                              caption Proposed CSV-to-dashboard field mapping
+                              thead
+                                tr
+                                  th(scope='col') CSV column
+                                  th(scope='col') Needed?
+                                  th(scope='col') What to enter
+                                  th(scope='col') Example value
+                              tbody
+                                tr
+                                  th(scope='row')
+                                    code legacy_agc_id
+                                  td Yes
+                                  td A unique code for the cluster
+                                  td cluster-001
+                                tr
+                                  th(scope='row')
+                                    code legacy_agc_name
+                                  td Yes
+                                  td The cluster's name
+                                  td Example cluster
+                                tr
+                                  th(scope='row')
+                                    code latitude
+                                  td Yes
+                                  td North-south position
+                                  td 6.01
+                                tr
+                                  th(scope='row')
+                                    code longitude
+                                  td Yes
+                                  td East-west position
+                                  td 3.01
+                                tr
+                                  th(scope='row')
+                                    code plot_id
+                                  td Helpful
+                                  td A unique ID for this location
+                                  td plot-001
+
+                          pre.cluster-import-code
+                            code.
+                              legacy_agc_id,legacy_agc_name,plot_id,latitude,longitude
+                              cluster-001,Example cluster,plot-001,6.01,3.01
+
+                          p.cluster-import-format-note Enter latitude and longitude as decimal numbers. These column names are suggested examples; the legacy service must confirm the exact names it accepts. The coordinates mark a point, not the outline of a plot.
+
+                        section#cluster-import-format-panel-gpx.cluster-import-format-panel(role='tabpanel' aria-labelledby='cluster-import-format-tab-gpx' tabindex='0' data-cluster-import-format-panel='gpx' hidden)
+                          p GPX supplies waypoint, route, or track coordinates, but it does not define the dashboard's cluster and feature properties.
+                          dl.cluster-import-field-list
+                            div
+                              dt Geometry
+                              dd Include valid GPX waypoints, routes, or tracks with latitude and longitude coordinates.
+                            div
+                              dt Cluster ID and name
+                              dd.cluster-import-required The API must define where these values come from and add them to the processed cluster.
+                            div
+                              dt Feature ID
+                              dd GPX element names can help identify features, but a stable ID mapping must be defined by the API.
+
+                          pre.cluster-import-code
+                            code.
+                              <gpx version="1.1" creator="Import guide" xmlns="http://www.topografix.com/GPX/1/1">
+                                <metadata><name>Example cluster</name></metadata>
+                                <wpt lat="6.01" lon="3.01"><name>plot-001</name></wpt>
+                              </gpx>
+
+                          p.cluster-import-format-note GPX coordinates are latitude/longitude attributes; preprocessing must convert them to GeoJSON longitude/latitude order and supply the cluster identity before dashboard registration.
 
                   section.cluster-import-card.cluster-import-review(aria-labelledby='cluster-import-review-heading')
                     header.cluster-import-card-header
                       div
                         p.cluster-import-eyebrow STEPS 2 AND 3
                         h2#cluster-import-review-heading Review processed data
-                      span.cluster-import-status-badge.cluster-import-status-badge-pending Waiting for file
+                      span.cluster-import-status-badge.cluster-import-status-badge-pending Waiting for batch
 
                     #cluster-import-progress.cluster-import-progress(role='status' aria-live='polite' hidden)
-                      p#cluster-import-progress-label Preparing your file…
-                      progress#cluster-import-progress-bar(max='100' value='0' aria-label='File preprocessing progress')
+                      p#cluster-import-progress-label Checking batch files…
+                      progress#cluster-import-progress-bar(max='100' value='0' aria-label='Batch preprocessing progress')
 
                     #cluster-import-preview-empty.cluster-import-preview-empty
                       i.fas.fa-layer-group(aria-hidden='true')
-                      h3 Your preview will appear here
-                      p After preprocessing is connected, you can review the returned clusters before confirming the import.
+                      h3 Your batch review will appear here
+                      p After preprocessing is connected, each file must pass validation before the batch can proceed. Review the cluster and feature summary before confirming.
+
+                    #cluster-import-validation-summary.cluster-import-validation-summary(role='status' aria-live='polite' hidden)
+                    #cluster-import-validation-results.cluster-import-validation-results(aria-live='polite' aria-relevant='additions text' hidden)
 
                     #cluster-import-preview.cluster-import-preview(hidden)
                       dl.cluster-import-summary
@@ -1009,12 +1146,124 @@ block dashboard
                       div#cluster-import-preview-content.cluster-import-preview-content
 
                     .cluster-import-review-actions
+                      button#cluster-import-retry-batch.cluster-import-button.cluster-import-button-secondary(type='button' disabled aria-describedby='cluster-import-review-help') Retry validation
                       button#cluster-import-confirm.cluster-import-button.cluster-import-button-primary(type='button' disabled) Confirm import
-                      button#cluster-import-cancel.cluster-import-button.cluster-import-button-secondary(type='button' disabled) Cancel
+                      button#cluster-import-cancel-processing.cluster-import-button.cluster-import-button-secondary(type='button' disabled aria-describedby='cluster-import-review-help') Cancel processing
+                    p#cluster-import-review-help.cluster-import-help-text Backend validation, retry, cancellation, and import confirmation are unavailable until the API is connected.
 
                     #cluster-import-success.cluster-import-success(role='status' aria-live='polite' hidden)
                       i.fas.fa-check-circle(aria-hidden='true')
                       span Import completed.
+
+                section.cluster-import-card.cluster-import-receipt(aria-labelledby='cluster-import-receipt-heading' data-import-receipt data-import-state='idle')
+                  header.cluster-import-card-header
+                    div
+                      p.cluster-import-eyebrow UPLOAD AUDIT
+                      h2#cluster-import-receipt-heading Import activity receipt
+                    span#cluster-import-receipt-status.cluster-import-status-badge.cluster-import-status-badge-pending Not started
+
+                  p.cluster-import-card-description Browser file selection is recorded locally. Backend and API events will appear here once upload processing is connected.
+
+                  dl.cluster-import-receipt-meta
+                    div
+                      dt Files
+                      dd#cluster-import-receipt-file —
+                    div
+                      dt Upload ID
+                      dd#cluster-import-receipt-id —
+                    div
+                      dt Started
+                      dd#cluster-import-receipt-started —
+                    div
+                      dt Finished
+                      dd#cluster-import-receipt-finished —
+
+                  .cluster-import-receipt-actions
+                    button#cluster-import-copy-receipt-id.cluster-import-button.cluster-import-button-secondary(type='button' disabled) Copy receipt ID
+                    button#cluster-import-download-receipt.cluster-import-button.cluster-import-button-secondary(type='button' disabled) Download receipt
+                    label(for='cluster-import-transport-filter') Show transport events
+                    select#cluster-import-transport-filter.cluster-import-transport-filter(disabled)
+                      option(value='all') All events
+                      option(value='warnings') Warnings
+                      option(value='errors') Errors
+                  p.cluster-import-help-text Receipt actions and event filters become available when backend activity is connected.
+
+                  ol#cluster-import-receipt-timeline.cluster-import-receipt-timeline(role='log' aria-live='polite' aria-relevant='additions text')
+                    li(data-import-stage='file-selected' data-import-state='pending')
+                      span.cluster-import-timeline-marker(aria-hidden='true')
+                      div.cluster-import-timeline-content
+                        div.cluster-import-timeline-heading
+                          strong Files queued
+                          span.cluster-import-stage-status Not started
+                          time#cluster-import-file-selected-at.cluster-import-stage-time(hidden)
+                        p Browser recorded the queued file names and sizes.
+                    li(data-import-stage='backend-received' data-import-state='pending')
+                      span.cluster-import-timeline-marker(aria-hidden='true')
+                      div.cluster-import-timeline-content
+                        div.cluster-import-timeline-heading
+                          strong Batch received by dashboard
+                          span.cluster-import-stage-status Not started
+                        p Backend accepted the batch and assigned a receipt ID.
+                    li(data-import-stage='api-forwarded' data-import-state='pending')
+                      span.cluster-import-timeline-marker(aria-hidden='true')
+                      div.cluster-import-timeline-content
+                        div.cluster-import-timeline-heading
+                          strong Forwarded to legacy-clusters-api
+                          span.cluster-import-stage-status Not started
+                        p Backend sent the batch files for preprocessing.
+                    li(data-import-stage='preprocessed' data-import-state='pending')
+                      span.cluster-import-timeline-marker(aria-hidden='true')
+                      div.cluster-import-timeline-content
+                        div.cluster-import-timeline-heading
+                          strong Batch preprocessing and validation
+                          span.cluster-import-stage-status Not started
+                        p API response received and checked by the dashboard backend.
+                    li(data-import-stage='preview-ready' data-import-state='pending')
+                      span.cluster-import-timeline-marker(aria-hidden='true')
+                      div.cluster-import-timeline-content
+                        div.cluster-import-timeline-heading
+                          strong Preview ready
+                          span.cluster-import-stage-status Not started
+                        p Processed cluster summary made available for review.
+                    li(data-import-stage='import-confirmed' data-import-state='pending')
+                      span.cluster-import-timeline-marker(aria-hidden='true')
+                      div.cluster-import-timeline-content
+                        div.cluster-import-timeline-heading
+                          strong Import confirmed
+                          span.cluster-import-stage-status Not started
+                        p Authorized user confirmed the reviewed results.
+                    li(data-import-stage='cluster-registered' data-import-state='pending')
+                      span.cluster-import-timeline-marker(aria-hidden='true')
+                      div.cluster-import-timeline-content
+                        div.cluster-import-timeline-heading
+                          strong Clusters registered
+                          span.cluster-import-stage-status Not started
+                        p Backend confirmed the accepted clusters were saved and assigned IDs.
+                    li(data-import-stage='dashboard-refreshed' data-import-state='pending')
+                      span.cluster-import-timeline-marker(aria-hidden='true')
+                      div.cluster-import-timeline-content
+                        div.cluster-import-timeline-heading
+                          strong Dashboard updated
+                          span.cluster-import-stage-status Not started
+                        p Registered clusters appeared in the dashboard map and list.
+
+                  section.cluster-import-transport(aria-labelledby='cluster-import-transport-heading')
+                    header.cluster-import-transport-header
+                      div
+                        h3#cluster-import-transport-heading Backend transport log
+                        p Request and response metadata only; payload contents are not displayed.
+                    .cluster-import-transport-table-wrap
+                      table.cluster-import-transport-table
+                        caption.cluster-import-visually-hidden Upload transport events
+                        thead
+                          tr
+                            th(scope='col') Time
+                            th(scope='col') Hop
+                            th(scope='col') Event
+                            th(scope='col') Result
+                        tbody#cluster-import-transport-events(aria-live='polite' aria-relevant='additions')
+                          tr#cluster-import-transport-empty
+                            td(colspan='4') No transport events yet.
           #v-pills-profile.tab-pane.fade(role='tabpanel' aria-labelledby='v-pills-profile-tab') Profile
           #v-pills-user.tab-pane.fade(role='tabpanel' aria-labelledby='v-pills-users-tab') Manage Users
           #v-pills-settings.tab-pane.fade(role='tabpanel' aria-labelledby='v-pills-settings-tab') Dashboard Settings
