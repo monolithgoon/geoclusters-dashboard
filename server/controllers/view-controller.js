@@ -27,7 +27,7 @@ const dataController = require("./data-controller.js");
  * @remarks Asynchronous errors are forwarded to Express error middleware by catchAsync.
  */
 exports.renderDocsIndex = catchAsync(async (req, res) => {
-   res.status(200).render("docs-index", {
+   res.status(200).render("docs/index", {
       title: "Documentation",
    });
 }, "renderDocsIndexErr");
@@ -330,7 +330,7 @@ exports.renderFeatureBacklog = catchAsync(async (req, res) => {
       backlogHtml = backlogHtml.replaceAll(`FEATURE_PROGRESS_${featureCode}`, progressSvg);
    });
 
-   res.status(200).render("feature-backlog", {
+   res.status(200).render("docs/feature-backlog", {
       title: "Feature Backlog",
       issues,
       backlogHtml,
@@ -362,7 +362,7 @@ exports.renderIssueBacklog = catchAsync(async (req, res) => {
       renderer: issueRenderer,
    });
 
-   res.status(200).render("issue-backlog", {
+   res.status(200).render("docs/issue-backlog", {
       title: "Issue Backlog",
       issueBacklogNavigation: headings,
       issueBacklogHtml,
@@ -396,7 +396,7 @@ exports.renderReadme = catchAsync(async (req, res) => {
       renderer: readmeRenderer,
    });
 
-   res.status(200).render("readme", {
+   res.status(200).render("docs/readme", {
       title: "README",
       sections,
       readmeHtml,
@@ -435,7 +435,7 @@ exports.renderDiagramsIndex = catchAsync(async (req, res) => {
       renderer,
    });
 
-   res.status(200).render("diagrams-index", {
+   res.status(200).render("docs/diagrams-index", {
       title: "Runtime and Architecture Diagrams",
       sections,
       diagramsGuideHtml,
@@ -463,7 +463,7 @@ exports.renderGitCheatSheet = catchAsync(async (req, res) => {
       renderer: readmeRenderer,
    });
 
-   res.status(200).render("git", {
+   res.status(200).render("docs/git", {
       title: "Git Cheat Sheet",
       sections,
       gitCheatSheetHtml,
@@ -508,7 +508,7 @@ exports.renderDecisions = catchAsync(async (req, res) => {
       };
    });
 
-   res.status(200).render("decisions", {
+   res.status(200).render("docs/decisions", {
       title: "Architecture Decisions",
       introHtml: renderDecisionMarkdown(introMarkdown),
       decisions,
@@ -678,7 +678,7 @@ exports.renderDiagrams = catchAsync(async (req, res) => {
          architecture: await fs.readFile(path.join(diagramDirectory, component.architectureFile), "utf8"),
       })));
 
-   res.status(200).render("diagrams", {
+   res.status(200).render("docs/diagrams", {
       title: `${diagramGroupLabel} Runtime and Architecture Diagrams`,
       diagramGroup,
       diagramGroupLabel,
@@ -711,7 +711,7 @@ exports.renderLandingPage = catchAsync(async(req, res, next) => {
    console.log({b})
 
    // Render the landing Pug template with application and summary variables.
-   res.status(200).render('landing', {
+   res.status(200).render('landing/index', {
       title: APP_CONFIG.appTitle,
       developer: APP_CONFIG.appDeveloper,
       user: APP_CONFIG.appOwner,
@@ -736,7 +736,7 @@ exports.renderAVGDashboard = catchAsync(async(req, res, next) => {
    console.log(chalk.success(`SUCCESSFULLY CALLED 'renderAVGDashboard' VIEW CONTROLLER FN. `));
       
       // Render the dashboard Pug template with cluster and feature variables.
-      res.status(200).render('dashboard', {
+      res.status(200).render('dashboard/index', {
          title: APP_CONFIG.appTitle,
          developer: APP_CONFIG.appDeveloper,
          user: APP_CONFIG.appOwner,

@@ -9,7 +9,7 @@ The diagram pages separate **Current implementation** from **Proposed architectu
 
 ## Keeping narratives in sync
 
-When a diagram is added or changed, update its explanatory narrative in this guide and the matching catalog and panel descriptions in `server/controllers/view-controller.js`, which are rendered in `/docs/diagrams/frontend.html` or `/docs/diagrams/backend.html` by `server/views/diagrams.pug`. Keep the two versions aligned, specific to the diagram, and non-repetitive across runtime overview, runtime detail, and architecture. The guide route renders this entire Markdown file; verify both the guide and the relevant diagram route so updated narration is visible in the HTML.
+When a diagram is added or changed, update its explanatory narrative in this guide and the matching catalog and panel descriptions in `server/controllers/view-controller.js`, which are rendered in `/docs/diagrams/frontend.html` or `/docs/diagrams/backend.html` by `server/views/docs/diagrams.pug`. Keep the two versions aligned, specific to the diagram, and non-repetitive across runtime overview, runtime detail, and architecture. The guide route renders this entire Markdown file; verify both the guide and the relevant diagram route so updated narration is visible in the HTML.
 
 ## DOM controller
 

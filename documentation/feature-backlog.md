@@ -185,7 +185,7 @@ Select the POI source and define supported categories, coverage, attribution, re
 
 **Implementation evidence:**
 
-The accessible request form in [landing.pug](../server/views/landing.pug) has a labeled email input and a live status region; [landing.js](../server/public/src/__js/landing.js) manages its open/closed state, focus, and submission feedback. Backend routes and controllers exist in [user-routes.js](../server/routes/user-routes.js) and [auth-controller.js](../server/controllers/auth-controller.js): forgot-password creates a token and reset-password hashes and validates it. The request controller still returns a user-specific 404 for unknown emails, and no user-facing reset-token UX is present.
+The accessible request form in [landing.pug](../server/views/landing/index.pug) has a labeled email input and a live status region; [landing.js](../server/public/src/__js/landing.js) manages its open/closed state, focus, and submission feedback. Backend routes and controllers exist in [user-routes.js](../server/routes/user-routes.js) and [auth-controller.js](../server/controllers/auth-controller.js): forgot-password creates a token and reset-password hashes and validates it. The request controller still returns a user-specific 404 for unknown emails, and no user-facing reset-token UX is present.
 
 **Remaining verification:** Browser-check keyboard/focus behavior and request status announcements. Neutral confirmation remains unimplemented for unknown emails, and invalid/expired-token user-facing behavior remains unimplemented and unverified.
 
@@ -259,7 +259,7 @@ The accessible request form in [landing.pug](../server/views/landing.pug) has a 
 
 **Implementation evidence:**
 
-[dashboard.pug](../server/views/dashboard.pug) defines the Clusters Overview tab and Bootstrap pane, but the pane contains only placeholder carousel slides with no cluster summary data or navigation. This proves navigation-shell partial implementation, not a functional overview.
+[dashboard.pug](../server/views/dashboard/index.pug) defines the Clusters Overview tab and Bootstrap pane, but the pane contains only placeholder carousel slides with no cluster summary data or navigation. This proves navigation-shell partial implementation, not a functional overview.
 
 **Remaining verification:** Define and verify the overview metrics and map data contexts, add real cluster data and navigation, and confirm loading/empty/error behavior across the overview and detailed map.
 
@@ -295,7 +295,7 @@ The accessible request form in [landing.pug](../server/views/landing.pug) has a 
 
 **Implementation evidence:**
 
-[dashboard.pug](../server/views/dashboard.pug) provides a reset-basemap button and Mapbox style radios; [dom-controller.js](../server/public/src/__js/features/geoclusters-map/controllers/dom-controller.js) binds reset, manual/automatic style switching, style refresh, and an active-style label. The basemap-controls container remains placeholder-only and no geocoding/search binding is present.
+[dashboard.pug](../server/views/dashboard/index.pug) provides a reset-basemap button and Mapbox style radios; [dom-controller.js](../server/public/src/__js/features/geoclusters-map/controllers/dom-controller.js) binds reset, manual/automatic style switching, style refresh, and an active-style label. The basemap-controls container remains placeholder-only and no geocoding/search binding is present.
 
 **Remaining verification:** Verify reset and style changes across both maps and viewports, then implement and manually test map movement/zoom and geographic search synchronization.
 
@@ -384,7 +384,7 @@ The accessible request form in [landing.pug](../server/views/landing.pug) has a 
 
 **Implementation evidence:**
 
-[dashboard.pug](../server/views/dashboard.pug) defines `small#active_base_map_style`, and [dom-controller.js](../server/public/src/__js/features/geoclusters-map/controllers/dom-controller.js) updates it with the manual/automatic mode and selected Mapbox/Bing style name on load and style-change events.
+[dashboard.pug](../server/views/dashboard/index.pug) defines `small#active_base_map_style`, and [dom-controller.js](../server/public/src/__js/features/geoclusters-map/controllers/dom-controller.js) updates it with the manual/automatic mode and selected Mapbox/Bing style name on load and style-change events.
 
 **Remaining verification:** Manually verify the label remains accurate after automatic switching, manual selection, reset-to-default, and viewport changes.
 
@@ -628,7 +628,7 @@ Implementation is coupled with [MAINT-004](/docs/issue-backlog.html#maint-004) a
 
 **Current implementation evidence:**
 
-The desktop grid in [grid.css](../server/public/src/__css/layout/dashboard/tab/geoclusters-map/grid/grid.css) is activated at `850px`, with a few additional breakpoint rules elsewhere. Dashboard layout styles are grouped under dashboard tab directories in [layout/dashboard/tab/](../server/public/src/__css/layout/dashboard/tab/), with geoclusters map styles in `geoclusters-map/` and pane-specific styles split into `components/` files. This is organizational work only; existing responsive rules are not yet documented as a complete viewport contract and do not cover every dashboard state. The dashboard markup in [dashboard.pug](../server/views/dashboard.pug) combines fixed sidebar widths, three-pane grid areas, Bootstrap tabs, result controls, and map containers.
+The desktop grid in [grid.css](../server/public/src/__css/layout/dashboard/tab/geoclusters-map/grid/grid.css) is activated at `850px`, with a few additional breakpoint rules elsewhere. Dashboard layout styles are grouped under dashboard tab directories in [layout/dashboard/tab/](../server/public/src/__css/layout/dashboard/tab/), with geoclusters map styles in `geoclusters-map/` and pane-specific styles split into `components/` files. This is organizational work only; existing responsive rules are not yet documented as a complete viewport contract and do not cover every dashboard state. The dashboard markup in [dashboard.pug](../server/views/dashboard/index.pug) combines fixed sidebar widths, three-pane grid areas, Bootstrap tabs, result controls, and map containers.
 
 At a `1024px` browser viewport, the header activity indicator was flex-shrinking to zero beside a navbar whose automatic minimum width exceeded the header grid area. [navigation.css](../server/public/src/__css/layout/dashboard/tab/geoclusters-map/header/components/navigation.css) now allows the navbar to shrink and prevents the revealed activity indicator from shrinking. A browser check confirmed the indicator, spinner, and status text display in the available header area; broader responsive verification remains open.
 
@@ -659,7 +659,7 @@ At a `1024px` browser viewport, the header activity indicator was flex-shrinking
 
 - [grid.css](../server/public/src/__css/layout/dashboard/tab/geoclusters-map/grid/grid.css) for grid composition and breakpoint behavior.
 - [left-pane.css](../server/public/src/__css/layout/dashboard/tab/geoclusters-map/left-pane/left-pane.css), [middle-pane.css](../server/public/src/__css/layout/dashboard/tab/geoclusters-map/middle-pane/middle-pane.css), [right-pane.css](../server/public/src/__css/layout/dashboard/tab/geoclusters-map/right-pane/right-pane.css), [header.css](../server/public/src/__css/layout/dashboard/tab/geoclusters-map/header/header.css), and [settings.css](../server/public/src/__css/layout/dashboard/tab/geoclusters-map/settings/settings.css) for pane-specific sizing; component rules live alongside them under each `components/` directory.
-- [dashboard.pug](../server/views/dashboard.pug) for viewport/layout semantics and controls that need markup changes.
+- [dashboard.pug](../server/views/dashboard/index.pug) for viewport/layout semantics and controls that need markup changes.
 - Existing dashboard resize and pane-state JavaScript for responsive state transitions.
 
 **Verification:**
@@ -1007,7 +1007,7 @@ The initial structural change is intentionally separate from implementing the fu
 **Acceptance criteria:**
 
 - [ ] Establish and document the `pages/` versus `features/` convention: route/screen composition and entry points go in `pages/`; reusable product capabilities go in `features/`; avoid a wholesale `features/` → `pages/` rename.
-- [ ] Move landing page composition and map initialization out of the inline script in [landing.pug](../server/views/landing.pug) into `pages/landing/`; keep login behavior composed by the landing page entry.
+- [ ] Move landing page composition and map initialization out of the inline script in [landing.pug](../server/views/landing/index.pug) into `pages/landing/`; keep login behavior composed by the landing page entry.
 - [ ] Update affected imports, Pug script references, Webpack entry/output configuration where applicable, and source-layout documentation together; preserve page loading and existing login behavior.
 - [ ] Pin and bundle the same project-level Mapbox GL JS dependency used by AVG; remove the landing CDN script and CSS when the bundled entry is active.
 - [ ] Preserve the added reset-to-default control as a landing-map setting/action, and verify it restores center, zoom, pitch, bearing, and terrain consistently.
@@ -1208,7 +1208,7 @@ Upgrade the landing page from terrain elevation alone into an interactive, data-
 5. Refresh and dataset-health behavior
 6. Optional context/vector-tile datasets
 
-**Implementation evidence:** [landing.pug](../server/views/landing.pug) already initializes the map at `[6.3, 7.9]`, pitch 59, bearing -2, zoom 6.5, terrain DEM, sky, navigation controls, and a reset-to-default control. [data-controller.js](../server/controllers/data-controller.js) combines the cached cluster collections and computes cluster/farmer summaries. [cache-geoclusters-api-data.js](../server/workers/cache-geoclusters-api-data.js) refreshes upstream collections to local JSON at startup and through the webhook route.
+**Implementation evidence:** [landing.pug](../server/views/landing/index.pug) already initializes the map at `[6.3, 7.9]`, pitch 59, bearing -2, zoom 6.5, terrain DEM, sky, navigation controls, and a reset-to-default control. [data-controller.js](../server/controllers/data-controller.js) combines the cached cluster collections and computes cluster/farmer summaries. [cache-geoclusters-api-data.js](../server/workers/cache-geoclusters-api-data.js) refreshes upstream collections to local JSON at startup and through the webhook route.
 
 **Remaining verification:** Implement the public-safe source contract and heatmap, confirm the live upstream dataset totals, verify PII removal, establish a threshold for direct GeoJSON versus vector tiles, and browser-test the complete 3D interaction and reset behavior.
 
@@ -1312,7 +1312,7 @@ The landing page already submits access requests to an Express endpoint, which v
 
 **Implementation evidence:**
 
-[landing.pug](../server/views/landing.pug) and [landing.js](../server/public/src/__js/landing.js) provide the request form and submit it to `/api/v1/access-requests`. [access-request-routes.js](../server/routes/access-request-routes.js) and [access-request-controller.js](../server/controllers/access-request-controller.js) implement the endpoint, server-side validation, and email send; the controller does not create a database record. [email.js](../server/services/email.js) is an email transport helper, not a general notification domain/lifecycle layer. Reuse it for the current email channel; add a broader notification abstraction only if additional channels or workflows require one.
+[landing.pug](../server/views/landing/index.pug) and [landing.js](../server/public/src/__js/landing.js) provide the request form and submit it to `/api/v1/access-requests`. [access-request-routes.js](../server/routes/access-request-routes.js) and [access-request-controller.js](../server/controllers/access-request-controller.js) implement the endpoint, server-side validation, and email send; the controller does not create a database record. [email.js](../server/services/email.js) is an email transport helper, not a general notification domain/lifecycle layer. Reuse it for the current email channel; add a broader notification abstraction only if additional channels or workflows require one.
 
 **Remaining verification:** Add durable request storage and an authorized review/follow-up path, define notification retry behavior, then exercise the complete flow including email-provider failures.
 

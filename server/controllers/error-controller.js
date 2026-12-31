@@ -74,7 +74,7 @@ const sendErrorDev = (err, req, res) => {
   /** Not and /api error */
 
 	// Send error message as HTML
-	return res.status(err.statusCode).render("404", {
+	return res.status(err.statusCode).render("errors/not-found", {
 		err_status_code: err.statusCode,
 		err_title: "Something went wrong...",
 		err_msg: `[ ${err.message} ]`,
@@ -108,7 +108,7 @@ const sendErrorDev = (err, req, res) => {
 // 	if (err.isOperational) {
 
 // 		console.log(err);
-// 		return res.status(err.statusCode).render("404", {
+// 		return res.status(err.statusCode).render("errors/not-found", {
 // 			err_status_code: err.statusCode,
 // 			err_title: "Something went wrong!",
 // 			err_msg: err.message,
@@ -119,7 +119,7 @@ const sendErrorDev = (err, req, res) => {
 // 	console.error("ERROR 🥺", err);
 
 // 	// 2) Send error message
-// 	return res.status(err.statusCode).render("404", {
+// 	return res.status(err.statusCode).render("errors/not-found", {
 // 		err_status_code: err.statusCode,
 // 		err_title: "Something went wrong...",
 // 		err_msg: "Please try again later.",
@@ -165,7 +165,7 @@ const sendErrorProd = (err, req, res) => {
     // Log the error
     console.error("ERROR 🥺", err);
 
-    return res.status(err.statusCode).render("404", {
+    return res.status(err.statusCode).render("errors/not-found", {
       err_status_code: err.statusCode,
       err_title: "Something went wrong!",
       err_msg: err.message,
@@ -178,7 +178,7 @@ const sendErrorProd = (err, req, res) => {
   console.error("ERROR 🥺", err);
 
   // Render a generic error page for server-side rendering if it's not an operational error
-  return res.status(err.statusCode).render("404", {
+  return res.status(err.statusCode).render("errors/not-found", {
     err_status_code: err.statusCode,
     err_title: "Something went wrong...",
     err_msg: "Please try again later.",

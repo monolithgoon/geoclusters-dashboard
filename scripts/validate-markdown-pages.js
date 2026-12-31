@@ -86,13 +86,13 @@ requireContains(
 );
 
 const markdownViews = [
-	["server/views/readme.pug", "server/public/src/__css/entrypoints/readme.css", "server/public/src/__js/features/readme.js"],
-	["server/views/diagrams-index.pug", "server/public/src/__css/entrypoints/readme.css", "server/public/src/__js/features/readme.js"],
-	["server/views/git.pug", "server/public/src/__css/entrypoints/git-cheatsheet.css", "server/public/src/__js/features/readme.js"],
-	["server/views/decisions.pug", "server/public/src/__css/entrypoints/decisions.css", "server/public/src/__js/features/readme.js"],
-	["server/views/diagrams.pug", "server/public/src/__css/entrypoints/diagrams.css", "server/public/src/__js/features/readme.js"],
-	["server/views/feature-backlog.pug", "server/public/src/__css/entrypoints/feature-backlog.css", "server/public/src/__js/features/feature-backlog.js"],
-	["server/views/issue-backlog.pug", "server/public/src/__css/entrypoints/issue-backlog.css", "server/public/src/__js/features/issue-backlog.js"],
+	["server/views/docs/readme.pug", "server/public/src/__css/entrypoints/readme.css", "server/public/src/__js/features/readme.js"],
+	["server/views/docs/diagrams-index.pug", "server/public/src/__css/entrypoints/readme.css", "server/public/src/__js/features/readme.js"],
+	["server/views/docs/git.pug", "server/public/src/__css/entrypoints/git-cheatsheet.css", "server/public/src/__js/features/readme.js"],
+	["server/views/docs/decisions.pug", "server/public/src/__css/entrypoints/decisions.css", "server/public/src/__js/features/readme.js"],
+	["server/views/docs/diagrams.pug", "server/public/src/__css/entrypoints/diagrams.css", "server/public/src/__js/features/readme.js"],
+	["server/views/docs/feature-backlog.pug", "server/public/src/__css/entrypoints/feature-backlog.css", "server/public/src/__js/features/feature-backlog.js"],
+	["server/views/docs/issue-backlog.pug", "server/public/src/__css/entrypoints/issue-backlog.css", "server/public/src/__js/features/issue-backlog.js"],
 ];
 
 markdownViews.forEach(([viewPath, cssPath, jsPath]) => {
