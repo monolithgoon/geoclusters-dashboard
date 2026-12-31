@@ -1,0 +1,829 @@
+#v-pills-avg-map-tab-content.tab-pane.show.active(role='tabpanel' aria-labelledby='v-pills-avg-map-tab')
+
+  //- AVG MAP CSS MAIN GRID CONTAINER
+  .base-app-grid-container
+
+    //- LEFT PANE / SIDEBAR -> GEOCLUSTERS' LIST
+    section.left-pane-container
+
+      .pane-controls
+        .pane-info-text.flex-1.flex-row-center
+          span#results_status.visually-hidden(role='status')
+          span#results_count.results-count= `${geoClusters.length} Clusters`
+          span —
+          span#features_count= `${totalNumFeatures} Farmers`
+
+      #left_pane_content.left-pane-content
+        .search-wrapper
+          .search-input-group
+            input#search_input(type='search' placeholder='Search clusters, locations, or commodities' aria-label='Search clusters, locations, or commodities')
+            .search-action
+              button#cluster_search_button.btn.btn-sm(type='button' title='Search clusters' aria-label='Search clusters')
+                span
+                  i.fas.fa-search
+
+        .results-container
+
+          button#results_scroll_top_button.btn.btn-outline.btn-sm(data-bs-toggle='' data-bs-target='' aria-controls='' title='Scroll To Top' aria-label='scroll to top' tabindex='0')
+            span
+              img(src='https://img.icons8.com/material/16/000000/chevron-up--v1.png')
+
+          .results-header
+
+            #cluster_results_actions.user-action-container.flex-row-center-end.pad-round-5px
+              .btn-group.flex-1
+                button.btn.btn-outline.btn-sm.stacked(type='button' title='Download' aria-label='Download' data-selection-mode-trigger tabindex='0')
+                  span
+                    img(src='https://img.icons8.com/small/16/000000/download.png')
+                button.btn.btn-outline.btn-sm.stacked(type='button' title='Print' aria-label='Print' data-selection-mode-trigger tabindex='0')
+                  span
+                    img(src='https://img.icons8.com/small/16/000000/print.png')
+                button.btn.btn-outline.btn-sm.stacked(type='button' title='Email' aria-label='Email' data-selection-mode-trigger tabindex='0')
+                  span
+                    img(src='https://img.icons8.com/small/16/000000/send-mass-email.png')
+                if loggedInUser && loggedInUser.user_role === 'admin'
+                  button.btn.btn-outline.btn-sm.stacked(type='button' title='Manage clusters (coming soon)' aria-label='Manage clusters (coming soon)' disabled)
+                    svg(aria-hidden='true' focusable='false' viewBox='0 0 24 24' width='16' height='16')
+                      path(d='M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 4a8.9 8.9 0 0 0-.1-1.3l2-1.6-2-3.5-2.4 1a8.7 8.7 0 0 0-2.2-1.3L16 2h-4l-.4 2.3a8.7 8.7 0 0 0-2.2 1.3l-2.4-1-2 3.5 2 1.6A8.9 8.9 0 0 0 7 12c0 .4 0 .9.1 1.3l-2 1.6 2 3.5 2.4-1a8.7 8.7 0 0 0 2.2 1.3L12 21h4l.4-2.3a8.7 8.7 0 0 0 2.2-1.3l2.4 1 2-3.5-2-1.6c.1-.4.1-.9.1-1.3z')
+                button.btn.btn-outline.btn-sm.stacked(type='button' title='Show selected clusters on base map (coming soon)' aria-label='Show selected clusters on base map (coming soon)' disabled)
+                  svg(aria-hidden='true' focusable='false' viewBox='0 0 24 24' width='16' height='16')
+                    path(d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 10a3 3 0 1 1 0-6 3 3 0 0 1 0 6z')
+
+              .btn-group.btn-sm.page-view-config-container
+                .dropdown(title='Sort Options' aria-label='Sort Options' aria-haspopup='true' tabindex='0')
+                  button#results_sort_dd_menu_btn.btn.btn-outline-secondary.dropdown-toggle.btn-sm(type='button' data-bs-auto-close='outside' data-bs-toggle='dropdown' aria-expanded='false')
+                    | Sort
+                  ul#results_sort_menu.dropdown-menu(aria-labelledby='results_sort_dd_menu_btn')
+                    li
+                      a.dropdown-item(href='#' data-sort='az') A-Z
+                    li
+                      a.dropdown-item(href='#' data-sort='za') Z-A
+                    li
+                      a.dropdown-item(href='#' data-sort='newest') Newest
+                    li
+                      a.dropdown-item(href='#' data-sort='oldest') Oldest
+                    li
+                      a.dropdown-item(href='#' data-sort='largest') Largest
+                    li
+                      a.dropdown-item(href='#' data-sort='smallest') Smallest
+
+          #result_item_modal.result-item-modal
+
+          .cluster-results-body
+            .cluster-filter-overlay
+              button#results_filter_button.btn.btn-primary.btn-sm(type='button' aria-expanded='false' aria-controls='cluster_filters_panel' title='Open Result Filters' aria-label='Show result filters' tabindex='0')
+                span
+                  img(src='https://img.icons8.com/ios/24/ffffff/vertical-settings-mixer.png')
+
+              #cluster_filters_panel.cluster-filters-panel(hidden)
+                .cluster-filter-panel-header
+                  strong Filter clusters
+                  button#clear_cluster_filters.btn.btn-sm(type='button') Clear filters
+                #cluster_filter_programs
+                #cluster_filter_categories
+                #cluster_filter_commodities
+                #cluster_filter_regions
+                #cluster_filter_states
+                #cluster_filter_lgas
+
+            #results_list_wrapper.results-list-wrapper
+              #listing_control_wrapper.list-controls-wrapper.flex-row-center-btw
+                label.list-controls-select-all
+                  input#select_all_results_chk.form-check-input(type='checkbox' aria-label='Select all results')
+                  span Select All Results
+
+              span#geo_clusters_dataset(data-geoclusters = `${JSON.stringify(geoClusters)}`)
+
+              each geoCluster, clusterIdx in geoClusters
+                .result-item(data-geoclusterdatastream=`${JSON.stringify(geoCluster)}`)
+                  .result-item-controls
+                    .btn-group
+                      button.btn.btn-outline.btn-sm.dropdown-toggle.result-item-menu-button(id=`cluster_menu_btn_${clusterIdx}` type='button' title='More cluster actions' aria-label='More cluster actions' data-bs-toggle='dropdown' data-bs-auto-close='outside' aria-expanded='false') ⋮
+                      ul.dropdown-menu(aria-labelledby=`cluster_menu_btn_${clusterIdx}`)
+                        li
+                          a.dropdown-item(href='#') Copy Map Preview Link
+                        li
+                          a.dropdown-item(href='#') Copy Coordinates
+                        li
+                          a.dropdown-item(href='#') Open Cluster Map
+                        li
+                          a.dropdown-item(href='#') Share Cluster
+                    input.form-check-input.result-item-checkbox(id=`select_result_item_chk_${clusterIdx}` type='checkbox' value=`resultItemCheckbox${clusterIdx}` aria-label='Select result')
+                  .result-item-content.flex-col-start
+                    .result-item-header.flex-col-start
+                      .result-item-titles.flex-col-start.flex-1
+                        a.result-item-title(href='#' title=`Geo Cluster Name`)= geoCluster.properties.clusterName
+                      small.result-item-subtitle
+                        a.flex-row-start(href='#')
+                          span= (geoCluster.properties.clusterLocation)
+                          svg.location-svg-icon(preserveAspectRatio="xMidYMid" viewBox="0 0 24 24")
+                            path(d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z")
+                    .result-item-body.flex-col-start
+                      .result-item-pill
+                        span= `${geoCluster.properties.clusterFeatsNum} Farmers`
+                        span=`•`
+                        span= `${geoCluster.properties.clusterArea.toFixed(0)} Hectares`
+                        span=`•`
+                        span= `${geoCluster.properties.clusterCommodities}`
+                    .result-item-footer.flex-col-start
+                      .result-item-metadata= geoCluster.properties.clusterID
+                .h-divider-grey-100
+
+          .pane-footer.pagination-footer.pad-lr-5px
+            .pagination-options-row
+              select#cluster_page_mode.form-select-sm(data-results-page-mode='clusters' aria-label='Cluster results display mode')
+                option(value='scroll') Scroll
+                option(value='pagination' selected='') Pagination
+              select#cluster_page_size.form-select-sm(data-results-page-size='clusters' aria-label='Cluster results per page')
+                option(value='all' selected='') All
+                option(value='5') 5
+                option(value='10') 10
+                option(value='20') 20
+              span#cluster_pagination_summary(aria-live='polite')
+            ul#cluster_pagination_pages.pagination.justify-content-end(aria-label='Cluster results pages')
+
+    //- AVG MAP APP HEADER WRAPPER
+    header.header-wrapper
+
+      .app-activity-indicator-wrapper.blur
+        .app-activity-indicator
+        .app-activity-start-indicator-text
+        .app-activity-end-indicator-text
+
+      .navbar__container.flex-1
+
+        .hide-on-small.flex-row-center-btw
+
+          a.navbar-brand.ripplelink(href='#')
+            span.business-logo
+              img.rounded-circle(src=`/src/assets/images/nirsal-agc-2.png`)
+            span Active Farm Clusters Map
+
+        nav.navbar.navbar-expand-lg.sticky-top
+
+          a.navbar-brand.second.ripplelink(href='#') Business Logo - Mobile
+          button.navbar-toggler(type='button' data-bs-toggle='collapse' data-bs-target='#navbarNav' aria-controls='navbarNav' aria-expanded='false' aria-label='toggle navigation')
+            span.navbar-toggler-icon
+
+          #navbarNav.collapse.navbar-collapse
+
+            ul.navbar-nav
+
+              li.nav-item
+                button#avg_basemap_reset_btn.nav-link.btn.btn-sm.text-sidebar.pos-relative(type='button' title='Reset basemap view' aria-label='Reset basemap view')
+                  svg(width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false')
+                    path(d='M3 12a9 9 0 1 0 2.64-6.36L3 8.27M3 3v5.27h5.27')
+
+              li.nav-item
+                button#avg_settings_sidebar_toggle_btn.nav-link.btn.btn-sm.text-sidebar.pos-relative(type='button' title='AVG Map Settings')
+                  img(src="https://img.icons8.com/wired/24/000000/settings.png")
+
+              if loggedInUser
+                li.nav-item.user-nav-item
+                  .dropdown
+                    a#topbar_user_drop.dropdown-toggle.ripplelink(href='#' role='button' data-bs-toggle='dropdown' aria-expanded='false')
+                      span.account-user-avatar
+                        img.rounded-circle(src='/src/assets/images/users/img_avatar1.png' alt=`Photo of ${loggedInUser.user_first_name}` style='width: 30px; height: 30px')
+                      span
+                        span.account-user-name= `${loggedInUser.user_first_name} ${loggedInUser.user_last_name}`
+                    ul.dropdown-menu(aria-labelledby='topbar_user_drop')
+                      li
+                        a.dropdown-item(href='javascript:void(0);')
+                          i.mdi.mdi-account-circle.me-1
+                          span My Account
+                      li
+                        a.dropdown-item.nav__el--logout(href='javascript:void(0);')
+                          i.mdi.mdi-logout.me-1
+                          span Logout
+
+    section.basemap-controls-container.flex-col.flex-end
+      .basemap-controls-placeholder.blur
+
+    //- RIGHT PANE / SIDEBAR -> GEOCLUSTER FEATURES
+    section.right-pane-container
+      .pane-controls
+        .pane-info-text.line-height-pt6 Clusters Overview &amp; Plots Detail
+        button.btn.btn-outline-primary.btn-sm.pane-resize-btn(type='button' data-bs-toggle='collapse' data-bs-target='#right_pane_content' aria-expanded='true' aria-controls='right_pane_content') COLLAPSE
+
+      #right_pane_content.right-pane-content.show
+
+        .right-pane-content-body
+
+          // NAV TABS
+          ul#myTab.nav.nav-tabs.nav-fill(role='tablist' style='padding: 3px 3px 0 3px')
+            li.nav-item(role='presentation')
+              button#geo_cluster_insights_tab_btn.nav-link.ripplelink(data-bs-toggle='tab' data-bs-target='#geo_cluster_insights_tab_pane' type='button' role='tab' aria-controls='geo_cluster_insights_tab_pane' aria-selected='false')
+                span Clusters Overview
+                span.badge-pill 08
+            li.nav-item(role='presentation')
+              button#geo_cluster_details_tab_btn.nav-link.active.ripplelink(data-bs-toggle='tab' data-bs-target='#geo_cluster_details_tab_pane' type='button' role='tab' aria-controls='geo_cluster_details_tab_pane' aria-selected='true')
+                span Cluster Plots Detail
+                span.badge-pill 142
+
+          // TAB PANES
+          .tab-content(style='padding: 3px; padding-bottom: 0;')
+
+            //- GEOCLUSTERS INSIGHTS PANE
+            #geo_cluster_insights_tab_pane.geo-cluster-insights-tab-pane.tab-pane(role='tabpanel' aria-labelledby='geo_cluster_insights_tab_btn')
+
+              // PANEL HEADER & UTILITY
+              .wireframe-panel-header
+                .panel-meta REGION: NORTH-WEST CLUSTERS // DATA SYNC V2.4
+                .panel-title-row
+                  .panel-title Clusters Overview & Plots Detail
+                  .panel-actions
+                    button.btn-action(type="button" title="Expand Panel") ⛶
+                    button.btn-action(type="button" title="Collapse Panel") ✕
+
+              // COMPACT FILTER STRIP
+              .wireframe-filter-bar
+                select.filter-select(aria-label="Scope Selection")
+                  option Scope: All clusters (8 active)
+                  option Scope: High-Yield Priority
+                  option Scope: Smallholder Co-ops
+                select.filter-select(aria-label="Period Selection")
+                  option Period: This season (Q3 2026)
+                  option Period: Full Year 2025
+                  option Period: Historical Trend
+                button.btn-refresh(type="button" title="Refresh Data") ↻
+
+              // SCROLLABLE BODY CONTENT
+              .panel-scroll-content
+
+                // BOOTSTRAP CAROUSEL - GEOGRAPHIC REGION MINI-MAPS + CHOROPLETH SYNC
+                svg(width='0' height='0' style='position: absolute' aria-hidden='true' focusable='false')
+                  defs
+                    pattern#grid(width="20" height="20" patternUnits="userSpaceOnUse")
+                      path(d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.5")
+
+                #carouselExampleIndicators.carousel.slide.carousel-dark.mini-map-carousel-container(data-bs-ride='carousel')
+                  .choropleth-toolbar
+                    .choropleth-modes(role="tablist" aria-label="Mini-map choropleth metric")
+                      button.mode-btn.active(type="button" data-metric="allocation") Allocation
+                      button.mode-btn(type="button" data-metric="harvest") Harvest %
+                      button.mode-btn(type="button" data-metric="risk") Risk
+                    span.choropleth-scale-readout Scale: —
+
+                  .carousel-indicators
+                    button.active(type='button' data-bs-target='#carouselExampleIndicators' data-bs-slide-to='0' aria-current='true' aria-label='Slide 1')
+                    button(type='button' data-bs-target='#carouselExampleIndicators' data-bs-slide-to='1' aria-label='Slide 2')
+                    button(type='button' data-bs-target='#carouselExampleIndicators' data-bs-slide-to='2' aria-label='Slide 3')
+
+                  .carousel-inner
+                    // Slide 1: Northern Cluster Alpha
+                    .carousel-item.active
+                      .carousel-map-wrapper
+                        svg(viewBox="0 0 320 140" width="100%" height="100%")
+                          rect(width="100%" height="100%" fill="url(#grid)")
+                          path.map-region-poly(data-zone-id="zone-a" d="M 20 20 L 140 15 L 260 30 L 300 110 L 180 125 L 30 110 Z")
+                          circle.map-cluster-boundary(data-zone-id="zone-a1" cx="100" cy="55" r="32")
+                          circle.map-cluster-boundary(data-zone-id="zone-a2" cx="190" cy="75" r="24")
+                          circle.map-cluster-node.active-node(cx="100" cy="55" r="4")
+                          circle.map-cluster-node(cx="90" cy="45" r="3")
+                          circle.map-cluster-node(cx="115" cy="65" r="3")
+                          circle.map-cluster-node(cx="190" cy="75" r="3")
+                          circle.map-cluster-node(cx="180" cy="85" r="3")
+                          line(x1="100" y1="55" x2="190" y2="75" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 2")
+                        .map-overlay-card
+                          .map-overlay-title Region 01: North Cluster Alpha
+                          .map-overlay-sub 3 active sub-zones • 1,240 ha mapped
+                        .map-compass-rose N ↑ [Zone A]
+
+                    // Slide 2: Central River Valley
+                    .carousel-item
+                      .carousel-map-wrapper
+                        svg(viewBox="0 0 320 140" width="100%" height="100%")
+                          rect(width="100%" height="100%" fill="url(#grid)")
+                          path(d="M 10 120 Q 110 90 180 50 T 310 20" fill="none" stroke="#cbd5e1" stroke-width="6" stroke-dasharray="3 2")
+                          path.map-region-poly(data-zone-id="zone-b" d="M 40 40 L 160 30 L 280 45 L 290 120 L 150 115 L 50 100 Z")
+                          circle.map-cluster-boundary(data-zone-id="zone-b1" cx="140" cy="65" r="28")
+                          circle.map-cluster-boundary(data-zone-id="zone-b2" cx="220" cy="80" r="20")
+                          circle.map-cluster-node.active-node(cx="140" cy="65" r="4")
+                          circle.map-cluster-node(cx="130" cy="55" r="3")
+                          circle.map-cluster-node(cx="220" cy="80" r="3.5")
+                        .map-overlay-card
+                          .map-overlay-title Region 02: Central River Valley
+                          .map-overlay-sub Riparian fertile strip • 850 ha mapped
+                        .map-compass-rose N ↑ [Zone B]
+
+                    // Slide 3: Southern Uplands
+                    .carousel-item
+                      .carousel-map-wrapper
+                        svg(viewBox="0 0 320 140" width="100%" height="100%")
+                          rect(width="100%" height="100%" fill="url(#grid)")
+                          path(d="M 30 30 C 80 20, 160 50, 260 20" fill="none" stroke="#e2e8f0" stroke-width="1")
+                          path(d="M 20 60 C 90 45, 170 80, 270 50" fill="none" stroke="#e2e8f0" stroke-width="1")
+                          path.map-region-poly(data-zone-id="zone-c" d="M 35 25 L 180 20 L 285 35 L 270 125 L 120 120 L 40 90 Z")
+                          circle.map-cluster-boundary(data-zone-id="zone-c1" cx="120" cy="55" r="22")
+                          circle.map-cluster-boundary(data-zone-id="zone-c2" cx="210" cy="60" r="30")
+                          circle.map-cluster-node.active-node(cx="210" cy="60" r="4")
+                          circle.map-cluster-node(cx="120" cy="55" r="3")
+                          circle.map-cluster-node(cx="200" cy="70" r="3")
+                        .map-overlay-card
+                          .map-overlay-title Region 03: Southern Uplands
+                          .map-overlay-sub Terraced plots • 1,390 ha mapped
+                        .map-compass-rose N ↑ [Zone C]
+
+                  button.carousel-control-prev(type='button' data-bs-target='#carouselExampleIndicators' data-bs-slide='prev')
+                    span.carousel-control-prev-icon(aria-hidden='true')
+                    span.visually-hidden Previous
+                  button.carousel-control-next(type='button' data-bs-target='#carouselExampleIndicators' data-bs-slide='next')
+                    span.carousel-control-next-icon(aria-hidden='true')
+                    span.visually-hidden Next
+
+                  .phenology-strip(aria-label="Crop phenology stages")
+                    .pheno-step(data-stage="prep")
+                      span.stage-name Prep
+                      span.stage-val —
+                    .pheno-step(data-stage="veg")
+                      span.stage-name Veg
+                      span.stage-val —
+                    .pheno-step(data-stage="flowering")
+                      span.stage-name Flow
+                      span.stage-val —
+                    .pheno-step(data-stage="harvest")
+                      span.stage-name Harv
+                      span.stage-val —
+                    .pheno-step(data-stage="post")
+                      span.stage-name Post
+                      span.stage-val —
+
+                // THREE COMPACT KPI CARDS
+                .kpi-row
+                  .kpi-card
+                    .kpi-label Farmers
+                    .kpi-value 3,480
+                    .kpi-subtext ▲ +4.2% • 3,240 active
+                  .kpi-card
+                    .kpi-label Allocated Land
+                    .kpi-value 14,250 ha
+                    .kpi-subtext 78.4% of total cap
+                  .kpi-card
+                    .kpi-label Disbursed
+                    .kpi-value $1.82M
+                    .kpi-subtext 72.8% of $2.50M target
+
+                // FUNDING PROGRESS CARD
+                .wireframe-card
+                  .card-header-row
+                    .card-title Funding Progress
+                    .card-subtitle Source: Grant B-4
+                  .progress-metrics-row
+                    span.progress-disbursed Disbursed: $1.82M (72.8%)
+                    span.progress-target Target: $2.50M
+                  .progress-track
+                    .progress-fill(style="width: 72.8%;")
+                    .progress-marker-tick(style="left: 40%;" title="Phase 1 (40%)")
+                    .progress-marker-tick(style="left: 70%;" title="Phase 2 (70%)")
+                  .legend-row
+                    .legend-item
+                      .legend-box(style="background-color: #334155;")
+                      span Maize Cluster A (42%)
+                    .legend-item
+                      .legend-box(style="background-color: #64748b;")
+                      span Cassava Cluster B (35%)
+                    .legend-item
+                      .legend-box(style="background-color: #94a3b8;")
+                      span Rice Cluster C (23%)
+
+                // CREDIT & DEFAULT RISK CARD
+                .wireframe-card.risk-card(data-module="credit-risk" data-source-status="missing")
+                  .card-header-row
+                    .card-title Credit & Default Risk
+                    span.source-alert Ledger: Data source needed
+                  .risk-kpi-grid
+                    .risk-kpi
+                      .kpi-label PAR 30+
+                      .kpi-value.is-missing Data source needed
+                    .risk-kpi
+                      .kpi-label Default Rate
+                      .kpi-value.is-missing Data source needed
+                    .risk-kpi
+                      .kpi-label Recovery
+                      .kpi-value.is-missing Data source needed
+                  .d3-delinquency-chart(role="group" aria-label="Loan delinquency breakdown")
+                  .risk-legend-row
+                    span.legend-item
+                      span.legend-box.hatch-current
+                      | Current
+                    span.legend-item
+                      span.legend-box.hatch-30
+                      | 1–30d
+                    span.legend-item
+                      span.legend-box.hatch-90
+                      | 31–90d
+                    span.legend-item
+                      span.legend-box.hatch-default
+                      | 90+d / Default
+
+                // DUAL COMPACT CARDS: DEMOGRAPHICS & CROP DIVERSITY
+                .dual-col-row
+                  .wireframe-card
+                    .card-header-row
+                      .card-title Farmer Demographics
+                    .demographics-gender-summary
+                      span.summary-label Gender:
+                      span.summary-value  M: 62% | F: 38%
+                    .mini-bar-row
+                      .mini-bar-label-row
+                        span 18–35 (Youth)
+                        span 41%
+                      .mini-bar-track
+                        .mini-bar-fill(style="width: 41%;")
+                    .mini-bar-row
+                      .mini-bar-label-row
+                        span 36–55 (Mid)
+                        span 48%
+                      .mini-bar-track
+                        .mini-bar-fill(style="width: 48%;")
+                    .mini-bar-row
+                      .mini-bar-label-row
+                        span 56+ (Senior)
+                        span 11%
+                      .mini-bar-track
+                        .mini-bar-fill(style="width: 11%;")
+
+                  .wireframe-card
+                    .card-header-row
+                      .card-title Crop Diversity
+                    .mini-bar-row
+                      .mini-bar-label-row
+                        span Maize
+                        span 45%
+                      .mini-bar-track
+                        .mini-bar-fill(style="width: 45%;")
+                    .mini-bar-row
+                      .mini-bar-label-row
+                        span Cassava
+                        span 28%
+                      .mini-bar-track
+                        .mini-bar-fill(style="width: 28%;")
+                    .mini-bar-row
+                      .mini-bar-label-row
+                        span Soybeans
+                        span 15%
+                      .mini-bar-track
+                        .mini-bar-fill(style="width: 15%;")
+                    .mini-bar-row
+                      .mini-bar-label-row
+                        span Rice
+                        span 12%
+                      .mini-bar-track
+                        .mini-bar-fill(style="width: 12%;")
+
+                // FARM INSPECTIONS CARD
+                .wireframe-card
+                  .card-header-row
+                    .card-title Farm Inspections
+                    .card-subtitle Q3 Cohort
+                  .inspections-metrics-bar
+                    span Completed: 218
+                    span.pending-text Pending: 42
+                    span.overdue-text Overdue: 14
+                  svg.sparkline-svg(viewBox="0 0 280 38")
+                    path.sparkline-area(d="M 10 35 L 10 32 L 40 28 L 80 30 L 120 22 L 160 25 L 200 12 L 240 18 L 270 8 L 270 35 Z")
+                    path.sparkline-line(d="M 10 32 L 40 28 L 80 30 L 120 22 L 160 25 L 200 12 L 240 18 L 270 8")
+                    circle.sparkline-dots(cx="10" cy="32" r="2")
+                    circle.sparkline-dots(cx="40" cy="28" r="2")
+                    circle.sparkline-dots(cx="80" cy="30" r="2")
+                    circle.sparkline-dots(cx="120" cy="22" r="2")
+                    circle.sparkline-dots(cx="160" cy="25" r="2")
+                    circle.sparkline-dots(cx="200" cy="12" r="2")
+                    circle.sparkline-dots(cx="240" cy="18" r="2")
+                    circle.sparkline-dots(cx="270" cy="8" r="2")
+                  .sparkline-axis-labels
+                    span Jul 01
+                    span Weekly Inspection Velocity
+                    span Sep 30
+
+                // PROGRAM MILESTONES CARD
+                .wireframe-card
+                  .card-header-row
+                    .card-title Program Milestones
+                    .card-subtitle Funding & Ag Timeline
+                  .milestone-list
+                    .milestone-item
+                      .milestone-bullet.checked
+                      .milestone-details
+                        .milestone-title-row
+                          span.milestone-name Phase 1 Disbursement
+                          span.milestone-due Jun 15
+                        .milestone-status Completed — 100%
+                    .milestone-item
+                      .milestone-bullet
+                      .milestone-details
+                        .milestone-title-row
+                          span.milestone-name Mid-Season Inspection & Tranche 2
+                          span.milestone-due Sep 30
+                        .milestone-status In Progress — 72%
+                    .milestone-item
+                      .milestone-bullet.checked
+                      .milestone-details
+                        .milestone-title-row
+                          span.milestone-name Land Clearing & Soil Prep
+                          span.milestone-due Jul 05
+                        .milestone-status Completed — 100%
+                    .milestone-item
+                      .milestone-bullet.pending
+                      .milestone-details
+                        .milestone-title-row
+                          span.milestone-name Fertilizer & Crop Protection
+                          span.source-alert Data source needed
+                        .milestone-status Pending registration link
+
+                // FOOTER STATUS BAR
+                .wireframe-footer-status
+                  span#insights_filter_status ⓘ Select a chart segment to filter cluster results
+                  span Last refreshed: Today, 11:42 AM
+
+            //- GEOCLUSTER FEATURES / SUB-PLOTS MINIMAP AND DETAILS PANE -> DEFAULT ACTIVE
+            #geo_cluster_details_tab_pane.geo-cluster-details-tab-pane.tab-pane.active(role='tabpanel' aria-labelledby='geo_cluster_details_tab_btn')
+
+              #parcelization_map_container
+                .map-overlay
+                  a(role='button' href='https://agcfarmlands.herokuapp.com/private/parcelized-agc/?AGCBEN000005' target='_blank' rel='noopener noreferrer')
+                    span
+                      img(src='https://img.icons8.com/small/18/000000/external-link.png')
+
+              .cluster-summary.flex-col-center
+                .wrapper.flex-1
+                  div.pad-tb5p
+                    span FARMERS
+                    span#cluster_feats_num -
+                  span.v-divider-grey
+                  div.pad-tb5p
+                    span CLUSTER AREA
+                    span#cluster_area -
+                  span.v-divider-grey
+                  div.pad-tb5p
+                    span ALLOCATIONS
+                    span#cluster_used_area -
+                  span.v-divider-grey
+                  div.pad-tb5p
+                    span UNUSED LAND
+                    span#cluster_unused_area -
+
+              #cluster_features_listing.cluster-features-listing(hidden)
+
+                .feature-search-wrapper
+                  .search-input-group
+                    input#feature_search_input(type='search' placeholder='Search plots or farmers' aria-label='Search plots or farmers')
+
+                .cluster-features-listing-header
+                  .user-action-container.flex-row-center-btw.pad-round-5px
+                    .btn-group.flex-1
+                      button.btn.btn-outline.btn-sm.stacked(type='button' title='Download' aria-label='Download' aria-haspopup='true' tabindex='0')
+                        span
+                          img(src='https://img.icons8.com/small/16/000000/download.png')
+                      button.btn.btn-outline.btn-sm.stacked(type='button' title='Print' aria-label='Print' aria-haspopup='true' tabindex='0')
+                        span
+                          img(src='https://img.icons8.com/small/16/000000/print.png')
+                      button.btn.btn-outline.btn-sm.stacked(type='button' title='Share' aria-label='Share' aria-haspopup='true' tabindex='0')
+                        span
+                          img(src='https://img.icons8.com/small/16/000000/send-mass-email.png')
+
+                #cluster_feats_listing_body.cluster-features-listing-body.grid-1col
+
+                .tab-pane-footer.pagination-footer
+                  .pagination-options-row
+                    select#feature_page_mode.form-select-sm(data-results-page-mode='features' aria-label='Feature results display mode')
+                      option(value='scroll') Scroll
+                      option(value='pagination' selected='') Pagination
+                    select#feature_page_size.form-select-sm(data-results-page-size='features' aria-label='Features per page')
+                      option(value='all' selected='') All
+                      option(value='5') 5
+                      option(value='10') 10
+                      option(value='20') 20
+                    span#feature_pagination_summary(aria-live='polite')
+                  ul#feature_pagination_pages.pagination.justify-content-end(aria-label='Feature results pages')
+
+  #avg_base_map_container.leaflet-container.leaflet-touch.leaflet-fade-anim.leaflet-grab.leaflet-touch-drag.leaflet-touch-zoom(tabindex='0')
+
+    #featureDetailModal.modal.fade(tabindex='-1' aria-labelledby='featureDetailModalLabel' aria-hidden='true')
+      .modal-dialog
+        .modal-content
+          .modal-header
+            h5#featureDetailModalLabel.modal-title
+            button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
+          .modal-body
+            #feature_detail_map_container
+          button.modal-resize-handle.modal-resize-n(type='button' data-resize='n' aria-label='Resize modal from top')
+          button.modal-resize-handle.modal-resize-ne(type='button' data-resize='ne' aria-label='Resize modal from top right')
+          button.modal-resize-handle.modal-resize-e(type='button' data-resize='e' aria-label='Resize modal from right')
+          button.modal-resize-handle.modal-resize-se(type='button' data-resize='se' aria-label='Resize modal from bottom right')
+          button.modal-resize-handle.modal-resize-s(type='button' data-resize='s' aria-label='Resize modal from bottom')
+          button.modal-resize-handle.modal-resize-sw(type='button' data-resize='sw' aria-label='Resize modal from bottom left')
+          button.modal-resize-handle.modal-resize-w(type='button' data-resize='w' aria-label='Resize modal from left')
+          button.modal-resize-handle.modal-resize-nw(type='button' data-resize='nw' aria-label='Resize modal from top left')
+
+  //- DASHBOARD SETTINGS POP-OUT SIDEBAR
+  .avg-settings-sidebar-container
+    #avg_settings_sidebar.avg-settings-sidebar-content
+      .settings-sidebar-header
+        span DASHBOARD SETTINGS
+        span
+          button#settings_sidebar_close_btn.btn-close(type="button" aria-label="Close")
+      .settings-sidebar-body
+        small#basemap_diagnostic.form-text.basemap-diagnostic Zoom 7.00 · Tile source: OpenStreetMap
+        fieldset.settings-sidebar-section.settings-master-controls
+          legend Master Controls
+          .form-check.form-switch.settings-switch-left-inset
+            label.form-check-label(for='persist_map_preferences') Remember preferences between visits
+            label.xbox
+              input#persist_map_preferences.form-check-input(type='checkbox')
+              i
+              svg(viewBox='0 0 32 32' aria-hidden='true')
+                path(pathLength='1' d='M5 5L27 27')
+                path(pathLength='1' d='M27 5L5 27')
+        fieldset.settings-sidebar-section.settings-base-map-section
+          legend Base Map Settings
+          .form-check.form-switch.settings-switch-left-inset
+            label.form-check-label(for='pan_base_map_chk') Pan Base Map to Cluster Level
+            label.xbox
+              input#pan_base_map_chk.form-check-input(type='checkbox' checked=true aria-disabled='false')
+              i
+              svg(viewBox='0 0 32 32' aria-hidden='true')
+                path(pathLength='1' d='M5 5L27 27')
+                path(pathLength='1' d='M27 5L5 27')
+          fieldset.settings-sidebar-subsection
+            legend Base Map Style
+            .settings-sidebar-subsection-content
+              .form-check.form-switch
+                label.form-check-label(for='base_map_auto_tile_switching') Use zoom-based automatic tile switching
+                label.xbox
+                  input#base_map_auto_tile_switching.form-check-input(type='checkbox' checked=true)
+                  i
+                  svg(viewBox='0 0 32 32' aria-hidden='true')
+                    path(pathLength='1' d='M5 5L27 27')
+                    path(pathLength='1' d='M27 5L5 27')
+              .base-map-style-options
+                .form-check.form-check-inline
+                  input#base-map-opentopomap-topographic.form-check-input.base-map-tile-radio(type='radio' name='baseMapTileRadio' value='opentopomap-topographic')
+                  label.form-check-label(for='base-map-opentopomap-topographic') OpenTopoMap
+                .form-check.form-check-inline
+                  input#base-map-osm-standard.form-check-input.base-map-tile-radio(type='radio' name='baseMapTileRadio' value='osm-standard' checked)
+                  label.form-check-label(for='base-map-osm-standard') OpenStreetMap
+                .form-check.form-check-inline
+                  input#base-map-bing-aerial.form-check-input.base-map-tile-radio(type='radio' name='baseMapTileRadio' value='bing-aerial')
+                  label.form-check-label(for='base-map-bing-aerial') Bing Aerial
+                .form-check.form-check-inline
+                  input#base-map-google-streets.form-check-input.base-map-tile-radio(type='radio' name='baseMapTileRadio' value='google-streets')
+                  label.form-check-label(for='base-map-google-streets') Google Streets
+                .form-check.form-check-inline
+                  input#base-map-esri-terrain.form-check-input.base-map-tile-radio(type='radio' name='baseMapTileRadio' value='esri-terrain')
+                  label.form-check-label(for='base-map-esri-terrain') Esri Terrain
+                .form-check.form-check-inline
+                  input#base-map-mapbox-streets.form-check-input.base-map-tile-radio(type='radio' name='baseMapTileRadio' value='mapbox-streets')
+                  label.form-check-label(for='base-map-mapbox-streets') Mapbox Streets
+                .form-check.form-check-inline
+                  input#base-map-mapbox-satellite.form-check-input.base-map-tile-radio(type='radio' name='baseMapTileRadio' value='mapbox-satellite')
+                  label.form-check-label(for='base-map-mapbox-satellite') Mapbox Satellite
+                .form-check.form-check-inline
+                  input#base-map-mapbox-outdoors.form-check-input.base-map-tile-radio(type='radio' name='baseMapTileRadio' value='mapbox-outdoors')
+                  label.form-check-label(for='base-map-mapbox-outdoors') Mapbox Outdoors
+              small#active_base_map_style.form-text Automatic style: OpenStreetMap
+          fieldset.settings-sidebar-subsection
+            legend Map Distance Units
+            .settings-sidebar-subsection-content
+              .form-check.form-check-inline
+                input#map_distance_units_radio_1.form-check-input.map-distance-units-radio(type='radio' name='distUnitsRadio' value='kilometers' checked)
+                label.form-check-label(for='map_distance_units_radio_1') Kilometers
+              .form-check.form-check-inline
+                input#map_distance_units_radio_2.form-check-input.map-distance-units-radio(type='radio' name='distUnitsRadio' value='miles')
+                label.form-check-label(for='map_distance_units_radio_2') Miles
+              .form-check.form-check-inline
+                input#map_distance_units_radio_3.form-check-input.map-distance-units-radio(type='radio' name='distUnitsRadio' value='meters')
+                label.form-check-label(for='map_distance_units_radio_3') Meters
+        fieldset.settings-sidebar-section.settings-cluster-plot-section
+          legend Cluster Plot Map Settings
+          fieldset.settings-sidebar-subsection
+            legend Map Area Units
+            .settings-sidebar-subsection-content
+              .form-check.form-check-inline
+                input#map_area_units_radio_1.map-area-units-radio.form-check-input(type='radio' name='areaUnitsRadio' value='ha.' checked)
+                label.form-check-label(for='map_area_units_radio_1') Hectares
+              .form-check.form-check-inline
+                input#map_area_units_radio_2.map-area-units-radio.form-check-input(type='radio' name='areaUnitsRadio' value='ac.')
+                label.form-check-label(for='map_area_units_radio_2') Acres
+              .form-check.form-check-inline
+                input#map_area_units_radio_3.map-area-units-radio.form-check-input(type='radio' name='areaUnitsRadio' value='sqkm')
+                label.form-check-label(for='map_area_units_radio_3') SQ. KM
+              .form-check.form-check-inline
+                input#map_area_units_radio_4.map-area-units-radio.form-check-input(type='radio' name='areaUnitsRadio' value='sqm')
+                label.form-check-label(for='map_area_units_radio_4') SQM
+          fieldset.settings-sidebar-subsection.settings-cluster-features-section
+            legend Cluster Features Map Settings
+            .settings-sidebar-subsection-content
+              .form-input-group.vertical-stacked-inputs-wrapper
+                .form-check.form-switch
+                  label.form-check-label(for='buffer_cluster_feats_chk') Use Cluster Plots Buffer
+                  label.xbox
+                    input#buffer_cluster_feats_chk.form-check-input(type='checkbox' checked=true aria-disabled='false')
+                    i
+                    svg(viewBox='0 0 32 32' aria-hidden='true')
+                      path(pathLength='1' d='M5 5L27 27')
+                      path(pathLength='1' d='M27 5L5 27')
+                .form-check.form-switch
+                  label.form-check-label(for='render_multiple_feats_chk') Render Multiple Cluster Plots in Modal
+                  label.xbox
+                    input#render_multiple_feats_chk.form-check-input(type='checkbox' checked=false aria-disabled='false')
+                    i
+                    svg(viewBox='0 0 32 32' aria-hidden='true')
+                      path(pathLength='1' d='M5 5L27 27')
+                      path(pathLength='1' d='M27 5L5 27')
+                .range-input-wrapper
+                  .range-input-heading
+                    label(for='cluster_map_zoom') Cluster Plots Map Zoom
+                    output#cluster_map_zoom_output(for='cluster_map_zoom')
+                  input#cluster_map_zoom.settings-range-input(type="range" min="1" max="18" value="14" tabindex="0")
+                .range-input-wrapper
+                  .range-input-heading
+                    label(for='cluster_map_stroke') Cluster Plots Line Thickness
+                    output#cluster_map_stroke_output(for='cluster_map_stroke')
+                  input#cluster_map_stroke.settings-range-input(type="range" min="0.5" max="6" step="0.5" value="2" data-display-suffix=" px" tabindex="0")
+          fieldset.settings-sidebar-subsection
+            legend Layer Visibility
+            .settings-sidebar-subsection-content
+              .form-check.form-switch
+                label.form-check-label(for='toggle_cluster_boundaries') Cluster boundaries
+                label.xbox
+                  input#toggle_cluster_boundaries.form-check-input.map-layer-visibility(type='checkbox' data-layer-key='clusterBoundaries' checked)
+                  i
+                  svg(viewBox='0 0 32 32' aria-hidden='true')
+                    path(pathLength='1' d='M5 5L27 27')
+                    path(pathLength='1' d='M27 5L5 27')
+              .form-check.form-switch
+                label.form-check-label(for='toggle_markets') Markets
+                label.xbox
+                  input#toggle_markets.form-check-input.map-layer-visibility(type='checkbox' data-layer-key='markets')
+                  i
+                  svg(viewBox='0 0 32 32' aria-hidden='true')
+                    path(pathLength='1' d='M5 5L27 27')
+                    path(pathLength='1' d='M27 5L5 27')
+              .form-check.form-switch
+                label.form-check-label(for='toggle_plot_labels') Plot labels
+                label.xbox
+                  input#toggle_plot_labels.form-check-input.map-layer-visibility(type='checkbox' data-layer-key='labels' checked)
+                  i
+                  svg(viewBox='0 0 32 32' aria-hidden='true')
+                    path(pathLength='1' d='M5 5L27 27')
+                    path(pathLength='1' d='M27 5L5 27')
+              .form-check.form-switch
+                label.form-check-label(for='toggle_parcel_outlines') Parcel outlines
+                label.xbox
+                  input#toggle_parcel_outlines.form-check-input.map-layer-visibility(type='checkbox' data-layer-key='parcelOutlines' checked)
+                  i
+                  svg(viewBox='0 0 32 32' aria-hidden='true')
+                    path(pathLength='1' d='M5 5L27 27')
+                    path(pathLength='1' d='M27 5L5 27')
+              .form-check.form-switch
+                label.form-check-label(for='toggle_survey_bounds') Survey / bounds overlays
+                label.xbox
+                  input#toggle_survey_bounds.form-check-input.map-layer-visibility(type='checkbox' data-layer-key='surveyBounds' checked)
+                  i
+                  svg(viewBox='0 0 32 32' aria-hidden='true')
+                    path(pathLength='1' d='M5 5L27 27')
+                    path(pathLength='1' d='M27 5L5 27')
+          fieldset.settings-sidebar-subsection(disabled)
+            legend More map controls (mockup)
+            .settings-sidebar-subsection-content
+              .form-input-group.vertical-stacked-inputs-wrapper
+                .range-input-wrapper
+                  label(for='cluster_marker_size') Cluster / marker size
+                  input#cluster_marker_size.settings-range-input(type='range' min='2' max='20' value='8')
+                .range-input-wrapper
+                  label(for='label_density_low_zoom') Label density at low zoom
+                  input#label_density_low_zoom.settings-range-input(type='range' min='0' max='100' value='50')
+        fieldset.settings-sidebar-section.settings-experimental-section
+          legend Experimental / Debugging
+          .form-check.form-switch
+            label.form-check-label(for='cluster_plot_extrusions_chk') 3D Plot Extrusions
+            label.xbox
+              input#cluster_plot_extrusions_chk.form-check-input(type='checkbox' checked=true)
+              i
+              svg(viewBox='0 0 32 32' aria-hidden='true')
+                path(pathLength='1' d='M5 5L27 27')
+                path(pathLength='1' d='M27 5L5 27')
+          .form-check.form-switch
+            label.form-check-label(for='cluster_plot_ambient_occlusion_chk') Ambient Occlusion
+            label.xbox
+              input#cluster_plot_ambient_occlusion_chk.form-check-input(type='checkbox')
+              i
+              svg(viewBox='0 0 32 32' aria-hidden='true')
+                path(pathLength='1' d='M5 5L27 27')
+                path(pathLength='1' d='M27 5L5 27')
+          .range-input-wrapper
+            .range-input-heading
+              label(for='cluster_plot_ambient_occlusion_intensity') AO Intensity
+              output#cluster_plot_ambient_occlusion_intensity_output(for='cluster_plot_ambient_occlusion_intensity')
+            input#cluster_plot_ambient_occlusion_intensity.settings-range-input(type='range' min='0' max='1' step='0.1' value='0.3' tabindex='0')
+          .range-input-wrapper
+            .range-input-heading
+              label(for='cluster_plot_ambient_occlusion_radius') AO Radius
+              output#cluster_plot_ambient_occlusion_radius_output(for='cluster_plot_ambient_occlusion_radius')
+            input#cluster_plot_ambient_occlusion_radius.settings-range-input(type='range' min='0' max='10' step='0.5' value='3' tabindex='0')
+        button.settings-report-issue-btn(type='button') Report a map issue
+        .map-attribution-display(aria-label='Map attribution')
+          small Active map style and attribution are shown on the map.
+      .settings-sidebar-footer
+        button#settings_default_reset_btn.btn.btn-danger RESET TO DEFAULTS
