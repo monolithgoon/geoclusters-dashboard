@@ -26,7 +26,7 @@ The active Webpack entry is `server/public/src/__js/app.js`. The adjacent `serve
 1. **Pages own route composition.** Put route/screen entry points, page assembly, page-specific configuration, and page-only controls under `pages/<page>/`.
 2. **Features own cohesive product capabilities.** Put independently bounded, domain-specific workflows and UI behavior under `features/<feature>/`, whether currently consumed by one page or several. A capability does not need multiple page consumers to merit a feature boundary; page-specific composition and one-off presentation stay under `pages/<page>/`. The AVG map remains an AVG feature rather than becoming a page because it contains a map.
 3. **Platform areas own proven cross-feature infrastructure.** Extract platform modules only for genuine shared consumers or an explicitly scoped migration. `map-platform/` owns generic map-engine lifecycle, style lifecycle, source/layer registries, and map-source scheduling. `data-platform/` owns transport connectors, generic payload normalization, and source-independent update coordination. Feature-specific renderers, dataset semantics, and domain transformations stay with their feature.
-4. **Compose dashboard capabilities from the dashboard page.** `pages/dashboard/index.js` owns dashboard route-level composition and assembles capabilities such as `features/avg-map/` and `features/cluster-management/`. Keep dashboard-specific domain behavior in its feature boundary rather than nesting feature implementations under `pages/dashboard/`.
+4. **Compose dashboard capabilities from the dashboard page.** `pages/dashboard/index.js` owns dashboard route-level composition and assembles capabilities such as `features/geoclusters-map/` and `features/cluster-management/`. Keep dashboard-specific domain behavior in its feature boundary rather than nesting feature implementations under `pages/dashboard/`.
 5. **Keep domain behavior out of generic platforms.** Landing datasets and landing-specific interaction rules remain under `pages/landing/`; AVG map and cluster-management behavior remain under their respective feature boundaries.
 6. **Keep state ownership explicit.** Shared persisted user preferences use the settings store and persistence adapter defined in ADR-002. `state/app-state.js` is the existing application cache and currently also holds legacy settings snapshots; those snapshots are not a competing settings owner and should move to the settings store under MAINT-007. Retain only genuinely application-wide caches there; feature-specific caches and interaction state belong to their owning feature. Page/map viewport, hover, selection, and popup state remain transient in the owning page or feature. Generic map-view state belongs in the map platform only if it has genuinely shared consumers.
 7. **Keep one directory-map source.** This ADR alone defines the proposed frontend product paths below. ADR-004 defines the separate documentation namespace without redefining product paths or ownership. ADR-002 may show a settings-focused diagram and directory excerpt derived from this map, but it does not define or override paths or ownership; update that excerpt when this map changes. ADR-003 governs server paths separately and must not introduce a competing frontend product directory authority. Backlog entries may link here and describe ownership or behavior, but must not reproduce or redefine directory trees.
@@ -68,9 +68,14 @@ server/public/src/__js/
 │  └─ dashboard/
 │     └─ index.js                    # Compose the dashboard page from feature modules
 ├─ features/
-│  ├─ avg-map/
+│  ├─ geoclusters-map/
 │     ├─ avg-map-runtime.js
-│     ├─ settings-controller.js       # Existing controls adapter; consume settings-store.js
+│     ├─ controllers/
+│     │  ├─ cluster-results-controller.js
+│     │  ├─ dom-controller.js
+│     │  ├─ geo-cluster-insights.js
+│     │  ├─ parcelized-clusters-controller.js
+│     │  └─ settings-controller.js    # Existing controls adapter; consume settings-store.js
 │     ├─ config/
 │     │  ├─ map-config.js
 │     │  ├─ datasets.js
@@ -132,7 +137,7 @@ server/public/src/__js/
       └─ settings-persistence.js
 ```
 
-`app.js` remains the active dashboard Webpack entry and becomes a thin page bootstrap; it does not own dashboard feature behavior. `pages/dashboard/index.js` is the route-level composition point and mounts dashboard capabilities. `features/avg-map/` and `features/cluster-management/` are separate capability boundaries even if the dashboard is their only current consumer. This keeps domain behavior out of page composition without implying that either feature is already implemented or reused elsewhere.
+`app.js` remains the active dashboard Webpack entry and becomes a thin page bootstrap; it does not own dashboard feature behavior. `pages/dashboard/index.js` is the route-level composition point and mounts dashboard capabilities. `features/geoclusters-map/` and `features/cluster-management/` are separate capability boundaries even if the dashboard is their only current consumer. This keeps domain behavior out of page composition without implying that either feature is already implemented or reused elsewhere.
 
 The settings store is the sole runtime owner for shared persisted preferences; the existing AVG settings controller becomes a controls adapter/consumer, not another settings owner. Landing-specific settings modules represent page-owned controls/configuration and must use the shared store for any preference covered by ADR-002. AVG-specific Mapbox source/layer definitions and cluster-plot rendering stay in the AVG feature; generic map lifecycle and source-write mechanics stay in `map-platform/`. The data-platform batcher coalesces incoming events and its coordinator orders source-independent work; the Mapbox scheduler controls source writes. Feature-specific caches stay with their owning data service; `app-state.js` is reserved for genuinely application-wide cached data. A generic map-view state module is added only if another feature needs it. Leaflet modules may remain temporarily while AVG-041 is in progress, but are not part of the final Mapbox-based target.
 
@@ -165,7 +170,7 @@ The settings store is the sole runtime owner for shared persisted preferences; t
 
 ### Context
 
-The dashboard currently reads many settings directly from controls through `_pollAVGSettingsValues()` in `features/avg-map/settings-controller.js`. `_PollAppSettings.getValues` is an alias to that reader, not a second implementation, but controls remain the effective runtime source of truth. `APP_STATE` also stores default and current settings snapshots. This makes ownership and update propagation unclear and does not provide persisted settings across reloads.
+The dashboard currently reads many settings directly from controls through `_pollAVGSettingsValues()` in `features/geoclusters-map/controllers/settings-controller.js`. `_PollAppSettings.getValues` is an alias to that reader, not a second implementation, but controls remain the effective runtime source of truth. `APP_STATE` also stores default and current settings snapshots. This makes ownership and update propagation unclear and does not provide persisted settings across reloads.
 
 The map migration needs persisted user preferences to remain independent of the mapping engine, while transient interaction state must not be mistaken for a preference.
 
@@ -222,8 +227,9 @@ server/public/src/__js/
 │        ├─ landing-settings.js
 │        └─ landing-settings-controls.js
 ├─ features/
-│  └─ avg-map/
-│     └─ settings-controller.js  # Existing controls adapter
+│  └─ geoclusters-map/
+│     └─ controllers/
+│        └─ settings-controller.js  # Existing controls adapter
 ├─ state/
 │  ├─ app-state.js               # Legacy settings snapshots migrate to the store
 │  ├─ settings-store.js
@@ -366,7 +372,7 @@ server/public/src/__js/documentation/
 └─ diagrams/
    └─ frontend/
       └─ features/
-         ├─ avg-map/
+         ├─ geoclusters-map/
          │  └─ maps/
          │     └─ map-controller/
          │        ├─ runtime-overview.mmd
@@ -378,7 +384,7 @@ server/public/src/__js/documentation/
             └─ architecture.mmd
 ```
 
-The current `maps-controller-*` diagrams take the path under `features/avg-map/maps/map-controller/`; the current `dom-controller-*` diagrams take the path under `features/cluster-management/`, reflecting the assumed ownership of that capability's dashboard interactions. The route-loaded documentation scripts move out of product `features/`, and the backlog UI config moves out of product `shared/`. The standalone `feature-backlog-summary-filter.js` is intentionally omitted pending consumer verification.
+The current `maps-controller-*` diagrams take the path under `features/geoclusters-map/maps/map-controller/`; the current `dom-controller-*` diagrams take the path under `features/cluster-management/`, reflecting the assumed ownership of that capability's dashboard interactions. The route-loaded documentation scripts move out of product `features/`, and the backlog UI config moves out of product `shared/`. The standalone `feature-backlog-summary-filter.js` is intentionally omitted pending consumer verification.
 
 ### Consequences
 

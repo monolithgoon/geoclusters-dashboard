@@ -12,7 +12,7 @@ import {
 import {
 	_pollAVGSettingsValues,
 	getClusterBufferAmount,
-} from "../settings-controller.js";
+} from "../controllers/settings-controller.js";
 import { _MONITOR_EXECUTION } from "../../../shared/utils/fn-monitor.js";
 import { _ShowActivityAlert } from "../../../shared/utils/activity-alert.js";
 import {

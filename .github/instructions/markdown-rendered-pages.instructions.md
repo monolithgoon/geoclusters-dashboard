@@ -28,7 +28,7 @@ Every Markdown-derived HTML page that renders fenced code must provide a copy co
 - Exclude Mermaid blocks and source containers used by Mermaid widgets.
 - Reuse `initMarkdownCodeCopy` from `server/public/src/__js/shared/utils/ui/markdown-code-copy.js`.
 
-Keep code-block styling consistent through `server/public/src/__css/components/markdown-code-block.css`. Page-specific styles may add layout or sizing, but must not remove the relative positioning or top-right copy control.
+Keep code-block styling consistent through `server/public/src/__css/components/docs/markdown-code-block.css`. Page-specific styles may add layout or sizing, but must not remove the relative positioning or top-right copy control.
 
 ## Shared presentation
 

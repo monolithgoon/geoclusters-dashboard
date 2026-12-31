@@ -23,11 +23,11 @@ This starts five watchers concurrently:
 <!-- DIAGRAM_WATCHER_CLIENT_TABLE_START -->
 | npm script | Watches | Writes |
 | --- | --- | --- |
-| `diagram:watch:maps-runtime` | `server/public/src/__js/features/avg-map/maps/map-controller.js` and its local imports | `server/public/diagrams/maps-controller-runtime.mmd` |
-| `diagram:watch:maps-architecture` | `server/public/src/__js/features/avg-map/maps/map-controller.js` and its local imports | `server/public/diagrams/maps-controller-architecture.mmd` |
-| `diagram:watch:dom-architecture` | `server/public/src/__js/features/avg-map/dom-controller.js` and its local imports | `server/public/diagrams/dom-controller-architecture.mmd` |
-| `diagram:watch:dom-runtime` | `server/public/src/__js/features/avg-map/dom-controller.js` and its local imports | `server/public/diagrams/dom-controller-runtime.mmd` |
-| `diagram:watch:dom-runtime-overview` | `server/public/diagrams/dom-controller-runtime.mmd` and `server/public/src/__js/features/avg-map/dom-controller.js` and its local imports | `server/public/diagrams/dom-controller-runtime-overview.mmd` |
+| `diagram:watch:maps-runtime` | `server/public/src/__js/features/geoclusters-map/maps/map-controller.js` and its local imports | `server/public/diagrams/maps-controller-runtime.mmd` |
+| `diagram:watch:maps-architecture` | `server/public/src/__js/features/geoclusters-map/maps/map-controller.js` and its local imports | `server/public/diagrams/maps-controller-architecture.mmd` |
+| `diagram:watch:dom-architecture` | `server/public/src/__js/features/geoclusters-map/controllers/dom-controller.js` and its local imports | `server/public/diagrams/dom-controller-architecture.mmd` |
+| `diagram:watch:dom-runtime` | `server/public/src/__js/features/geoclusters-map/controllers/dom-controller.js` and its local imports | `server/public/diagrams/dom-controller-runtime.mmd` |
+| `diagram:watch:dom-runtime-overview` | `server/public/diagrams/dom-controller-runtime.mmd` and `server/public/src/__js/features/geoclusters-map/controllers/dom-controller.js` and its local imports | `server/public/diagrams/dom-controller-runtime-overview.mmd` |
 <!-- DIAGRAM_WATCHER_CLIENT_TABLE_END -->
 
 The first four watchers generate their diagrams on startup and update them after changes to the entry file or its local imported dependencies, using a 1.2-second debounce. They track dependencies under `server/public/src`; relative imports are followed recursively. Imports outside that tree are reported rather than silently ignored.
@@ -88,7 +88,7 @@ The client map watcher scripts accept custom paths and debounce settings. For ex
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/watch-maps-controller-runtime.ps1 `
-  -SourcePath "server\public\src\__js\features\avg-map\maps\map-controller.js" `
+  -SourcePath "server\public\src\__js\features\geoclusters-map\maps\map-controller.js" `
   -OutputPath "server\public\diagrams\maps-controller-runtime.mmd" `
   -CopilotCommand "copilot" `
   -DebounceMilliseconds 1200

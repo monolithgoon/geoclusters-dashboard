@@ -19,17 +19,17 @@
 `use strict`;
 import {
 	_ParcelizedClustersController,
-} from "./features/avg-map/controllers/parcelized-clusters-controller.js";
+} from "./features/geoclusters-map/controllers/parcelized-clusters-controller.js";
 import { _getAPIResource } from "./shared/utils/api-client.js";
 import { _retreiveClusterGJDatasets } from "./data/read-geocluster-datasets.js";
 import { _Arrays, _TraverseObject } from "./shared/utils/helpers.js";
-import { _PopulateDOM } from "./features/avg-map/dom-controller.js";
+import { _PopulateDOM } from "./features/geoclusters-map/controllers/dom-controller.js";
 import {
 	_pollAVGSettingsValues,
 	getClusterBufferAmount,
-} from "./features/avg-map/settings-controller.js";
+} from "./features/geoclusters-map/controllers/settings-controller.js";
 import { APP_STATE } from "./state/app-state.js";
-import { _RenderEngine } from "./features/avg-map/maps/map-controller.js";
+import { _RenderEngine } from "./features/geoclusters-map/maps/map-controller.js";
 import { _clientSideRouter } from "./router.js";
 import { GET_DASHBOARD_DOM_ELEMENTS as GET_DOM_ELEMENTS } from "./shared/utils/ui/get-dashboard-dom-elements.js";
 import INTERVALS from "./shared/constants/intervals.js";

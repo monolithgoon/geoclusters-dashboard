@@ -1,5 +1,5 @@
 param(
-	[string]$SourcePath = (Join-Path (Split-Path -Parent $PSScriptRoot) "server\public\src\__js\features\avg-map\dom-controller.js"),
+	[string]$SourcePath = (Join-Path (Split-Path -Parent $PSScriptRoot) "server\public\src\__js\features\geoclusters-map\controllers\dom-controller.js"),
 	[string]$OutputPath = (Join-Path (Split-Path -Parent $PSScriptRoot) "server\public\diagrams\dom-controller-runtime.mmd"),
 	[string]$CopilotCommand = "copilot",
 	[int]$DebounceMilliseconds = 1200

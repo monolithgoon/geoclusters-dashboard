@@ -95,7 +95,7 @@ This entry did not record a reproducible user-visible failure; it described sett
 
 **Acceptance criteria:** Outside-pane clicks clear plot selection, close drawers/popups, restore card state, and reset the Mapbox plot map to the active cluster.
 
-**Implementation evidence:** Selection and reset behavior is implemented across [dom-controller.js](../server/public/src/__js/features/avg-map/dom-controller.js) and [map-controller.js](../server/public/src/__js/features/avg-map/maps/map-controller.js).
+**Implementation evidence:** Selection and reset behavior is implemented across [dom-controller.js](../server/public/src/__js/features/geoclusters-map/controllers/dom-controller.js) and [map-controller.js](../server/public/src/__js/features/geoclusters-map/maps/map-controller.js).
 
 **Remaining verification:** Verify outside-pane behavior with plots selected, drawers open, popups present, and different active clusters.
 
@@ -107,7 +107,7 @@ This entry did not record a reproducible user-visible failure; it described sett
 
 **Acceptance criteria:** Closing the selected-cluster modal clears cluster and plot state and resets Leaflet, Mapbox plot, and feature-detail map views without stale geometry or selection.
 
-**Implementation evidence:** [dom-controller.js](../server/public/src/__js/features/avg-map/dom-controller.js), [map-controller.js](../server/public/src/__js/features/avg-map/maps/map-controller.js), and [app-state.js](../server/public/src/__js/state/app-state.js) contain reset logic.
+**Implementation evidence:** [dom-controller.js](../server/public/src/__js/features/geoclusters-map/controllers/dom-controller.js), [map-controller.js](../server/public/src/__js/features/geoclusters-map/maps/map-controller.js), and [app-state.js](../server/public/src/__js/state/app-state.js) contain reset logic.
 
 **Remaining verification:** Close the modal after repeated cluster and plot selections and confirm that no stale cards, layers, popups, or map state remain.
 
@@ -166,7 +166,7 @@ This entry did not record a reproducible user-visible failure; it described sett
 | [MAINT-001](#maint-001) | Medium | Rename the `LeafletMaps` IIFE in `maps-controller.js` | Open |
 | [MAINT-002](#maint-002) | Medium | Separate parcelized-cluster data and metadata downloads | Partial |
 | [MAINT-003](#maint-003) | Medium | Define and validate the staged CSS and Pug structure | Needs verification |
-| [MAINT-004](#maint-004) | Medium | Split dashboard-left-pane CSS into layout and component subdirectories | Needs verification |
+| [MAINT-004](#maint-004) | Medium | Split left-pane CSS into layout and component subdirectories | Needs verification |
 | [MAINT-005](#maint-005) | Medium | Repeat CSS layout subdirectory organization across remaining monolithic CSS files | Needs verification |
 | [MAINT-006](#maint-006) | Medium | Standardize CSS `.em`, `.rem`, and `.px` usage | Open |
 | [MAINT-007](#maint-007) | High | Establish dashboard settings store and persistence boundary | Open |
@@ -183,7 +183,7 @@ This entry did not record a reproducible user-visible failure; it described sett
 
 **Acceptance criteria:** The IIFE and related public names are clear, consistent, and preserve behavior and external call compatibility.
 
-**Implementation evidence:** The declaration is in [map-controller.js](../server/public/src/__js/features/avg-map/maps/map-controller.js).
+**Implementation evidence:** The declaration is in [map-controller.js](../server/public/src/__js/features/geoclusters-map/maps/map-controller.js).
 
 **Remaining verification:** Run map initialization, cluster selection, plot rendering, and cleanup flows after the rename.
 
@@ -195,7 +195,7 @@ This entry did not record a reproducible user-visible failure; it described sett
 
 **Acceptance criteria:** `_downloadAndSaveParcelizedClusters` separates cluster-data downloading from metadata downloading, cache writing, and any orchestration responsibilities.
 
-**Implementation evidence:** [parcelized-clusters-controller.js](../server/public/src/__js/features/avg-map/controllers/parcelized-clusters-controller.js) has separate methods for initial caching, fetching new clusters, and cache merging. Metadata retrieval/comparison and orchestration remain in `getNewClusters`; the requested `_downloadAndSaveParcelizedClusters` boundary is not present.
+**Implementation evidence:** [parcelized-clusters-controller.js](../server/public/src/__js/features/geoclusters-map/controllers/parcelized-clusters-controller.js) has separate methods for initial caching, fetching new clusters, and cache merging. Metadata retrieval/comparison and orchestration remain in `getNewClusters`; the requested `_downloadAndSaveParcelizedClusters` boundary is not present.
 
 **Remaining verification:** Exercise success, partial failure, invalid response, and cache-write paths for both responsibilities.
 
@@ -207,9 +207,9 @@ This entry did not record a reproducible user-visible failure; it described sett
 
 **Acceptance criteria:** Active and staged CSS preserve existing selectors and custom-property names. The reorganized entry points compile, Pug copies resolve their CSS and assets, and dashboard, landing, backlog, issues, and error pages render without regressions.
 
-**Implementation evidence:** The active [src/__css/](../server/public/src/__css/) tree currently contains 61 CSS files organized under `entrypoints/`, `foundations/`, `vendor/`, `utilities/`, `layout/`, `components/`, and `pages/`. The legacy CSS tree contains 18 files under `src/__css__deprecated/`.
+**Implementation evidence:** The active [src/__css/](../server/public/src/__css/) tree currently contains 67 CSS files organized under `entrypoints/`, `foundations/`, `vendor/`, `utilities/`, `layout/`, `components/`, and `pages/`. Shared controls, documentation widgets, and cross-page map styles are grouped under named `components/` subdirectories; dashboard map styles stay with `layout/dashboard/tab/geoclusters-map/`. The legacy CSS tree contains 18 files under `src/__css__deprecated/`.
 
-The reorganized CSS includes [issue-backlog.css](../server/public/src/__css/pages/issue-backlog.css) and [custom-checkbox.css](../server/public/src/__css/components/custom-checkbox.css). Active Pug templates link to reorganized CSS entry points, and the CSS import graph and local assets resolve. `npm run build` uses the JavaScript app entry point and does not compile these CSS sources.
+The reorganized CSS includes [issue-backlog.css](../server/public/src/__css/pages/issue-backlog.css) and [custom-checkbox.css](../server/public/src/__css/components/controls/custom-checkbox.css). Active Pug templates link to reorganized CSS entry points, and the CSS import graph and local assets resolve. `npm run build` uses the JavaScript app entry point and does not compile these CSS sources.
 
 The active [server/views/](../server/views/) templates already reference reorganized CSS entry points for the dashboard, landing, backlog, issues, and error pages.
 
@@ -217,15 +217,15 @@ The active [server/views/](../server/views/) templates already reference reorgan
 
 <a id="maint-004"></a>
 
-### MAINT-004 — Split dashboard-left-pane CSS
+### MAINT-004 — Split left-pane CSS
 
 **Status:** Needs verification. **Priority:** Medium. **Origin:** Discussion date 2026-12-15.
 
-**Acceptance criteria:** The left-pane shell remains in `layout/dashboard-left-pane/dashboard-left-pane.css`, while independently cohesive result-card, result-control, modal, and crop-pill styles live in named files under `layout/dashboard-left-pane/components/`. Shared component variables are declared close to their consumers in `components/variables.css`; component-specific variables stay with their component. Existing selectors and rendered behavior remain unchanged.
+**Acceptance criteria:** The left-pane shell remains in `layout/dashboard/tab/geoclusters-map/left-pane/left-pane.css`, while independently cohesive result-card, result-control, modal, and crop-pill styles live in named files under `layout/dashboard/tab/geoclusters-map/left-pane/components/`. Shared component variables are declared close to their consumers in `components/variables.css`; component-specific variables stay with their component. Existing selectors and rendered behavior remain unchanged.
 
-**Implementation evidence:** The [dashboard-left-pane layout subdirectory](../server/public/src/__css/layout/dashboard-left-pane/) contains the pane shell plus `result-item-card.css`, `result-item-controls.css`, `modal-crop-pills.css`, `result-item-modal.css`, and shared `variables.css`. The former top-level `dashboard-left-pane-detail.css` and `dashboard-left-pane.css` paths have been removed or de-referenced.
+**Implementation evidence:** The [left-pane layout subdirectory](../server/public/src/__css/layout/dashboard/tab/geoclusters-map/left-pane/) contains the pane shell plus `result-item-card.css`, `result-item-controls.css`, `modal-crop-pills.css`, `result-item-modal.css`, and shared `variables.css`. The former top-level pane stylesheet paths have been removed or de-referenced.
 
-**Remaining verification:** Audit `dashboard-left-pane.css` and `result-item-modal.css` for remaining unrelated responsibilities, then browser-check search, filters, pagination, result cards, selection controls, crop pills, modal tabs, gallery, and carousel behavior.
+**Remaining verification:** Audit `left-pane.css` and `result-item-modal.css` for remaining unrelated responsibilities, then browser-check search, filters, pagination, result cards, selection controls, crop pills, modal tabs, gallery, and carousel behavior.
 
 <a id="maint-005"></a>
 
@@ -233,31 +233,35 @@ The active [server/views/](../server/views/) templates already reference reorgan
 
 **Status:** Needs verification. **Priority:** Medium. **Origin:** Split from MAINT-003; discussion date 2026-12-15.
 
-**Acceptance criteria:** Each monolithic stylesheet currently in [src/__css/layout/](../server/public/src/__css/layout/) is migrated to a layout-owned subdirectory. Each subdirectory keeps its pane or page-layout shell stylesheet at its root and contains a `components/` directory for reusable or independently cohesive UI component styles. Selector names, custom properties, cascade order, imports, and browser behavior remain stable.
+**Acceptance criteria:** Each dashboard stylesheet belongs to the dashboard tab it styles. Geoclusters map styles live under `layout/dashboard/tab/geoclusters-map/`, while import-tab styles live under `layout/dashboard/tab/`. Pane and page-layout subdirectories keep their shell stylesheet at the root and a `components/` directory for reusable or independently cohesive UI component styles. Selector names, custom properties, cascade order, imports, and browser behavior remain stable.
 
-**Implementation evidence:** The active monolithic layout stylesheets have been moved into layout-owned subdirectories. Component styles are split into named files under each `components/` directory, with shell/layout rules retained in the corresponding root stylesheet. The dashboard entrypoint imports the new root paths, and `npm run build` succeeds. Settings sidebar layout rules remain in `dashboard-settings/components/sidebar-layout.css`, imported from the grid stylesheet to retain their position after settings controls. The existing unreferenced `__dashboard-left-pane.css` snapshot was left untouched.
+**Implementation evidence:** The active dashboard stylesheets are organized under `layout/dashboard/tab/`, with geoclusters-map layout styles in `geoclusters-map/` and cluster-import styles in `import-clusters.css`. Component styles are split into named files under each `components/` directory, with shell/layout rules retained in the corresponding root stylesheet. The dashboard entrypoint imports these paths. Settings sidebar layout rules remain in `layout/dashboard/tab/geoclusters-map/settings/components/sidebar-layout.css`, imported from the grid stylesheet to retain their position after settings controls. The existing unreferenced `__dashboard-left-pane.css` snapshot was left untouched.
 
 The resulting active layout structure is:
 
 ```text
 layout/
-├── dashboard-grid/
-├── dashboard-header/
-├── dashboard-left-pane/
-├── dashboard-middle-pane/
-├── dashboard-right-pane/
-└── dashboard-settings/
+└── dashboard/
+    └── tab/
+        ├── import-clusters.css
+        └── geoclusters-map/
+            ├── grid/
+            ├── header/
+            ├── left-pane/
+            ├── middle-pane/
+            ├── right-pane/
+            └── settings/
 ```
 
 The migrated stylesheet-to-layout mapping is:
 
 | Former monolithic stylesheet | Resulting subdirectory | Migrated split |
 |---|---|---|
-| `dashboard-middle-pane.css` | `dashboard-middle-pane/` | Pane shell at the root; filter controls, pills, navigation, and accordions in separate component stylesheets. |
-| `dashboard-right-pane.css` | `dashboard-right-pane/` | Pane shell at the root; feature tabs, maps/summary, and feature-listing styles in components. |
-| `dashboard-header.css` | `dashboard-header/` | Header shell at the root; navigation and account styles in a component stylesheet. |
-| `dashboard-settings.css` | `dashboard-settings/` | Root imports custom-checkbox, settings-control, and settings-section styles; sidebar layout is a component stylesheet imported by the grid. |
-| `dashboard-grid.css` | `dashboard-grid/` | Grid composition at the root; map containers and pane controls in components. |
+| `middle-pane.css` | `dashboard/tab/geoclusters-map/middle-pane/` | Pane shell at the root; filter controls, pills, navigation, and accordions in separate component stylesheets. |
+| `right-pane.css` | `dashboard/tab/geoclusters-map/right-pane/` | Pane shell at the root; feature tabs, maps/summary, and feature-listing styles in components. |
+| `header.css` | `dashboard/tab/geoclusters-map/header/` | Header shell at the root; navigation and account styles in a component stylesheet. |
+| `settings.css` | `dashboard/tab/geoclusters-map/settings/` | Root imports custom-checkbox, settings-control, and settings-section styles; sidebar layout is a component stylesheet imported by the grid. |
+| `grid.css` | `dashboard/tab/geoclusters-map/grid/` | Grid composition at the root; map containers and pane controls in components. |
 
 For each layout migration:
 
@@ -325,7 +329,7 @@ Implement the settings ownership and persistence contract in [ADR-002](/docs/dec
 - [ ] Test defaults, schema validation, hydration, updates/subscribers, reload, reset, authenticated and anonymous persistence, and persistence failures.
 - [ ] Integrate AVG map preference consumers according to [AVG-041](feature-backlog.md#avg-041), without duplicating this contract there.
 
-**Implementation evidence:** [settings-controller.js](../server/public/src/__js/features/avg-map/settings-controller.js) currently reads controls through `_pollAVGSettingsValues()` and exposes `_PollAppSettings.getValues` as an alias. [app-state.js](../server/public/src/__js/state/app-state.js) retains settings snapshots, but the current frontend has no settings persistence adapter or `localStorage` settings flow.
+**Implementation evidence:** [settings-controller.js](../server/public/src/__js/features/geoclusters-map/controllers/settings-controller.js) currently reads controls through `_pollAVGSettingsValues()` and exposes `_PollAppSettings.getValues` as an alias. [app-state.js](../server/public/src/__js/state/app-state.js) retains settings snapshots, but the current frontend has no settings persistence adapter or `localStorage` settings flow.
 
 **Remaining verification:** Confirm saved preferences survive reload for signed-in users and across reloads for anonymous users. Verify server precedence, malformed/older schema data, offline/save failure behavior, reset, and map behavior after store updates.
 
@@ -431,7 +435,7 @@ Establish a canonical vocabulary and project-wide usage rules for **AVG**, **AGC
 
 **Acceptance criteria:** Basemap polygon BBOX distances use thousands separators and the dashboard's established unit convention consistently.
 
-**Implementation evidence:** `formatDistanceLabel` in [map-controller.js](../server/public/src/__js/features/avg-map/maps/map-controller.js) applies grouped number formatting and the selected distance unit; cluster BBOX distance markers use this helper.
+**Implementation evidence:** `formatDistanceLabel` in [map-controller.js](../server/public/src/__js/features/geoclusters-map/maps/map-controller.js) applies grouped number formatting and the selected distance unit; cluster BBOX distance markers use this helper.
 
 **Remaining verification:** Browser-check small and large BBOX distances in each supported unit and confirm the displayed grouping and unit labels.
 
@@ -455,7 +459,7 @@ Establish a canonical vocabulary and project-wide usage rules for **AVG**, **AGC
 
 **Acceptance criteria:** Cluster polygon construction is performed by server-side processing and reused without browser-only dependencies.
 
-**Implementation evidence:** [cluster-props-adapter-v2.js](../server/interfaces/cluster-props-adapter-v2.js) exposes `clusterPolygonFeature`, which [map-controller.js](../server/public/src/__js/features/avg-map/maps/map-controller.js) consumes. The current source does not establish where that polygon is constructed.
+**Implementation evidence:** [cluster-props-adapter-v2.js](../server/interfaces/cluster-props-adapter-v2.js) exposes `clusterPolygonFeature`, which [map-controller.js](../server/public/src/__js/features/geoclusters-map/maps/map-controller.js) consumes. The current source does not establish where that polygon is constructed.
 
 **Remaining verification:** Confirm the API supplies a server-generated polygon, then verify it is current and correctly rendered in the browser.
 

@@ -1,4 +1,5 @@
+@import url("../components/controls/custom-checkbox.css");
 @import url("../pages/issue-backlog.css");
-@import url("../components/mermaid-widget.css");
-@import url("../components/backlog-focus-box.css");
-@import url("../components/markdown-code-block.css");
+@import url("../components/docs/mermaid-widget.css");
+@import url("../components/docs/backlog-focus-box.css");
+@import url("../components/docs/markdown-code-block.css");

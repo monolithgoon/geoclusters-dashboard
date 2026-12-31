@@ -4,22 +4,22 @@ if loggedInUser && ['manager', 'admin'].includes(loggedInUser.user_role)
       header.cluster-import-header
         p.cluster-import-eyebrow DATA INGESTION
         h1#cluster-import-heading Import clusters
-        p Queue multiple cluster files, review duplicate copies, and prepare the batch for preprocessing.
+        p Select files, review CSV header mappings and preflight findings, then confirm the batch before import.
 
-      //- .cluster-import-api-notice(role='note')
-      //-   i.fas.fa-info-circle(aria-hidden='true')
-      //-   p File selection is available. Upload and preprocessing will be enabled when the legacy clusters API is connected. The selected file stays in this page; it is not uploaded or committed.
+      .cluster-import-api-notice(role='note' aria-label='Import service status')
+        i.fas.fa-info-circle(aria-hidden='true')
+        p Files are only selected in this page. Header analysis, preflight, saved profiles, and import confirmation require the import service; no file is uploaded yet.
 
       ol.cluster-import-steps(aria-label='Import workflow')
-        li.cluster-import-step.is-current
+        li.cluster-import-step.is-current(data-import-step='files' aria-current='step')
           span.cluster-import-step-number 1
           span Select files
-        li.cluster-import-step
+        li.cluster-import-step(data-import-step='mapping')
           span.cluster-import-step-number 2
-          span Preprocess
-        li.cluster-import-step
+          span Map headers and preflight
+        li.cluster-import-step(data-import-step='confirm')
           span.cluster-import-step-number 3
-          span Review and import
+          span Confirm import
 
       .cluster-import-layout
         section.cluster-import-card(aria-labelledby='cluster-import-upload-heading')
@@ -29,7 +29,7 @@ if loggedInUser && ['manager', 'admin'].includes(loggedInUser.user_role)
               h2#cluster-import-upload-heading Choose files
             span.cluster-import-status-badge Batch queue ready
 
-          p.cluster-import-card-description Add multiple files in one format per batch. Supported formats: GeoJSON, CSV, and GPX.
+          p.cluster-import-card-description Add files in one format per batch. CSV files will show proposed header mappings before full preflight.
 
           #cluster-import-dropzone.cluster-import-dropzone(data-cluster-import-dropzone)
             i.fas.fa-cloud-upload-alt.cluster-import-upload-icon(aria-hidden='true')
@@ -61,16 +61,16 @@ if loggedInUser && ['manager', 'admin'].includes(loggedInUser.user_role)
             summary Batch rules
             ul
               li Use one file format per batch. Clear the queue before switching formats.
-              li Every file must pass validation before the batch can be imported.
+              li CSV header mappings and preflight findings must be reviewed before import.
               li When the backend finds an existing cluster, it will be skipped rather than replaced.
-              li File and batch size limits must be supplied by the backend before upload is enabled.
+              li File and batch size limits must be supplied by the import service before upload is enabled.
 
           #cluster-import-selection-status.cluster-import-visually-hidden(role='status' aria-live='polite' aria-atomic='true') Choose one or more GeoJSON, CSV, or GPX files.
           #cluster-import-error.cluster-import-error(role='alert' hidden)
 
           .cluster-import-action-row
-            button#cluster-import-process.cluster-import-button.cluster-import-button-primary(type='button' disabled aria-describedby='cluster-import-api-help') Preprocess batch
-            p#cluster-import-api-help.cluster-import-help-text Batch processing is unavailable until the API connection is configured.
+            button#cluster-import-process.cluster-import-button.cluster-import-button-primary(type='button' disabled aria-describedby='cluster-import-api-help') Start header mapping and preflight
+            p#cluster-import-api-help.cluster-import-help-text Header mapping and preflight will be enabled when the import service is connected.
 
           details.cluster-import-requirements
             summary Minimum expected cluster shape
@@ -197,17 +197,78 @@ if loggedInUser && ['manager', 'admin'].includes(loggedInUser.user_role)
           header.cluster-import-card-header
             div
               p.cluster-import-eyebrow STEPS 2 AND 3
-              h2#cluster-import-review-heading Review processed data
-            span.cluster-import-status-badge.cluster-import-status-badge-pending Waiting for batch
+              h2#cluster-import-review-heading Map headers and review
+            span#cluster-import-review-status.cluster-import-status-badge.cluster-import-status-badge-pending Waiting for preflight service
 
           #cluster-import-progress.cluster-import-progress(role='status' aria-live='polite' hidden)
-            p#cluster-import-progress-label Checking batch files…
-            progress#cluster-import-progress-bar(max='100' value='0' aria-label='Batch preprocessing progress')
+            p#cluster-import-progress-label Waiting to check batch files…
+            progress#cluster-import-progress-bar(max='100' value='0' aria-label='Batch preflight progress')
+            ol#cluster-import-progress-files.cluster-import-progress-files(aria-label='Per-file preflight progress')
 
           #cluster-import-preview-empty.cluster-import-preview-empty
             i.fas.fa-layer-group(aria-hidden='true')
-            h3 Your batch review will appear here
-            p After preprocessing is connected, each file must pass validation before the batch can proceed. Review the cluster and feature summary before confirming.
+            h3 Mapping and preflight review will appear here
+            p After the import service is connected, approve proposed CSV header mappings, review file checks, and confirm the batch before import.
+
+          section#cluster-import-mapping-review.cluster-import-mapping-review(aria-labelledby='cluster-import-mapping-heading' hidden)
+            header.cluster-import-section-header
+              div
+                h3#cluster-import-mapping-heading Proposed header mappings
+                p Review the detected columns, suggested fields, and evidence. Resolve duplicate or uncertain mappings before continuing.
+              span#cluster-import-mapping-status.cluster-import-status-badge.cluster-import-status-badge-pending Not checked
+            dl.cluster-import-mapping-meta
+              div
+                dt File
+                dd#cluster-import-mapping-file —
+              div
+                dt Suggested profile
+                dd#cluster-import-mapping-profile —
+              div
+                dt Header match
+                dd#cluster-import-mapping-confidence —
+            .cluster-import-mapping-table-wrap
+              table.cluster-import-mapping-table
+                caption CSV columns and proposed canonical fields
+                thead
+                  tr
+                    th(scope='col') CSV column
+                    th(scope='col') Sample
+                    th(scope='col') Proposed field
+                    th(scope='col') Evidence
+                    th(scope='col') Approval
+                tbody#cluster-import-mapping-rows
+                  tr#cluster-import-mapping-empty
+                    td(colspan='5') Header proposals will appear after preflight is connected.
+            p.cluster-import-privacy-note Sample values should be masked when they contain personal or government-ID data.
+            label.cluster-import-save-profile
+              input#cluster-import-save-profile(type='checkbox' disabled)
+              span Save approved mappings for future files with matching headers
+            .cluster-import-review-actions
+              button#cluster-import-approve-mappings.cluster-import-button.cluster-import-button-primary(type='button' disabled) Approve mappings and continue
+              button#cluster-import-back-to-files.cluster-import-button.cluster-import-button-secondary(type='button' disabled) Back to files
+            p.cluster-import-help-text Mapping approval will be enabled when proposals can be loaded and saved by the import service.
+
+          section#cluster-import-preflight-report.cluster-import-preflight-report(aria-labelledby='cluster-import-preflight-heading' hidden)
+            header.cluster-import-section-header
+              div
+                h3#cluster-import-preflight-heading Preflight findings
+                p Review populated fields, row quality, coordinate checks, and any filename-derived defaults.
+              span#cluster-import-preflight-status.cluster-import-status-badge.cluster-import-status-badge-pending Not checked
+            dl.cluster-import-preflight-summary
+              div
+                dt Files checked
+                dd#cluster-import-preflight-file-count —
+              div
+                dt Rows inspected
+                dd#cluster-import-preflight-row-count —
+              div
+                dt Warnings
+                dd#cluster-import-preflight-warning-count —
+              div
+                dt Blockers
+                dd#cluster-import-preflight-blocker-count —
+            #cluster-import-preflight-file-results.cluster-import-preflight-file-results
+            p.cluster-import-help-text Filename-based values must be shown as suggestions and explicitly approved; they must not be presented as source-column values.
 
           #cluster-import-validation-summary.cluster-import-validation-summary(role='status' aria-live='polite' hidden)
           #cluster-import-validation-results.cluster-import-validation-results(aria-live='polite' aria-relevant='additions text' hidden)
@@ -222,11 +283,18 @@ if loggedInUser && ['manager', 'admin'].includes(loggedInUser.user_role)
                 dd#cluster-import-feature-count —
             div#cluster-import-preview-content.cluster-import-preview-content
 
+          section#cluster-import-import-confirmation.cluster-import-import-confirmation(aria-labelledby='cluster-import-confirmation-heading' hidden)
+            h3#cluster-import-confirmation-heading Confirm batch import
+            p#cluster-import-confirmation-summary Review the approved files and rules before starting the import.
+            label.cluster-import-save-profile
+              input#cluster-import-confirm-save-profile(type='checkbox' disabled)
+              span Save approved profile choices for matching future files
+
           .cluster-import-review-actions
-            button#cluster-import-retry-batch.cluster-import-button.cluster-import-button-secondary(type='button' disabled aria-describedby='cluster-import-review-help') Retry validation
-            button#cluster-import-confirm.cluster-import-button.cluster-import-button-primary(type='button' disabled) Confirm import
-            button#cluster-import-cancel-processing.cluster-import-button.cluster-import-button-secondary(type='button' disabled aria-describedby='cluster-import-review-help') Cancel processing
-          p#cluster-import-review-help.cluster-import-help-text Backend validation, retry, cancellation, and import confirmation are unavailable until the API is connected.
+            button#cluster-import-retry-batch.cluster-import-button.cluster-import-button-secondary(type='button' disabled aria-describedby='cluster-import-review-help') Retry preflight
+            button#cluster-import-confirm.cluster-import-button.cluster-import-button-primary(type='button' disabled aria-describedby='cluster-import-review-help') Import selected files
+            button#cluster-import-cancel-processing.cluster-import-button.cluster-import-button-secondary(type='button' disabled aria-describedby='cluster-import-review-help') Cancel
+          p#cluster-import-review-help.cluster-import-help-text Preflight, profile persistence, and import confirmation are unavailable until the import service is connected.
 
           #cluster-import-success.cluster-import-success(role='status' aria-live='polite' hidden)
             i.fas.fa-check-circle(aria-hidden='true')
@@ -239,7 +307,7 @@ if loggedInUser && ['manager', 'admin'].includes(loggedInUser.user_role)
             h2#cluster-import-receipt-heading Import activity receipt
           span#cluster-import-receipt-status.cluster-import-status-badge.cluster-import-status-badge-pending Not started
 
-        p.cluster-import-card-description Browser file selection is recorded locally. Backend and API events will appear here once upload processing is connected.
+        p.cluster-import-card-description File selection is recorded locally. Mapping, preflight, and import events will appear here when the import service is connected.
 
         dl.cluster-import-receipt-meta
           div
@@ -278,30 +346,30 @@ if loggedInUser && ['manager', 'admin'].includes(loggedInUser.user_role)
             span.cluster-import-timeline-marker(aria-hidden='true')
             div.cluster-import-timeline-content
               div.cluster-import-timeline-heading
-                strong Batch received by dashboard
+                strong Headers detected and mapping proposed
                 span.cluster-import-stage-status Not started
-              p Backend accepted the batch and assigned a receipt ID.
+              p CSV headers and profile suggestions are ready for user review.
           li(data-import-stage='api-forwarded' data-import-state='pending')
             span.cluster-import-timeline-marker(aria-hidden='true')
             div.cluster-import-timeline-content
               div.cluster-import-timeline-heading
-                strong Forwarded to legacy-clusters-api
+                strong Header mappings approved
                 span.cluster-import-stage-status Not started
-              p Backend sent the batch files for preprocessing.
+              p Approved field mappings and any filename-derived defaults are recorded.
           li(data-import-stage='preprocessed' data-import-state='pending')
             span.cluster-import-timeline-marker(aria-hidden='true')
             div.cluster-import-timeline-content
               div.cluster-import-timeline-heading
-                strong Batch preprocessing and validation
+                strong Full-file preflight
                 span.cluster-import-stage-status Not started
-              p API response received and checked by the dashboard backend.
+              p Row quality, required fields, and coordinate checks are summarized.
           li(data-import-stage='preview-ready' data-import-state='pending')
             span.cluster-import-timeline-marker(aria-hidden='true')
             div.cluster-import-timeline-content
               div.cluster-import-timeline-heading
-                strong Preview ready
+                strong Preflight report ready
                 span.cluster-import-stage-status Not started
-              p Processed cluster summary made available for review.
+              p Warnings and blockers are available for review before import.
           li(data-import-stage='import-confirmed' data-import-state='pending')
             span.cluster-import-timeline-marker(aria-hidden='true')
             div.cluster-import-timeline-content
@@ -313,7 +381,7 @@ if loggedInUser && ['manager', 'admin'].includes(loggedInUser.user_role)
             span.cluster-import-timeline-marker(aria-hidden='true')
             div.cluster-import-timeline-content
               div.cluster-import-timeline-heading
-                strong Clusters registered
+                strong Files processed and clusters registered
                 span.cluster-import-stage-status Not started
               p Backend confirmed the accepted clusters were saved and assigned IDs.
           li(data-import-stage='dashboard-refreshed' data-import-state='pending')

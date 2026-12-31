@@ -53,7 +53,7 @@ block dashboard
                   - const runtimeDetail = component.runtimeDetail || component.runtime || ""
                   - const runtimeOverviewDescription = component.runtimeOverviewDescription || component.runtimeDescription || ""
                   - const runtimeDetailDescription = component.runtimeDetailDescription || component.runtimeDescription || ""
-                  - const defaultSourcePath = { "dom-controller": "server/public/src/__js/features/avg-map/dom-controller.js", "maps-controller": "server/public/src/__js/features/avg-map/maps/map-controller.js" }[component.id] || ""
+                  - const defaultSourcePath = { "dom-controller": "server/public/src/__js/features/geoclusters-map/controllers/dom-controller.js", "maps-controller": "server/public/src/__js/features/geoclusters-map/maps/map-controller.js" }[component.id] || ""
                   - const sourcePath = component.sourcePath || defaultSourcePath
                   - const sourceUrl = component.sourceUrl || (sourcePath ? sourcePath.replace(/^server\/public/, "") : "")
                   - const sourceSegments = sourcePath ? sourcePath.split("/") : []

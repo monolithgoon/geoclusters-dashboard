@@ -203,7 +203,7 @@ The accessible request form in [landing.pug](../server/views/landing.pug) has a 
 
 **Implementation evidence:**
 
-[dom-controller.js](../server/public/src/__js/features/avg-map/dom-controller.js) resolves the selected cluster GeoJSON and calls `renderClusterOnMaps`; [map-controller.js](../server/public/src/__js/features/avg-map/maps/map-controller.js) renders plots on both maps and exposes `sanitizeLayers`/`resetAllMaps` cleanup. `sanitizeLayers` removes stale Mapbox sources and layers. Browser verification confirmed that selecting multiple clusters in sequence shows only the current cluster on the side map, without stale plots, labels, popups, or selected-card state.
+[dom-controller.js](../server/public/src/__js/features/geoclusters-map/controllers/dom-controller.js) resolves the selected cluster GeoJSON and calls `renderClusterOnMaps`; [map-controller.js](../server/public/src/__js/features/geoclusters-map/maps/map-controller.js) renders plots on both maps and exposes `sanitizeLayers`/`resetAllMaps` cleanup. `sanitizeLayers` removes stale Mapbox sources and layers. Browser verification confirmed that selecting multiple clusters in sequence shows only the current cluster on the side map, without stale plots, labels, popups, or selected-card state.
 
 **Remaining verification:** None reported; multi-cluster selection and stale-layer cleanup were confirmed in the browser.
 
@@ -222,7 +222,7 @@ The accessible request form in [landing.pug](../server/views/landing.pug) has a 
 
 **Implementation evidence:**
 
-[cluster-results-controller.js](../server/public/src/__js/features/avg-map/cluster-results-controller.js) exports bounded `paginateItems`; [dom-controller.js](../server/public/src/__js/features/avg-map/dom-controller.js) renders cluster and feature pages, numbered controls, page-size selectors, and scroll increments.
+[cluster-results-controller.js](../server/public/src/__js/features/geoclusters-map/controllers/cluster-results-controller.js) exports bounded `paginateItems`; [dom-controller.js](../server/public/src/__js/features/geoclusters-map/controllers/dom-controller.js) renders cluster and feature pages, numbered controls, page-size selectors, and scroll increments.
 
 **Remaining verification:** Verify page sizes, both modes, filter/sort changes, cluster reselection, and mobile/desktop layouts end to end.
 
@@ -241,7 +241,7 @@ The accessible request form in [landing.pug](../server/views/landing.pug) has a 
 
 **Implementation evidence:**
 
-[cluster-results-controller.js](../server/public/src/__js/features/avg-map/cluster-results-controller.js) implements normalized search, OR-within/AND-between filtering, facet values, and clearing state; [dom-controller.js](../server/public/src/__js/features/avg-map/dom-controller.js) binds inputs and renders facet checkboxes/counts.
+[cluster-results-controller.js](../server/public/src/__js/features/geoclusters-map/controllers/cluster-results-controller.js) implements normalized search, OR-within/AND-between filtering, facet values, and clearing state; [dom-controller.js](../server/public/src/__js/features/geoclusters-map/controllers/dom-controller.js) binds inputs and renders facet checkboxes/counts.
 
 <a id="avg-006"></a>
 
@@ -277,7 +277,7 @@ The accessible request form in [landing.pug](../server/views/landing.pug) has a 
 
 **Implementation evidence:**
 
-[cluster-results-controller.js](../server/public/src/__js/features/avg-map/cluster-results-controller.js) implements all registered sort keys and safe fallbacks for missing names, dates, and areas.
+[cluster-results-controller.js](../server/public/src/__js/features/geoclusters-map/controllers/cluster-results-controller.js) implements all registered sort keys and safe fallbacks for missing names, dates, and areas.
 
 **Remaining verification:** Verify each sort direction with real records, malformed date/area values, and stable tie ordering.
 
@@ -295,7 +295,7 @@ The accessible request form in [landing.pug](../server/views/landing.pug) has a 
 
 **Implementation evidence:**
 
-[dashboard.pug](../server/views/dashboard.pug) provides a reset-basemap button and Mapbox style radios; [dom-controller.js](../server/public/src/__js/features/avg-map/dom-controller.js) binds reset, manual/automatic style switching, style refresh, and an active-style label. The basemap-controls container remains placeholder-only and no geocoding/search binding is present.
+[dashboard.pug](../server/views/dashboard.pug) provides a reset-basemap button and Mapbox style radios; [dom-controller.js](../server/public/src/__js/features/geoclusters-map/controllers/dom-controller.js) binds reset, manual/automatic style switching, style refresh, and an active-style label. The basemap-controls container remains placeholder-only and no geocoding/search binding is present.
 
 **Remaining verification:** Verify reset and style changes across both maps and viewports, then implement and manually test map movement/zoom and geographic search synchronization.
 
@@ -313,7 +313,7 @@ The accessible request form in [landing.pug](../server/views/landing.pug) has a 
 
 **Implementation evidence:**
 
-[dom-controller.js](../server/public/src/__js/features/avg-map/dom-controller.js) uses delegated `.result-item` clicks and excludes `.result-item-controls`, buttons, inputs, selects, textareas, and editable elements before cluster selection.
+[dom-controller.js](../server/public/src/__js/features/geoclusters-map/controllers/dom-controller.js) uses delegated `.result-item` clicks and excludes `.result-item-controls`, buttons, inputs, selects, textareas, and editable elements before cluster selection.
 
 **Remaining verification:** Verify clicking nested card text, whitespace, images, and controls across mouse and keyboard flows; confirm controls do not select the cluster.
 
@@ -331,7 +331,7 @@ The accessible request form in [landing.pug](../server/views/landing.pug) has a 
 
 **Implementation evidence:**
 
-[dom-controller.js](../server/public/src/__js/features/avg-map/dom-controller.js) caches `dataset.searchText` for each generated plot card and filters it live while updating/resetting pagination state.
+[dom-controller.js](../server/public/src/__js/features/geoclusters-map/controllers/dom-controller.js) caches `dataset.searchText` for each generated plot card and filters it live while updating/resetting pagination state.
 
 **Remaining verification:** Verify search matches intended plot/farmer fields, no-match and clearing states, pagination interaction, and selection changes.
 
@@ -349,7 +349,7 @@ The accessible request form in [landing.pug](../server/views/landing.pug) has a 
 
 **Implementation evidence:**
 
-[dom-controller.js](../server/public/src/__js/features/avg-map/dom-controller.js) attaches mouseenter/mouseleave handlers to generated plot cards and resets the side map on listing mouseleave when no selected card exists.
+[dom-controller.js](../server/public/src/__js/features/geoclusters-map/controllers/dom-controller.js) attaches mouseenter/mouseleave handlers to generated plot cards and resets the side map on listing mouseleave when no selected card exists.
 
 **Remaining verification:** Verify hover focuses the correct plot, hover styling clears, and exiting the listing recovers the cluster frame without disrupting a selected card.
 
@@ -384,7 +384,7 @@ The accessible request form in [landing.pug](../server/views/landing.pug) has a 
 
 **Implementation evidence:**
 
-[dashboard.pug](../server/views/dashboard.pug) defines `small#active_base_map_style`, and [dom-controller.js](../server/public/src/__js/features/avg-map/dom-controller.js) updates it with the manual/automatic mode and selected Mapbox/Bing style name on load and style-change events.
+[dashboard.pug](../server/views/dashboard.pug) defines `small#active_base_map_style`, and [dom-controller.js](../server/public/src/__js/features/geoclusters-map/controllers/dom-controller.js) updates it with the manual/automatic mode and selected Mapbox/Bing style name on load and style-change events.
 
 **Remaining verification:** Manually verify the label remains accurate after automatic switching, manual selection, reset-to-default, and viewport changes.
 
@@ -434,12 +434,12 @@ Replace per-browser polling for newly created clusters with shared server-side c
 
 **Implementation evidence:**
 
-The per-browser polling implementation remains in [app.js](../server/public/src/__js/app.js), [read-geocluster-datasets.js](../server/public/src/__js/data/read-geocluster-datasets.js), and [parcelized-clusters-controller.js](../server/public/src/__js/features/avg-map/controllers/parcelized-clusters-controller.js); no WebSocket/server-publisher implementation is present. The merge path still uses an undefined `collectionName` and a nested cache shape inconsistent with the documented read shape.
+The per-browser polling implementation remains in [app.js](../server/public/src/__js/app.js), [read-geocluster-datasets.js](../server/public/src/__js/data/read-geocluster-datasets.js), and [parcelized-clusters-controller.js](../server/public/src/__js/features/geoclusters-map/controllers/parcelized-clusters-controller.js); no WebSocket/server-publisher implementation is present. The merge path still uses an undefined `collectionName` and a nested cache shape inconsistent with the documented read shape.
 
 **Current behavior and problems:**
 
 - The dashboard is initially populated server-side from local JSON cache files. `server/workers/cache-geoclusters-api-data.js` fetches upstream collections at server startup; the data controller and view controller use those files to render the dashboard.
-- After page load, `server/public/src/__js/app.js` starts a browser-side recursive `setTimeout` loop. `server/public/src/__js/features/avg-map/controllers/parcelized-clusters-controller.js` checks upstream metadata, compares cluster IDs, then fetches each new cluster individually.
+- After page load, `server/public/src/__js/app.js` starts a browser-side recursive `setTimeout` loop. `server/public/src/__js/features/geoclusters-map/controllers/parcelized-clusters-controller.js` checks upstream metadata, compares cluster IDs, then fetches each new cluster individually.
 - Every open browser tab performs its own upstream polling. The current backoff starts at 60 seconds, increments by 500 ms when there are no new clusters, and stops when the delay reaches 65 seconds.
 - The new-cluster path has correctness gaps: `cacheNewClusters` refers to an undefined `collectionName`; cached metadata IDs are not advanced after adding clusters; and the sidebar update path does not render the newly fetched cluster payload. These should be corrected as part of this feature.
 
@@ -511,7 +511,7 @@ server/public/src/__js/
 ├─ realtime/
 │  ├─ cluster-socket-client.js        # Connect, reconnect, track last event/version
 │  └─ cluster-event-handler.js        # Validate and apply incoming cluster events
-└─ features/avg-map/
+└─ features/geoclusters-map/
    ├─ dom-controller.js               # Existing sidebar insertion/update surface
    └─ maps/                            # Existing map render/update surfaces
 ```
@@ -534,7 +534,7 @@ The playground's center, zoom, bearing, and pitch are examples, not required das
 
 **Current state and migration risks:**
 
-- The dashboard is hybrid: Leaflet owns the primary AVG map and feature-detail map; Mapbox GL JS owns the selected-cluster plots map. Map initialization and rendering are mixed in [map-controller.js](../server/public/src/__js/features/avg-map/maps/map-controller.js); [map-config.js](../server/public/src/__js/features/avg-map/config/map-config.js) defines the default base-map view and zoom visibility thresholds. The former [maps-config.js](../server/public/src/__js/features/avg-map/config/map-instances.js) path is absent and is not evidence of a staged map runtime; no implementation evidence supports that path or bootstrap claim.
+- The dashboard is hybrid: Leaflet owns the primary AVG map and feature-detail map; Mapbox GL JS owns the selected-cluster plots map. Map initialization and rendering are mixed in [map-controller.js](../server/public/src/__js/features/geoclusters-map/maps/map-controller.js); [map-config.js](../server/public/src/__js/features/geoclusters-map/config/map-config.js) defines the default base-map view and zoom visibility thresholds. The former [maps-config.js](../server/public/src/__js/features/geoclusters-map/config/map-instances.js) path is absent and is not evidence of a staged map runtime; no implementation evidence supports that path or bootstrap claim.
 - Leaflet.MarkerCluster has custom radius, zoom cutoff, spiderfy placement, and coverage behavior. Mapbox's native GeoJSON point clustering can replace visual point clustering, but does not replace agricultural cluster polygons, plot outlines, survey annotations, or metadata interactions.
 - The main map also has custom canvas markets rendering, Leaflet layer groups, tile/style switching, custom controls, popups, and feature-detail behavior. Inventory and explicitly accept, redesign, or retire each before removing Leaflet plugins and CSS.
 - Markets and waterways are stored as multiple GeoJSON chunks; the existing server endpoints return chunk arrays, while the current markets renderer expects a FeatureCollection. Large boundary and POI data may need vector tiles or other viewport-scoped delivery rather than full-collection downloads.
@@ -628,9 +628,9 @@ Implementation is coupled with [MAINT-004](/docs/issue-backlog.html#maint-004) a
 
 **Current implementation evidence:**
 
-The desktop grid in [dashboard-grid.css](../server/public/src/__css/layout/dashboard-grid/dashboard-grid.css) is activated at `850px`, with a few additional breakpoint rules elsewhere. Dashboard layout styles are grouped under layout-owned directories in [layout/](../server/public/src/__css/layout/), with pane-specific styles split into `components/` files. This is organizational work only; existing responsive rules are not yet documented as a complete viewport contract and do not cover every dashboard state. The dashboard markup in [dashboard.pug](../server/views/dashboard.pug) combines fixed sidebar widths, three-pane grid areas, Bootstrap tabs, result controls, and map containers.
+The desktop grid in [grid.css](../server/public/src/__css/layout/dashboard/tab/geoclusters-map/grid/grid.css) is activated at `850px`, with a few additional breakpoint rules elsewhere. Dashboard layout styles are grouped under dashboard tab directories in [layout/dashboard/tab/](../server/public/src/__css/layout/dashboard/tab/), with geoclusters map styles in `geoclusters-map/` and pane-specific styles split into `components/` files. This is organizational work only; existing responsive rules are not yet documented as a complete viewport contract and do not cover every dashboard state. The dashboard markup in [dashboard.pug](../server/views/dashboard.pug) combines fixed sidebar widths, three-pane grid areas, Bootstrap tabs, result controls, and map containers.
 
-At a `1024px` browser viewport, the header activity indicator was flex-shrinking to zero beside a navbar whose automatic minimum width exceeded the header grid area. [navigation.css](../server/public/src/__css/layout/dashboard-header/components/navigation.css) now allows the navbar to shrink and prevents the revealed activity indicator from shrinking. A browser check confirmed the indicator, spinner, and status text display in the available header area; broader responsive verification remains open.
+At a `1024px` browser viewport, the header activity indicator was flex-shrinking to zero beside a navbar whose automatic minimum width exceeded the header grid area. [navigation.css](../server/public/src/__css/layout/dashboard/tab/geoclusters-map/header/components/navigation.css) now allows the navbar to shrink and prevents the revealed activity indicator from shrinking. A browser check confirmed the indicator, spinner, and status text display in the available header area; broader responsive verification remains open.
 
 **Scope and target viewports:**
 
@@ -657,8 +657,8 @@ At a `1024px` browser viewport, the header activity indicator was flex-shrinking
 
 **Suggested implementation areas:**
 
-- [dashboard-grid.css](../server/public/src/__css/layout/dashboard-grid/dashboard-grid.css) for grid composition and breakpoint behavior.
-- [dashboard-left-pane.css](../server/public/src/__css/layout/dashboard-left-pane/dashboard-left-pane.css), [dashboard-middle-pane.css](../server/public/src/__css/layout/dashboard-middle-pane/dashboard-middle-pane.css), [dashboard-right-pane.css](../server/public/src/__css/layout/dashboard-right-pane/dashboard-right-pane.css), [dashboard-header.css](../server/public/src/__css/layout/dashboard-header/dashboard-header.css), and [dashboard-settings.css](../server/public/src/__css/layout/dashboard-settings/dashboard-settings.css) for pane-specific sizing; component rules live alongside them under each `components/` directory.
+- [grid.css](../server/public/src/__css/layout/dashboard/tab/geoclusters-map/grid/grid.css) for grid composition and breakpoint behavior.
+- [left-pane.css](../server/public/src/__css/layout/dashboard/tab/geoclusters-map/left-pane/left-pane.css), [middle-pane.css](../server/public/src/__css/layout/dashboard/tab/geoclusters-map/middle-pane/middle-pane.css), [right-pane.css](../server/public/src/__css/layout/dashboard/tab/geoclusters-map/right-pane/right-pane.css), [header.css](../server/public/src/__css/layout/dashboard/tab/geoclusters-map/header/header.css), and [settings.css](../server/public/src/__css/layout/dashboard/tab/geoclusters-map/settings/settings.css) for pane-specific sizing; component rules live alongside them under each `components/` directory.
 - [dashboard.pug](../server/views/dashboard.pug) for viewport/layout semantics and controls that need markup changes.
 - Existing dashboard resize and pane-state JavaScript for responsive state transitions.
 
@@ -756,7 +756,7 @@ using only one universal zoom number.
 
 **Implementation evidence:**
 
-[map-controller.js](../server/public/src/__js/features/avg-map/maps/map-controller.js) defines `ZOOM_VISIBILITY_THRESHOLDS`, maps Leaflet zoom levels to ranks, and adds or removes registered layer groups from the base map according to rank, enabled visibility settings, and current viewport bounds. Cluster outlines use rank 4. Survey vertex and distance/bearing annotation groups use rank 3, so they disappear below zoom 12. Bounding-box outlines use rank 4 and remain visible when coarse survey geometry is still useful. The existing `zoomend` handler reevaluates ranks after zooming, and `moveend` reevaluates viewport membership after panning.
+[map-controller.js](../server/public/src/__js/features/geoclusters-map/maps/map-controller.js) defines `ZOOM_VISIBILITY_THRESHOLDS`, maps Leaflet zoom levels to ranks, and adds or removes registered layer groups from the base map according to rank, enabled visibility settings, and current viewport bounds. Cluster outlines use rank 4. Survey vertex and distance/bearing annotation groups use rank 3, so they disappear below zoom 12. Bounding-box outlines use rank 4 and remain visible when coarse survey geometry is still useful. The existing `zoomend` handler reevaluates ranks after zooming, and `moveend` reevaluates viewport membership after panning.
 
 **Remaining verification:** Test repeated zoom-in and zoom-out sequences; verify cluster outlines, bounding-box survey details, detailed survey vertices, user visibility toggles, cluster selection changes, and panning around cluster centers. Confirm no cluster overlay is forcibly hidden merely for reaching a high zoom level.
 
@@ -960,7 +960,7 @@ Build a D3.js choropleth using NGA wards as the base geometry and the available 
 
 When a user selects a cluster, show its state context in the cluster-result modal's Mapbox location map. The existing Studio muted-boundary layer remains visible while the active-boundary layer isolates the selected state's outline. Resolve the state by testing the cluster center against the full NGA state GeoJSON and reading its `admin1Name` property. Ward context, roads, and waterways remain future work; resolve their masking and boundary-continuation behavior in [DRAFT-010](#draft-010) before implementation.
 
-**Implemented behavior:** [dom-controller.js](../server/public/src/__js/features/avg-map/dom-controller.js) sends the selected cluster center to [state-highlight-controller.js](../server/public/src/__js/features/avg-map/maps/mapbox/state-highlight-controller.js). The controller resolves the containing feature from the cached full NGA state GeoJSON, reads its `admin1Name`, filters only `nga-state-admin-bounds-active` on that property, leaves `nga-state-admin-bounds-muted` unchanged, and hides the active layer on reset. A separate app-owned GeoJSON fill layer adds a subtle light-green fill to every cached state except the active state, without changing either Studio boundary layer's styling; it is cleared on reset and restored after style reloads. The controller fits the modal camera to the active state's full geometry with padding and a minimum zoom of 6; when a complete fit would require zooming out farther, it keeps zoom 6 and allows the state bounds to extend beyond the viewport. After the fit completes, the camera gently pitches to 0 and then returns to its initial modal pitch, preserving the bearing. If the GeoJSON is still loading, the controller waits for the cache-load event instead of using partial Mapbox tile geometry. The active layer stays above the muted layer across style loads. Focused controller tests run with `npm run test:state-highlighting`.
+**Implemented behavior:** [dom-controller.js](../server/public/src/__js/features/geoclusters-map/controllers/dom-controller.js) sends the selected cluster center to [state-highlight-controller.js](../server/public/src/__js/features/geoclusters-map/maps/mapbox/state-highlight-controller.js). The controller resolves the containing feature from the cached full NGA state GeoJSON, reads its `admin1Name`, filters only `nga-state-admin-bounds-active` on that property, leaves `nga-state-admin-bounds-muted` unchanged, and hides the active layer on reset. A separate app-owned GeoJSON fill layer adds a subtle light-green fill to every cached state except the active state, without changing either Studio boundary layer's styling; it is cleared on reset and restored after style reloads. The controller fits the modal camera to the active state's full geometry with padding and a minimum zoom of 6; when a complete fit would require zooming out farther, it keeps zoom 6 and allows the state bounds to extend beyond the viewport. After the fit completes, the camera gently pitches to 0 and then returns to its initial modal pitch, preserving the bearing. If the GeoJSON is still loading, the controller waits for the cache-load event instead of using partial Mapbox tile geometry. The active layer stays above the muted layer across style loads. Focused controller tests run with `npm run test:state-highlighting`.
 
 **Acceptance criteria:**
 

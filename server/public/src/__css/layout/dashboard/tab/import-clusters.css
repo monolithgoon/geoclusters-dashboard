@@ -97,6 +97,16 @@
 	color: #17643b;
 }
 
+.cluster-import-step.is-complete {
+	color: #356847;
+}
+
+.cluster-import-step.is-complete .cluster-import-step-number {
+	border-color: #39734d;
+	color: #fff;
+	background: #39734d;
+}
+
 .cluster-import-step.is-current .cluster-import-step-number {
 	/* border-color: #218449;
 	color: #fff;
@@ -523,6 +533,278 @@
 	accent-color: #218449;
 }
 
+.cluster-import-progress-files {
+	display: grid;
+	gap: 0.55rem;
+	margin: 0.75rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cluster-import-progress-file {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 0.25rem 0.75rem;
+	padding: 0.65rem 0.75rem;
+	border: 1px solid #e1e7e3;
+	border-radius: 0.45rem;
+	background: #fff;
+}
+
+.cluster-import-progress-file-name {
+	overflow: hidden;
+	color: #34443b;
+	font-size: 0.78rem;
+	font-weight: 700;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.cluster-import-progress-file-status {
+	color: #4f5b54;
+	font-size: 0.72rem;
+	text-align: right;
+}
+
+.cluster-import-progress-file progress {
+	grid-column: 1 / -1;
+	width: 100%;
+	height: 0.4rem;
+	accent-color: #218449;
+}
+
+.cluster-import-mapping-review,
+.cluster-import-preflight-report,
+.cluster-import-import-confirmation {
+	display: grid;
+	gap: 0.8rem;
+	margin-top: 1rem;
+	padding: 0.9rem;
+	border: 1px solid #dfe6e2;
+	border-radius: 0.55rem;
+	background: #fbfcfb;
+}
+
+.cluster-import-mapping-review[hidden],
+.cluster-import-preflight-report[hidden],
+.cluster-import-import-confirmation[hidden] {
+	display: none;
+}
+
+.cluster-import-section-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+
+.cluster-import-section-header h3,
+.cluster-import-import-confirmation h3 {
+	margin: 0;
+	color: #34443b;
+	font-size: 0.95rem;
+	font-weight: 700;
+}
+
+.cluster-import-section-header p,
+.cluster-import-import-confirmation > p {
+	margin: 0.25rem 0 0;
+	color: #4f5b54;
+	font-size: 0.76rem;
+	line-height: 1.45;
+}
+
+.cluster-import-mapping-meta,
+.cluster-import-preflight-summary {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.55rem;
+	margin: 0;
+}
+
+.cluster-import-preflight-summary {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.cluster-import-mapping-meta > div,
+.cluster-import-preflight-summary > div {
+	min-width: 0;
+	padding: 0.6rem;
+	border: 1px solid #e5e9e7;
+	border-radius: 0.4rem;
+	background: #fff;
+}
+
+.cluster-import-mapping-meta dt,
+.cluster-import-preflight-summary dt {
+	color: #4f5b54;
+	font-size: 0.66rem;
+	font-weight: 600;
+}
+
+.cluster-import-mapping-meta dd,
+.cluster-import-preflight-summary dd {
+	margin: 0.2rem 0 0;
+	overflow-wrap: anywhere;
+	color: #34443b;
+	font-size: 0.76rem;
+	font-weight: 700;
+}
+
+.cluster-import-mapping-table-wrap {
+	width: 100%;
+	overflow-x: auto;
+	border: 1px solid #e1e7e3;
+	border-radius: 0.4rem;
+	background: #fff;
+}
+
+.cluster-import-mapping-table {
+	width: 100%;
+	min-width: 690px;
+	border-collapse: collapse;
+	font-size: 0.73rem;
+	text-align: left;
+}
+
+.cluster-import-mapping-table caption {
+	padding: 0.55rem 0.65rem;
+	color: #4f5b54;
+	font-size: 0.7rem;
+	text-align: left;
+}
+
+.cluster-import-mapping-table th,
+.cluster-import-mapping-table td {
+	padding: 0.55rem 0.6rem;
+	border-top: 1px solid #e8ece9;
+	vertical-align: middle;
+}
+
+.cluster-import-mapping-table thead th {
+	color: #47574d;
+	background: #f3f7f4;
+	font-size: 0.68rem;
+	font-weight: 700;
+}
+
+.cluster-import-mapping-table tbody th {
+	color: #39483f;
+	font-weight: 600;
+}
+
+.cluster-import-mapping-table code {
+	color: #465b4c;
+	font-family: "Roboto Mono", monospace;
+	font-size: 0.68rem;
+	overflow-wrap: anywhere;
+}
+
+.cluster-import-mapping-table select {
+	width: 100%;
+	min-width: 130px;
+	min-height: 2rem;
+	padding: 0.3rem 0.45rem;
+	border: 1px solid #d3dcda;
+	border-radius: 0.35rem;
+	color: #34443b;
+	background: #fff;
+	font: inherit;
+	font-size: 0.72rem;
+}
+
+.cluster-import-mapping-table select:disabled {
+	color: #647068;
+	background: #eef1ef;
+	cursor: not-allowed;
+}
+
+.cluster-import-mapping-table tr[data-mapping-state="ambiguous"] {
+	background: #fffaf0;
+}
+
+.cluster-import-mapping-table tr[data-mapping-state="unmapped"] {
+	background: #fff5f4;
+}
+
+.cluster-import-privacy-note,
+.cluster-import-save-profile {
+	margin: 0;
+	color: #4f5b54;
+	font-size: 0.73rem;
+	line-height: 1.45;
+}
+
+.cluster-import-save-profile {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.5rem;
+}
+
+.cluster-import-save-profile input {
+	margin: 0.15rem 0 0;
+	accent-color: #218449;
+}
+
+.cluster-import-save-profile input:disabled {
+	cursor: not-allowed;
+}
+
+.cluster-import-preflight-file-results {
+	display: grid;
+	gap: 0.6rem;
+}
+
+.cluster-import-preflight-file {
+	padding: 0.75rem;
+	border: 1px solid #e1e7e3;
+	border-radius: 0.45rem;
+	background: #fff;
+}
+
+.cluster-import-preflight-file h4 {
+	margin: 0;
+	color: #34443b;
+	font-size: 0.8rem;
+	overflow-wrap: anywhere;
+}
+
+.cluster-import-preflight-file p {
+	margin: 0.25rem 0 0;
+	color: #4f5b54;
+	font-size: 0.72rem;
+	line-height: 1.45;
+}
+
+.cluster-import-preflight-file ul {
+	display: grid;
+	gap: 0.3rem;
+	margin: 0.55rem 0 0;
+	padding-left: 1.1rem;
+	color: #4f5b54;
+	font-size: 0.72rem;
+	line-height: 1.4;
+}
+
+.cluster-import-preflight-file[data-preflight-state="blocked"] {
+	border-color: #e7c7c3;
+	background: #fff9f8;
+}
+
+.cluster-import-preflight-file[data-preflight-state="warning"] {
+	border-color: #e4d4b0;
+	background: #fffdf7;
+}
+
+.cluster-import-import-confirmation {
+	border-color: #cbded1;
+	background: #f5faf6;
+}
+
+.cluster-import-api-notice[hidden] {
+	display: none;
+}
+
 .cluster-import-preview-empty {
 	display: grid;
 	min-height: 210px;
@@ -648,6 +930,11 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 
+	.cluster-import-mapping-meta,
+	.cluster-import-preflight-summary {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
 	.cluster-import-steps {
 		align-items: flex-start;
 		justify-content: space-between;
@@ -674,6 +961,23 @@
 
 	.cluster-import-card-header {
 		flex-direction: column;
+	}
+
+	.cluster-import-section-header {
+		flex-direction: column;
+	}
+
+	.cluster-import-mapping-meta,
+	.cluster-import-preflight-summary {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.cluster-import-progress-file {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.cluster-import-progress-file-status {
+		text-align: left;
 	}
 }
 

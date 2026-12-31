@@ -42,7 +42,7 @@ if (copyUtility) {
 	}
 }
 
-const copyCss = read("server/public/src/__css/components/markdown-code-block.css");
+const copyCss = read("server/public/src/__css/components/docs/markdown-code-block.css");
 if (copyCss) {
 	if (!/\.markdown-code-block\s*\{[^}]*position:\s*relative/s.test(copyCss) ||
 		!/\.markdown-copy-button\s*\{[^}]*position:\s*absolute[^}]*top:[^}]*right:/s.test(copyCss)) {

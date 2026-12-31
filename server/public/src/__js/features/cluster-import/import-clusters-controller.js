@@ -48,6 +48,8 @@ const clearQueueButton = document.getElementById("cluster-import-clear-queue");
 const selectionStatus = document.getElementById("cluster-import-selection-status");
 const errorPanel = document.getElementById("cluster-import-error");
 const processButton = document.getElementById("cluster-import-process");
+const reviewStatus = document.getElementById("cluster-import-review-status");
+const workflowSteps = Array.from(document.querySelectorAll("[data-import-step]"));
 const validationSummary = document.getElementById("cluster-import-validation-summary");
 const validationResults = document.getElementById("cluster-import-validation-results");
 const historySummary = document.getElementById("cluster-import-history-summary");
@@ -130,6 +132,30 @@ if (
 		}
 	};
 
+	const updateWorkflowSteps = () => {
+		const hasUniqueFiles = queuedFiles.some((item) => item.duplicateOfId === null);
+		const currentStep = hasUniqueFiles ? 1 : 0;
+
+		workflowSteps.forEach((step, index) => {
+			const isCurrent = index === currentStep;
+			const isComplete = hasUniqueFiles && index === 0;
+			step.classList.toggle("is-current", isCurrent);
+			step.classList.toggle("is-complete", isComplete);
+			step.dataset.importState = isComplete ? "complete" : isCurrent ? "current" : "pending";
+			if (isCurrent) {
+				step.setAttribute("aria-current", "step");
+			} else {
+				step.removeAttribute("aria-current");
+			}
+		});
+
+		if (reviewStatus) {
+			reviewStatus.textContent = hasUniqueFiles
+				? "Waiting for preflight service"
+				: "Waiting for files";
+		}
+	}
+
 	const formatFileSize = (size) => {
 		if (size < 1024) return `${size} bytes`;
 		if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
@@ -189,7 +215,9 @@ if (
 				: "cluster-import-queue-state";
 			status.textContent = duplicateSource
 				? `Exact copy of ${duplicateSource.file.name}; this copy will be skipped.`
-				: "Waiting for backend validation";
+				: getFileExtension(item.file.name) === ".csv"
+					? "Queued locally; CSV header mapping and preflight are waiting for the import service."
+					: "Queued locally; format-specific preflight is waiting for the import service.";
 
 			const historyStatus = document.createElement("span");
 			historyStatus.className = "cluster-import-history-state";
@@ -212,12 +240,14 @@ if (
 			fileQueueList.appendChild(listItem);
 		});
 
+		updateWorkflowSteps();
+
 		if (queuedFiles.length > 0) {
 			updateReceipt();
 			if (validationSummary) {
 				const duplicateCount = queuedFiles.filter((item) => item.duplicateOfId !== null).length;
 				const uniqueCount = queuedFiles.length - duplicateCount;
-				validationSummary.textContent = `${uniqueCount} file${uniqueCount === 1 ? "" : "s"} passed local selection checks. Backend validation has not run.`;
+				validationSummary.textContent = `${uniqueCount} file${uniqueCount === 1 ? "" : "s"} passed local type, size, and exact-copy checks. CSV header mapping, full-file preflight, and backend validation have not run.`;
 				validationSummary.hidden = false;
 			}
 			if (historySummary) {
@@ -225,6 +255,7 @@ if (
 				historySummary.textContent = `Previous attempts have not been checked for ${uniqueCount} file${uniqueCount === 1 ? "" : "s"}. Backend history lookup is not connected.`;
 			}
 		} else {
+			updateWorkflowSteps();
 			resetReceipt();
 			if (historySummary) {
 				historySummary.textContent = "History has not been checked. Prior uploads and failed attempts cannot be identified until the backend lookup is connected.";

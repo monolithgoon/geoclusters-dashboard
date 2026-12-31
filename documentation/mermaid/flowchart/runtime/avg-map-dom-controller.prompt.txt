@@ -1,4 +1,4 @@
-Inspect C:\Users\Nduka 1\OneDrive\Web Development Projects\mapping\avg-dashboard\server\public\src\__js\features\avg-map\dom-controller.js and the modules it imports. Write a Mermaid runtime flowchart of this file to C:\Users\Nduka 1\OneDrive\Web Development Projects\mapping\avg-dashboard\documentation\mermaid\flowchart\runtime\avg-map-dom-controller.mmd, based only on the code. Do not modify any other files or make application-code changes. Preserve the diagram's existing content where possible.
+Inspect C:\Users\Nduka 1\OneDrive\Web Development Projects\mapping\avg-dashboard\server\public\src\__js\features\geoclusters-map\controllers\dom-controller.js and the modules it imports. Write a Mermaid runtime flowchart of this file to C:\Users\Nduka 1\OneDrive\Web Development Projects\mapping\avg-dashboard\documentation\mermaid\flowchart\runtime\avg-map-dom-controller.mmd, based only on the code. Do not modify any other files or make application-code changes. Preserve the diagram's existing content where possible.
 
 Structure:
 - Use flowchart TD.

@@ -1,5 +1,5 @@
 flowchart TD
-    subgraph Render["server/public/src/__js/features/avg-map/maps/map-controller.js: cluster plot rendering"]
+    subgraph Render["server/public/src/__js/features/geoclusters-map/maps/map-controller.js: cluster plot rendering"]
         A["map-controller.js / _RenderEngine.renderClusterPlotsOnSidemap(featColl, options)<br/>Iterate featColl.features and derive featureCardId"]
         B["map-controller.js / getPresentationPoly(geoJSONPoly, options)<br/>Return the original polygon or apply _getBufferedPolygon"]
         C["map-controller.js / getMapboxLayers(geoJSON, options)<br/>Create fill and outline Mapbox layers; fill id is featureCardId"]
@@ -9,7 +9,7 @@ flowchart TD
         G["map-controller.js / MapboxLayersController.saveLayers<br/>Track outline and fill layers"]
     end
 
-    subgraph Click["server/public/src/__js/features/avg-map/maps/map-controller.js: fill-layer click"]
+    subgraph Click["server/public/src/__js/features/geoclusters-map/maps/map-controller.js: fill-layer click"]
         H["map-controller.js / MapboxFillLayerHandler.layerClick(map, fillLayer)<br/>Listen with map.on click on fillLayer.id"]
         I["map-controller.js / MapboxMapsController.getLayerData(layer)<br/>Read first feature, properties, geometry, coordinates, lngLat and latLng center<br/>The returned object does not define featureIndex"]
         J["map-controller.js / MapboxFillLayerHandler.layerClick<br/>Dispatch document CustomEvent cluster-plot-map-click<br/>detail.featureId is fillLayer.id"]
@@ -21,12 +21,12 @@ flowchart TD
         O["map-controller.js / MapboxLayersController.saveLayers and saveClickedLayers<br/>Track the clicked fill layer"]
     end
 
-    subgraph Sidebar["server/public/src/__js/features/avg-map/dom-controller.js: map-to-sidebar event"]
+    subgraph Sidebar["server/public/src/__js/features/geoclusters-map/controllers/dom-controller.js: map-to-sidebar event"]
         P["dom-controller.js / cluster-plot-map-click listener<br/>Read detail.featureId and find document.getElementById(featureId)"]
         Q["dom-controller.js / expandFeatureCard(card)<br/>Remove sibling selected/flex/dim/disable states, select card, open drawer, scroll wrapper"]
     end
 
-    subgraph Modal["server/public/src/__js/features/avg-map/maps/map-controller.js: feature-detail modal"]
+    subgraph Modal["server/public/src/__js/features/geoclusters-map/maps/map-controller.js: feature-detail modal"]
         R["map-controller.js state / pendingFeatureBounds and modalIsShown<br/>pendingFeatureBounds starts null; modalIsShown starts false"]
         R1["map-controller.js state / FEAT_BOUNDARY_DATA<br/>feature_index, start_coords, vertex_pairs, vertex_bearings, vertex_deltas"]
         S["map-controller.js / showFeatDetailMapContainer(clickedLayerId)<br/>Get featBounds from L.geoJson(layerGeometry).getBounds and clear modalMapLayerGroup"]
@@ -41,7 +41,7 @@ flowchart TD
         AA["map-controller.js / resizeDialog and resize-handle handlers<br/>Pointer and keyboard resize update modal-dialog dimensions"]
     end
 
-    subgraph Details["server/public/src/__js/features/avg-map/maps/map-controller.js: modal plot details"]
+    subgraph Details["server/public/src/__js/features/geoclusters-map/maps/map-controller.js: modal plot details"]
         AB["map-controller.js / renderBoundsDetails(featureData, leafletMap, leafletLayerGroup)<br/>If renderMultiFeatsChk is false, clear the modal map layer group"]
         AC["map-controller.js / renderBoundsDetails<br/>Add center marker, Leaflet polygon outline/fill, and cluster plot metadata marker"]
         AD["map-controller.js / renderBoundsDetails<br/>For each coordinate pair calculate midpoint, distance, Turf and geometry bearings"]
@@ -50,7 +50,7 @@ flowchart TD
         AG["map-controller.js state / FEAT_BOUNDARY_DATA.start_coords<br/>Set to plotCorner when Turf bearing equals zero"]
     end
 
-    subgraph Hover["server/public/src/__js/features/avg-map/maps/map-controller.js: hover handlers"]
+    subgraph Hover["server/public/src/__js/features/geoclusters-map/maps/map-controller.js: hover handlers"]
         AH["map-controller.js / MapboxFillLayerHandler.layerMouseIn(map, fillLayer)<br/>Set pointer cursor and add map-hovered to fillLayer.id element"]
         AI["map-controller.js / MapboxFillLayerHandler.layerMouseOut(map, fillLayer)<br/>Clear pointer cursor and remove map-hovered"]
     end

@@ -1,6 +1,6 @@
 @import url("./components/map-containers.css");
 @import url("./components/pane-controls.css");
-@import url("../dashboard-settings/components/sidebar-layout.css");
+@import url("../settings/components/sidebar-layout.css");
 
 @media screen and (min-width: 850px) {
 	body {
@@ -59,7 +59,8 @@
 
 	.user-action-container {
 		/* box-shadow: 0 1px 2px rgb(0 0 0 / 15%); */
-		border-bottom: 1px solid var(--color-border-gray-50);
+		/* border-bottom: 1px solid var(--color-border-gray-50); */
+		border-bottom: 1px solid gray;
 	}
 
 }

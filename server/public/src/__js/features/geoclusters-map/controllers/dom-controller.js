@@ -43,15 +43,15 @@ import {
 	_formatNumByThousand,
 	formatAreaValue,
 	formatCompactAreaValue,
-} from "../../shared/utils/helpers.js";
-import { _ProcessGeoJSON } from "../../shared/utils/helpers.js";
-import { _RenderEngine } from "./maps/map-controller.js";
-import { createClusterLocationMap } from "./config/map-instances.js";
-import { createTotemLabel } from "./maps/mapbox/label-controller.js";
+} from "../../../shared/utils/helpers.js";
+import { _ProcessGeoJSON } from "../../../shared/utils/helpers.js";
+import { _RenderEngine } from "../maps/map-controller.js";
+import { createClusterLocationMap } from "../config/map-instances.js";
+import { createTotemLabel } from "../maps/mapbox/label-controller.js";
 import {
 	setActiveState,
 	setActiveStateForCluster,
-} from "./maps/mapbox/state-highlight-controller.js";
+} from "../maps/mapbox/state-highlight-controller.js";
 import {
 	_PollAppSettings,
 	_pollAVGSettingsValues,
@@ -59,24 +59,24 @@ import {
 	_resetAVGSettingsToDefaults,
 	updateSettingsRangeOutput,
 } from "./settings-controller.js";
-import { _ManipulateDOM } from "../../shared/utils/ui/dom-utils.js";
-import { APP_STATE } from "../../state/app-state.js";
+import { _ManipulateDOM } from "../../../shared/utils/ui/dom-utils.js";
+import { APP_STATE } from "../../../state/app-state.js";
 import {
 	addClusterResultSpark,
 	createClusterResultElement,
-} from "./markup/cluster-result.js";
-import { createClusterResultModalMarkup } from "./markup/cluster-result-modal.js";
-import { startCropPriceRotation } from "./markup/cluster-result-modal/crop-pills.js";
-import { createClusterFeatureCard } from "./markup/cluster-feature-card.js";
-import { _clientSideRouter, _navigateTo } from "../../router.js";
-import { GET_DASHBOARD_DOM_ELEMENTS as GET_DOM_ELEMENTS } from "../../shared/utils/ui/get-dashboard-dom-elements.js";
-import DEFAULT_APP_SETTINGS from "../../shared/constants/default-app-settings.js";
-import _validateGeoJSON from "../../shared/utils/geojson-validator.js";
+} from "../markup/cluster-result.js";
+import { createClusterResultModalMarkup } from "../markup/cluster-result-modal.js";
+import { startCropPriceRotation } from "../markup/cluster-result-modal/crop-pills.js";
+import { createClusterFeatureCard } from "../markup/cluster-feature-card.js";
+import { _clientSideRouter, _navigateTo } from "../../../router.js";
+import { GET_DASHBOARD_DOM_ELEMENTS as GET_DOM_ELEMENTS } from "../../../shared/utils/ui/get-dashboard-dom-elements.js";
+import DEFAULT_APP_SETTINGS from "../../../shared/constants/default-app-settings.js";
+import _validateGeoJSON from "../../../shared/utils/geojson-validator.js";
 import {
 	createClusterResultsController,
 	paginateItems,
 } from "./cluster-results-controller.js";
-import NGA_GEO_POL_REGIONS from "../../shared/constants/nga-geo-pol-regions.js";
+import NGA_GEO_POL_REGIONS from "../../../shared/constants/nga-geo-pol-regions.js";
 
 // Cluster-result state: row records retain their original DOM elements and parsed data.
 const clusterResultsController = createClusterResultsController();

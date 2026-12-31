@@ -1,4 +1,4 @@
-:is(.feature-backlog-page, .issue-backlog-page, .readme-page) .xbox {
+:is(.feature-backlog-page, .issue-backlog-page, .readme-page, .settings-sidebar-body) .xbox {
 	position: relative;
 	display: inline-block;
 	flex: 0 0 20px;
@@ -16,7 +16,7 @@
 	opacity: 0.55;
 }
 
-:is(.feature-backlog-page, .issue-backlog-page, .readme-page) .xbox input {
+:is(.feature-backlog-page, .issue-backlog-page, .readme-page, .settings-sidebar-body) .xbox input {
 	position: absolute;
 	inset: 0;
 	z-index: 1;
@@ -29,7 +29,7 @@
 	-webkit-appearance: none;
 }
 
-:is(.feature-backlog-page, .issue-backlog-page, .readme-page) .xbox i {
+:is(.feature-backlog-page, .issue-backlog-page, .readme-page, .settings-sidebar-body) .xbox i {
 	position: relative;
 	display: block;
 	box-sizing: border-box;
@@ -39,14 +39,14 @@
 	border-radius: 0;
 }
 
-:is(.feature-backlog-page, .issue-backlog-page, .readme-page) .xbox svg {
+:is(.feature-backlog-page, .issue-backlog-page, .readme-page, .settings-sidebar-body) .xbox svg {
 	position: absolute;
 	inset: 0;
 	width: 100%;
 	height: 100%;
 }
 
-:is(.feature-backlog-page, .issue-backlog-page, .readme-page) .xbox path {
+:is(.feature-backlog-page, .issue-backlog-page, .readme-page, .settings-sidebar-body) .xbox path {
 	fill: none;
 	stroke: #111;
 	stroke-width: 1;
@@ -56,19 +56,19 @@
 	transition: stroke-dashoffset 0.15s ease;
 }
 
-:is(.feature-backlog-page, .issue-backlog-page, .readme-page) .xbox path + path {
+:is(.feature-backlog-page, .issue-backlog-page, .readme-page, .settings-sidebar-body) .xbox path + path {
 	transition-delay: 0.06s;
 }
 
-:is(.feature-backlog-page, .issue-backlog-page, .readme-page) .xbox input:checked ~ svg path {
+:is(.feature-backlog-page, .issue-backlog-page, .readme-page, .settings-sidebar-body) .xbox input:checked ~ svg path {
 	stroke-dashoffset: 0;
 }
 
-:is(.feature-backlog-page, .issue-backlog-page, .readme-page) .xbox input:focus-visible + i {
+:is(.feature-backlog-page, .issue-backlog-page, .readme-page, .settings-sidebar-body) .xbox input:focus-visible + i {
 	outline: 2px solid #378ADD;
 	outline-offset: 3px;
 }
 
-:is(.feature-backlog-page, .issue-backlog-page, .readme-page) .xbox input:disabled {
+:is(.feature-backlog-page, .issue-backlog-page, .readme-page, .settings-sidebar-body) .xbox input:disabled {
 	cursor: not-allowed;
 }

@@ -1,8 +1,8 @@
 "use strict";
 
-import { _getCheckedRadio } from "../../shared/utils/helpers.js";
-import { GET_DASHBOARD_DOM_ELEMENTS } from "../../shared/utils/ui/get-dashboard-dom-elements.js";
-import DEFAULT_APP_SETTINGS from "../../shared/constants/default-app-settings.js";
+import { _getCheckedRadio } from "../../../shared/utils/helpers.js";
+import { GET_DASHBOARD_DOM_ELEMENTS } from "../../../shared/utils/ui/get-dashboard-dom-elements.js";
+import DEFAULT_APP_SETTINGS from "../../../shared/constants/default-app-settings.js";
 
 export function getClusterBufferAmount(
 	distanceUnits,

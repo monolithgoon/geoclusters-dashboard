@@ -2,7 +2,7 @@ import { _TurfHelpers } from "../../../../shared/utils/helpers.js";
 import { APP_STATE } from "../../../../state/app-state.js";
 
 /**
- * @module avg-map/state-highlight-controller
+ * @module geoclusters-map/state-highlight-controller
  * @description
  * Coordinates state highlighting and camera fitting on cluster-location maps. The muted
  * state-boundary layer remains visible at all times, while the active layer is hidden or

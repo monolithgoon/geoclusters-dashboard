@@ -1,3 +1,4 @@
+@import url("../components/controls/custom-checkbox.css");
 @import url("../pages/readme.css");
-@import url("../components/mermaid-widget.css");
-@import url("../components/markdown-code-block.css");
+@import url("../components/docs/mermaid-widget.css");
+@import url("../components/docs/markdown-code-block.css");
